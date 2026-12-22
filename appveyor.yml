@@ -1,0 +1,43 @@
+# AppVeyor CI for ForgeFusion.Shared.Common.
+# Builds and tests every push and PR, and publishes to NuGet when a version tag (v*) is built.
+version: '{build}'
+image: Visual Studio 2022
+
+branches:
+  only:
+    - master
+    - /^v\d.*/
+
+skip_tags: false
+
+environment:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+install:
+  # The projects need the .NET 10 SDK, which may be newer than the one on the image.
+  - ps: Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1
+  - ps: ./dotnet-install.ps1 -Channel 10.0 -InstallDir "$env:ProgramFiles\dotnet"
+  - dotnet --info
+
+build_script:
+  - dotnet pack src/Common.csproj -c Release -o artifacts
+
+test_script:
+  - dotnet test tests/Common.UnitTests.csproj -c Release
+
+artifacts:
+  - path: artifacts\*.nupkg
+    name: NuGetPackage
+
+# Publish only for tag builds. Add NUGET_API_KEY as a secure variable in the
+# AppVeyor project settings (Environment > Add variable > encrypt) first.
+deploy:
+  - provider: NuGet
+    server: https://api.nuget.org/v3/index.json
+    api_key:
+      secure: REPLACE_WITH_ENCRYPTED_NUGET_API_KEY
+    skip_symbols: true
+    artifact: NuGetPackage
+    on:
+      APPVEYOR_REPO_TAG: true
