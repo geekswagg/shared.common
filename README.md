@@ -8,8 +8,8 @@
 > This fork is published as `ForgeFusion.Shared.Common`, a stable build of [Shared.Common](https://github.com/tmacharia/shared.common) `2.0.0-beta` by Timothy Macharia, used under the MIT licence. The namespaces, the assembly name (`Common`) and the public API are unchanged. Reference only one of the two packages in a project, because both contain `Common.dll`.
 
 [![Build status](https://ci.appveyor.com/api/projects/status/github/geekswagg/shared.common?branch=master&svg=true)](https://ci.appveyor.com/project/CollinsOmwenga/shared-common)
-[![Nuget](https://img.shields.io/nuget/vpre/Shared.Common.svg?logo=nuget&link=https://www.nuget.org/packages/Shared.Common//left)](https://www.nuget.org/packages/Shared.Common)
-![SDK Downloads on Nuget](https://img.shields.io/nuget/dt/Shared.Common.svg?label=downloads&logo=nuget&link=https://www.nuget.org/packages/Shared.Common//left)
+[![Nuget](https://img.shields.io/nuget/vpre/ForgeFusion.Shared.Common.svg?logo=nuget&link=https://www.nuget.org/packages/ForgeFusion.Shared.Common//left)](https://www.nuget.org/packages/ForgeFusion.Shared.Common)
+![SDK Downloads on Nuget](https://img.shields.io/nuget/dt/ForgeFusion.Shared.Common.svg?label=downloads&logo=nuget&link=https://www.nuget.org/packages/ForgeFusion.Shared.Common//left)
 
 #### Tests
 
