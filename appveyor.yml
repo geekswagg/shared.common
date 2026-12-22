@@ -22,7 +22,9 @@ install:
   - dotnet --info
 
 build_script:
-  - dotnet pack src/Common.csproj -c Release -o artifacts
+  # Build first so the satellite resource assemblies exist, then pack that output.
+  - dotnet build src/Common.csproj -c Release
+  - dotnet pack src/Common.csproj -c Release --no-build -o artifacts
 
 test_script:
   - dotnet test tests/Common.UnitTests.csproj -c Release
