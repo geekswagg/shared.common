@@ -6,6 +6,7 @@ image: Visual Studio 2022
 branches:
   only:
     - master
+    - claude/magical-feynman-bq5x5p  # temporary: remove after merging
     - /^v\d.*/
 
 skip_tags: false
