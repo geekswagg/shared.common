@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>Common.Benchmarks.ReflectionBenchmarks-20261222-235049</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Xeon Processor 2.30GHz, 1 CPU, 4 logical and 4 physical cores
+.NET SDK 10.0.116
+  [Host] : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+  Dry    : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=Dry  IterationCount=1  LaunchCount=1  
+RunStrategy=ColdStart  UnrollFactor=1  WarmupCount=1  
+</code></pre>
+
+<table>
+<thead><tr><th>Method         </th><th>Mean</th><th>Error</th><th>Ratio</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>PlainReflectionGet</td><td>619.0 &mu;s</td><td>NA</td><td>1.00</td><td>1.19 KB</td><td>1.00</td>
+</tr><tr><td>GetPropertyValue</td><td>4,607.1 &mu;s</td><td>NA</td><td>7.44</td><td>1.51 KB</td><td>1.27</td>
+</tr><tr><td>GetPropertyValueTyped</td><td>4,813.5 &mu;s</td><td>NA</td><td>7.78</td><td>1.51 KB</td><td>1.27</td>
+</tr><tr><td>SetPropertyValue</td><td>7,350.4 &mu;s</td><td>NA</td><td>11.87</td><td>2.67 KB</td><td>2.25</td>
+</tr></tbody></table>
+</body>
+</html>

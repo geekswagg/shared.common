@@ -1,0 +1,42 @@
+name: Benchmarks
+
+# Performance is measured, not assumed. Runs weekly and on demand; results are uploaded as an artifact
+# and summarised on the run page. Shared CI runners are noisy, so compare trends, not single runs.
+on:
+  schedule:
+    - cron: '43 3 * * 0'   # weekly, Sunday 03:43 UTC
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: BenchmarkDotNet --filter glob
+        default: '*'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@ # v7.0.1
+      - uses: actions/setup-dotnet@ # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Run benchmarks
+        run: >
+          dotnet run -c Release --project benchmarks/Common.Benchmarks --
+          --filter "${{ github.event.inputs.filter || '*' }}" --job short
+          --exporters json github --artifacts artifacts/benchmarks
+      - name: Summarise
+        if: always()
+        run: |
+          for f in artifacts/benchmarks/results/*-report-github.md; do
+            [ -f "$f" ] && { echo "### $(basename "$f")"; cat "$f"; } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@ # v7.0.2
+        if: always()
+        with:
+          name: benchmarks
+          path: artifacts/benchmarks/results/
+          if-no-files-found: warn

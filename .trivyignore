@@ -1,0 +1,2 @@
+# Trivy suppressions. One id per line, each with a reason and an expiry date, for example:
+# CVE-2099-00000  reason: not reachable, the vulnerable API is unused. expires: 2027-03-31

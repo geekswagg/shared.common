@@ -164,3 +164,10 @@ only without affecting the other properties.
 + `bool IsFileNameValid(string fileName)`
 + `string ToSafeFileName(string filename)`
   
+
+## Quality gates
+
+Every build runs the unit tests, [ArchUnitNET architecture rules](Docs/architecture/RULES.md) and a check that the public API still
+matches the committed contract ([`contracts/`](contracts/), [features overview](Docs/architecture/FEATURES.md)). Trivy, Semgrep and a
+NuGet vulnerability audit run in CI (see [SECURITY.md](SECURITY.md)). Performance is tracked with BenchmarkDotNet in
+[`benchmarks/`](benchmarks/Common.Benchmarks).

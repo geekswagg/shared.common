@@ -1,0 +1,76 @@
+name: Security
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'   # weekly, Monday 04:17 UTC, to catch newly published CVEs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Trivy (dependencies, secrets, misconfiguration)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Pinned by version and digest. Dependabot does not track this line: update it by hand when Trivy releases.
+      - name: Trivy scan (fails on fixable HIGH or CRITICAL)
+        run: |
+          mkdir -p artifacts/security
+          docker run --rm -v "$PWD:/work" -w /work \
+            ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed \
+            --format sarif --output artifacts/security/trivy.sarif .
+          docker run --rm -v "$PWD:/work" -w /work \
+            ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trivy-sarif
+          path: artifacts/security/trivy.sarif
+          if-no-files-found: warn
+
+  nuget-audit:
+    name: NuGet vulnerability audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Fail on vulnerable packages, direct or transitive
+        run: |
+          dotnet restore Shared.Common.sln
+          dotnet list Shared.Common.sln package --vulnerable --include-transitive 2>&1 | tee audit.txt
+          if grep -q "has the following vulnerable packages" audit.txt; then
+            echo "::error::Vulnerable NuGet packages found"; exit 1
+          fi
+
+  semgrep:
+    name: Semgrep (static analysis)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Python and pipx ship on ubuntu-latest, so no third-party setup action is needed.
+      - name: Install Semgrep
+        run: pipx install semgrep==1.190.0
+      # Local rules in .semgrep/ plus the community C# ruleset. Only ERROR severity fails the build.
+      # WARNING findings (known debt such as Regex without a timeout) are reported in the SARIF artifact and the log.
+      - name: Semgrep scan
+        run: |
+          mkdir -p artifacts/security
+          semgrep scan --config .semgrep/dotnet.yml --config p/csharp --metrics off \
+            --sarif --output artifacts/security/semgrep.sarif src/ || true
+          semgrep scan --config .semgrep/dotnet.yml --config p/csharp --metrics off \
+            --severity ERROR --error src/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: semgrep-sarif
+          path: artifacts/security/semgrep.sarif
+          if-no-files-found: warn

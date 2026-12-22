@@ -1,0 +1,634 @@
+# Public API of Common (generated, do not edit)
+# Regenerate with: dotnet run --project tools/Common.Contract -- generate
+
+public class DisplayClassAttribute : System.Attribute
+    public DisplayClassAttribute(string name)
+    public DisplayClassAttribute(string name, string description)
+    public string Description { get; set; }
+    public string Name { get; set; }
+
+public class SymbolAttribute : System.Attribute
+    public SymbolAttribute(string symbolValue)
+    public string Symbol { get; set; }
+
+public static class Backpack
+    public static System.Collections.Generic.IList<T> GetEntities<T>() where T : Common.Models.RootModel
+    public static System.Collections.Generic.IList<T> GetEntities<T>(string path) where T : Common.Models.RootModel
+    public static System.Collections.Generic.IList<T> Ordered<T>(this System.Collections.Generic.IEnumerable<T> ts) where T : Common.Models.RootModel
+    public static T AddOrUpdate<T>(T model) where T : Common.Models.RootModel
+    public static T GetById<T>(string id) where T : Common.Models.RootModel
+    public static T GetWhere<T>(System.Func<T, bool> predicate) where T : Common.Models.RootModel
+    public static bool Contains<T>(string id) where T : Common.Models.RootModel
+    public static bool ContainsWhere<T>(System.Func<T, bool> func) where T : Common.Models.RootModel
+    public static string AppFolder { get; }
+    public static string FolderName
+    public static string GetAppFilePath<T>()
+    public static string PredictFileName<T>()
+    public static void Clear<T>() where T : Common.Models.RootModel
+    public static void RemoveModel<T>(params string[] ids) where T : Common.Models.RootModel
+
+public static class Constants
+    public const string EmailRegex = "^(?(\")(\".+?(?<!\\\\)\"@)|(([0-9a-z]((\\.(?!\\.))|[-!#\\$%&'\\*\\+/=\\?\\^`\\{\\}\\|~\\w])*)(?<=[0-9a-z])@))(?(\\[)(\\[(\\d{1,3}\\.){3}\\d{1,3}\\])|(([0-9a-z][-0-9a-z]*[0-9a-z]*\\.)+[a-z0-9][\\-a-z0-9]{0,22}[a-z0-9]))$"
+    public const string TrailingText = "..."
+    public const string UrlRegex = "(https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|www\\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\.[^\\s]{2,}|https?:\\/\\/(?:www\\.|(?!www))[a-zA-Z0-9]+\\.[^\\s]{2,}|www\\.[a-zA-Z0-9]+\\.[^\\s]{2,})"
+    public static System.Globalization.CultureInfo Culture { get; }
+    public static System.Random random
+    public static System.StringComparison StringComparison { get; set; }
+    public static System.StringComparison StringComparisonIgnoreCase { get; }
+    public static System.Text.Encoding Encoding { get; }
+
+public enum HttpVerb : int
+    public const Common.Enums.HttpVerb DELETE = 3
+    public const Common.Enums.HttpVerb GET = 0
+    public const Common.Enums.HttpVerb POST = 1
+    public const Common.Enums.HttpVerb PUT = 2
+
+public class HttpHandler : Common.IBaseInterface, Common.IHttpHandler, System.IDisposable
+    protected virtual void Dispose(bool isDisposing)
+    public HttpHandler()
+    public HttpHandler(System.Net.Http.HttpClientHandler httpClientHandler)
+    public System.Net.Http.HttpClient Client { get; }
+    public System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> GetAsync(System.Uri uri)
+    public System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> PostAsync(System.Uri uri, System.Net.Http.HttpContent content)
+    public System.Uri BaseAddress { get; set; }
+    public void AddHeader(string key, string value)
+
+public abstract class IBaseInterface : System.IDisposable
+    protected IBaseInterface()
+    protected virtual void Dispose(bool isDisposing)
+    protected virtual void Finalize()
+    public void Dispose()
+    public void DisposeItem<TItem>(ref TItem item)
+
+public interface IHttpHandler : System.IDisposable
+    public System.Net.Http.HttpClient Client { get; }
+    public System.Uri BaseAddress { get; set; }
+    public abstract System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> GetAsync(System.Uri uri)
+    public abstract System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage> PostAsync(System.Uri uri, System.Net.Http.HttpContent content)
+    public abstract void AddHeader(string key, string value)
+
+public class BaseModel<TKey>
+    public BaseModel()
+    public System.DateTime Timestamp { get; set; }
+    public TKey Id { get; set; }
+
+public class MutableModel : System.ComponentModel.INotifyPropertyChanged
+    protected void NotifyPropertyChanged(string propertyName = "")
+    public MutableModel()
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged
+
+public class PropertyUpdateResult
+    public PropertyUpdateResult()
+    public PropertyUpdateResult(string propertyName, object oldValue, object newValue)
+    public bool HasChanges { get; }
+    public double PercentageChange { get; set; }
+    public object NewValue { get; set; }
+    public object OldValue { get; set; }
+    public string PropertyName { get; set; }
+    public virtual string ToString()
+
+public class Result<T>
+    public Result()
+    public System.Collections.Generic.List<System.Exception> Errors { get; set; }
+    public T Model { get; set; }
+    public bool IsSuccess { get; }
+    public string Message { get; set; }
+
+public class RootModel : Common.Models.BaseModel<string>
+    public RootModel()
+    public System.DateTime? LastModified { get; set; }
+
+public class UpdateResult<TModel>
+    public System.Collections.Generic.ICollection<Common.Models.PropertyUpdateResult> PropertyUpdates { get; set; }
+    public System.Collections.Generic.IEnumerable<string> GetChangesAsString()
+    public TModel BaseModel { get; set; }
+    public TModel UpdatedModel { get; set; }
+    public UpdateResult()
+
+public class Resources
+    public static System.Globalization.CultureInfo Culture { get; set; }
+    public static System.Resources.ResourceManager ResourceManager { get; }
+    public static string Days { get; }
+    public static string DaysAgo { get; }
+    public static string Hour { get; }
+    public static string Hours { get; }
+    public static string HoursAgo { get; }
+    public static string In { get; }
+    public static string InOneHr { get; }
+    public static string InOneMin { get; }
+    public static string InOneMonth { get; }
+    public static string InOneSec { get; }
+    public static string InOneYear { get; }
+    public static string JustNow { get; }
+    public static string Min { get; }
+    public static string Mins { get; }
+    public static string MinsAgo { get; }
+    public static string Months { get; }
+    public static string MonthsAgo { get; }
+    public static string Ms { get; }
+    public static string OneHrAgo { get; }
+    public static string OneMinAgo { get; }
+    public static string OneMonthAgo { get; }
+    public static string OneSecAgo { get; }
+    public static string OneYearAgo { get; }
+    public static string Sec { get; }
+    public static string Secs { get; }
+    public static string SecsAgo { get; }
+    public static string Today { get; }
+    public static string Tomorrow { get; }
+    public static string Years { get; }
+    public static string YearsAgo { get; }
+    public static string Yesterday { get; }
+
+public static class JsonExts
+    public static T DeserializeTo<T>(this string json)
+    public static T DeserializeTo<T>(this string json, Newtonsoft.Json.ReferenceLoopHandling loopHandling)
+    public static TResult DeserializeTo<TResult>(this string json, Newtonsoft.Json.Serialization.IContractResolver resolver = null) where TResult : class
+    public static bool IsValidJson(this string json)
+    public static string ToJson<T>(this T value) where T : class
+    public static string ToJson<T>(this T value, Newtonsoft.Json.Formatting formatting) where T : class
+    public static string ToJson<T>(this T value, Newtonsoft.Json.JsonSerializerSettings settings) where T : class
+    public static string ToJson<T>(this T value, params Newtonsoft.Json.JsonConverter[] converters) where T : class
+
+public delegate BoolEventHandler
+    public BoolEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(bool b, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(bool b)
+
+public delegate BytesEventHandler
+    public BytesEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(byte[] bytes, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(byte[] bytes)
+
+public delegate DecimalEventHandler
+    public DecimalEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(decimal d, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(decimal d)
+
+public delegate DoubleEventHandler
+    public DoubleEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(double d, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(double d)
+
+public delegate EmptyEventHandler
+    public EmptyEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke()
+
+public static class EnumExts
+    public static System.Collections.Generic.Dictionary<int, string> GetEnumPairs2(System.Type enumType)
+    public static System.Collections.Generic.Dictionary<int, string> GetEnumPairs2<TEnum>() where TEnum : System.Enum
+    public static System.Collections.Generic.Dictionary<int, string> GetEnumPairs2<TEnum>(this TEnum enum) where TEnum : System.Enum
+    public static System.Collections.Generic.Dictionary<string, int> GetEnumPairs(System.Type enumType)
+    public static System.Collections.Generic.Dictionary<string, int> GetEnumPairs<TEnum>() where TEnum : System.Enum
+    public static System.Collections.Generic.Dictionary<string, int> GetEnumPairs<TEnum>(this TEnum enum) where TEnum : System.Enum
+    public static string GetFullName(System.Type enumType, string propName)
+    public static string GetFullName<TEnum>(this TEnum enum, string propName) where TEnum : System.Enum
+    public static string GetName(System.Type enumType, object valueToCheck)
+    public static string GetName<TEnum>(int valueToCheck) where TEnum : System.Enum
+    public static string GetName<TEnum>(this TEnum enum) where TEnum : System.Enum
+
+public static class GeneralUtils
+    public static bool IsOfType<T>(this object obj) where T : class
+    public static string PadInt(this int n, bool padded = true)
+    public static string PadInt(this long l)
+    public static string PadInt(this long? l)
+
+public static class StringExts
+    public static System.Guid? ToGuid(this string s)
+    public static System.IO.Stream ToStream(this string s)
+    public static bool ContainsAll(this string s, params string[] args)
+    public static bool ContainsAnyOf(this string s, params string[] args)
+    public static bool EqualsAnyOf(this string s, params string[] queries)
+    public static bool EqualsOIC(this string s, params string[] args)
+    public static bool EqualsOIC(this string s, string q, bool splitQueryByCommas = false)
+    public static bool Has(this string s, string q)
+    public static bool HasDigit(this string s)
+    public static bool Is(this string s, string query, bool ignoreCase = true)
+    public static bool IsEmailValid(this string email)
+    public static bool IsUpper(this string s)
+    public static bool IsValid(this string s)
+    public static bool IsValidNumber(this string s)
+    public static bool Matches(this string s, string q)
+    public static bool MatchesAny(this string s, params string[] args)
+    public static bool StartsWithAnyOf(this string s, params string[] args)
+    public static bool StartsWithIOC(this string s, string q)
+    public static byte[] FromBase64ToArray(this string s)
+    public static byte[] ToByteArray(this string s)
+    public static decimal ToDecimal(this string doubleAsString)
+    public static double ToDouble(this string doubleAsString)
+    public static int ToInt(this string intAsString)
+    public static int WordCount(this string s)
+    public static string DecodeHtml(this string html)
+    public static string GetStringAfter(this string text, string start)
+    public static string GetStringBefore(this string text, string end)
+    public static string RemoveAccents(this string text)
+    public static string Shorten(this string s, int maxCharactersLength, string trailingTextToAppend = "...")
+    public static string ToBase64String(this string s)
+    public static string ToTitleCase(this string s)
+    public static string Truncate(this string s, int maxCharactersLength, string trailingText = "...")
+    public static string TruncateByWords(this string s, int maxWords, string trailingText = "...")
+    public static string TruncateWords(this string s, int maxWords, string trailingText = "...")
+    public static string[] GetFullWords(this string s)
+
+public static class UrlExts
+    public static System.Collections.Generic.Dictionary<string, string> GetQueryStrings(this System.Uri uri)
+    public static bool IsValidUrl(string url)
+    public static bool IsValidUrlSlug(this string s)
+    public static string GenerateUrlSlug(this string value)
+    public static string Sluggify(this string s)
+    public static string UrlDecode(this string url)
+    public static string UrlEncode(this string url)
+
+public enum Country : int
+    public const System.Formatting.Country AD = 5
+    public const System.Formatting.Country AE = 231
+    public const System.Formatting.Country AF = 0
+    public const System.Formatting.Country AG = 8
+    public const System.Formatting.Country AI = 7
+    public const System.Formatting.Country AL = 2
+    public const System.Formatting.Country AM = 10
+    public const System.Formatting.Country AO = 6
+    public const System.Formatting.Country AR = 9
+    public const System.Formatting.Country AS = 4
+    public const System.Formatting.Country AT = 13
+    public const System.Formatting.Country AU = 12
+    public const System.Formatting.Country AW = 11
+    public const System.Formatting.Country AX = 1
+    public const System.Formatting.Country AZ = 14
+    public const System.Formatting.Country BA = 27
+    public const System.Formatting.Country BB = 18
+    public const System.Formatting.Country BD = 17
+    public const System.Formatting.Country BE = 20
+    public const System.Formatting.Country BF = 34
+    public const System.Formatting.Country BG = 33
+    public const System.Formatting.Country BH = 16
+    public const System.Formatting.Country BI = 35
+    public const System.Formatting.Country BJ = 22
+    public const System.Formatting.Country BL = 181
+    public const System.Formatting.Country BM = 23
+    public const System.Formatting.Country BN = 32
+    public const System.Formatting.Country BO = 25
+    public const System.Formatting.Country BQ = 26
+    public const System.Formatting.Country BR = 29
+    public const System.Formatting.Country BS = 15
+    public const System.Formatting.Country BT = 24
+    public const System.Formatting.Country BW = 28
+    public const System.Formatting.Country BY = 19
+    public const System.Formatting.Country BZ = 21
+    public const System.Formatting.Country CA = 39
+    public const System.Formatting.Country CC = 46
+    public const System.Formatting.Country CD = 50
+    public const System.Formatting.Country CF = 41
+    public const System.Formatting.Country CG = 49
+    public const System.Formatting.Country CH = 211
+    public const System.Formatting.Country CI = 53
+    public const System.Formatting.Country CK = 51
+    public const System.Formatting.Country CL = 43
+    public const System.Formatting.Country CM = 38
+    public const System.Formatting.Country CN = 44
+    public const System.Formatting.Country CO = 47
+    public const System.Formatting.Country CR = 52
+    public const System.Formatting.Country CU = 55
+    public const System.Formatting.Country CV = 36
+    public const System.Formatting.Country CW = 56
+    public const System.Formatting.Country CX = 45
+    public const System.Formatting.Country CY = 57
+    public const System.Formatting.Country CZ = 58
+    public const System.Formatting.Country DE = 80
+    public const System.Formatting.Country DJ = 60
+    public const System.Formatting.Country DK = 59
+    public const System.Formatting.Country DM = 61
+    public const System.Formatting.Country DO = 62
+    public const System.Formatting.Country DZ = 3
+    public const System.Formatting.Country EC = 63
+    public const System.Formatting.Country EE = 68
+    public const System.Formatting.Country EG = 64
+    public const System.Formatting.Country ER = 67
+    public const System.Formatting.Country ES = 203
+    public const System.Formatting.Country ET = 69
+    public const System.Formatting.Country FI = 73
+    public const System.Formatting.Country FJ = 72
+    public const System.Formatting.Country FK = 70
+    public const System.Formatting.Country FM = 140
+    public const System.Formatting.Country FO = 71
+    public const System.Formatting.Country FR = 74
+    public const System.Formatting.Country GA = 77
+    public const System.Formatting.Country GB = 232
+    public const System.Formatting.Country GD = 85
+    public const System.Formatting.Country GE = 79
+    public const System.Formatting.Country GF = 75
+    public const System.Formatting.Country GG = 89
+    public const System.Formatting.Country GH = 81
+    public const System.Formatting.Country GI = 82
+    public const System.Formatting.Country GL = 84
+    public const System.Formatting.Country GM = 78
+    public const System.Formatting.Country GN = 90
+    public const System.Formatting.Country GP = 86
+    public const System.Formatting.Country GQ = 66
+    public const System.Formatting.Country GR = 83
+    public const System.Formatting.Country GT = 88
+    public const System.Formatting.Country GU = 87
+    public const System.Formatting.Country GW = 91
+    public const System.Formatting.Country GY = 92
+    public const System.Formatting.Country HK = 95
+    public const System.Formatting.Country HN = 94
+    public const System.Formatting.Country HR = 54
+    public const System.Formatting.Country HT = 93
+    public const System.Formatting.Country HU = 96
+    public const System.Formatting.Country ID = 99
+    public const System.Formatting.Country IE = 102
+    public const System.Formatting.Country IL = 104
+    public const System.Formatting.Country IM = 103
+    public const System.Formatting.Country IN = 98
+    public const System.Formatting.Country IO = 30
+    public const System.Formatting.Country IQ = 101
+    public const System.Formatting.Country IR = 100
+    public const System.Formatting.Country IS = 97
+    public const System.Formatting.Country IT = 105
+    public const System.Formatting.Country JE = 108
+    public const System.Formatting.Country JM = 106
+    public const System.Formatting.Country JO = 109
+    public const System.Formatting.Country JP = 107
+    public const System.Formatting.Country KE = 111
+    public const System.Formatting.Country KG = 116
+    public const System.Formatting.Country KH = 37
+    public const System.Formatting.Country KI = 112
+    public const System.Formatting.Country KM = 48
+    public const System.Formatting.Country KN = 182
+    public const System.Formatting.Country KP = 160
+    public const System.Formatting.Country KR = 113
+    public const System.Formatting.Country KW = 115
+    public const System.Formatting.Country KY = 40
+    public const System.Formatting.Country KZ = 110
+    public const System.Formatting.Country LA = 117
+    public const System.Formatting.Country LB = 119
+    public const System.Formatting.Country LC = 183
+    public const System.Formatting.Country LI = 123
+    public const System.Formatting.Country LK = 204
+    public const System.Formatting.Country LR = 121
+    public const System.Formatting.Country LS = 120
+    public const System.Formatting.Country LT = 124
+    public const System.Formatting.Country LU = 125
+    public const System.Formatting.Country LV = 118
+    public const System.Formatting.Country LY = 122
+    public const System.Formatting.Country MA = 146
+    public const System.Formatting.Country MC = 142
+    public const System.Formatting.Country MD = 141
+    public const System.Formatting.Country ME = 144
+    public const System.Formatting.Country MF = 184
+    public const System.Formatting.Country MG = 128
+    public const System.Formatting.Country MH = 134
+    public const System.Formatting.Country MK = 127
+    public const System.Formatting.Country ML = 132
+    public const System.Formatting.Country MM = 148
+    public const System.Formatting.Country MN = 143
+    public const System.Formatting.Country MO = 126
+    public const System.Formatting.Country MP = 161
+    public const System.Formatting.Country MQ = 135
+    public const System.Formatting.Country MR = 136
+    public const System.Formatting.Country MS = 145
+    public const System.Formatting.Country MT = 133
+    public const System.Formatting.Country MU = 137
+    public const System.Formatting.Country MV = 131
+    public const System.Formatting.Country MW = 129
+    public const System.Formatting.Country MX = 139
+    public const System.Formatting.Country MY = 130
+    public const System.Formatting.Country MZ = 147
+    public const System.Formatting.Country NA = 149
+    public const System.Formatting.Country NC = 153
+    public const System.Formatting.Country NE = 156
+    public const System.Formatting.Country NF = 159
+    public const System.Formatting.Country NG = 157
+    public const System.Formatting.Country NI = 155
+    public const System.Formatting.Country NL = 152
+    public const System.Formatting.Country NO = 162
+    public const System.Formatting.Country NP = 151
+    public const System.Formatting.Country NR = 150
+    public const System.Formatting.Country NU = 158
+    public const System.Formatting.Country NZ = 154
+    public const System.Formatting.Country OM = 163
+    public const System.Formatting.Country PA = 167
+    public const System.Formatting.Country PE = 170
+    public const System.Formatting.Country PF = 76
+    public const System.Formatting.Country PG = 168
+    public const System.Formatting.Country PH = 171
+    public const System.Formatting.Country PK = 164
+    public const System.Formatting.Country PL = 173
+    public const System.Formatting.Country PM = 185
+    public const System.Formatting.Country PN = 172
+    public const System.Formatting.Country PR = 175
+    public const System.Formatting.Country PS = 166
+    public const System.Formatting.Country PT = 174
+    public const System.Formatting.Country PW = 165
+    public const System.Formatting.Country PY = 169
+    public const System.Formatting.Country QA = 176
+    public const System.Formatting.Country RE = 177
+    public const System.Formatting.Country RO = 178
+    public const System.Formatting.Country RS = 192
+    public const System.Formatting.Country RU = 179
+    public const System.Formatting.Country RW = 180
+    public const System.Formatting.Country SA = 190
+    public const System.Formatting.Country SB = 199
+    public const System.Formatting.Country SC = 193
+    public const System.Formatting.Country SD = 206
+    public const System.Formatting.Country SE = 210
+    public const System.Formatting.Country SG = 195
+    public const System.Formatting.Country SH = 205
+    public const System.Formatting.Country SI = 198
+    public const System.Formatting.Country SJ = 208
+    public const System.Formatting.Country SK = 197
+    public const System.Formatting.Country SL = 194
+    public const System.Formatting.Country SM = 188
+    public const System.Formatting.Country SN = 191
+    public const System.Formatting.Country SO = 200
+    public const System.Formatting.Country SR = 207
+    public const System.Formatting.Country SS = 202
+    public const System.Formatting.Country ST = 189
+    public const System.Formatting.Country SV = 65
+    public const System.Formatting.Country SX = 196
+    public const System.Formatting.Country SY = 212
+    public const System.Formatting.Country SZ = 209
+    public const System.Formatting.Country TC = 225
+    public const System.Formatting.Country TD = 42
+    public const System.Formatting.Country TG = 218
+    public const System.Formatting.Country TH = 216
+    public const System.Formatting.Country TJ = 214
+    public const System.Formatting.Country TK = 219
+    public const System.Formatting.Country TL = 217
+    public const System.Formatting.Country TM = 224
+    public const System.Formatting.Country TN = 222
+    public const System.Formatting.Country TO = 220
+    public const System.Formatting.Country TR = 223
+    public const System.Formatting.Country TT = 221
+    public const System.Formatting.Country TV = 226
+    public const System.Formatting.Country TW = 213
+    public const System.Formatting.Country TZ = 215
+    public const System.Formatting.Country UA = 230
+    public const System.Formatting.Country UG = 229
+    public const System.Formatting.Country UM = 227
+    public const System.Formatting.Country US = 233
+    public const System.Formatting.Country UY = 234
+    public const System.Formatting.Country UZ = 235
+    public const System.Formatting.Country VA = 237
+    public const System.Formatting.Country VC = 186
+    public const System.Formatting.Country VE = 238
+    public const System.Formatting.Country VG = 31
+    public const System.Formatting.Country VI = 228
+    public const System.Formatting.Country VN = 239
+    public const System.Formatting.Country VU = 236
+    public const System.Formatting.Country WF = 240
+    public const System.Formatting.Country WS = 187
+    public const System.Formatting.Country XK = 114
+    public const System.Formatting.Country YE = 241
+    public const System.Formatting.Country YT = 138
+    public const System.Formatting.Country ZA = 201
+    public const System.Formatting.Country ZM = 242
+    public const System.Formatting.Country ZW = 243
+
+public static class CurrencyExts
+    public static string ToLocalCurrency(this decimal d, int precision = 2)
+    public static string ToLocalCurrency(this float f, int precision = 2)
+    public static string ToLocalCurrency(this int n)
+    public static string ToMoney(this decimal d, System.Formatting.Country country = US)
+    public static string ToMoney(this decimal d, System.Formatting.Country country = US, bool useFormat = true)
+    public static string ToMoney(this decimal d, bool useFormat = true)
+    public static string ToMoney(this double d, System.Formatting.Country country = US)
+    public static string ToMoney(this double d, System.Formatting.Country country = US, bool useFormat = true)
+    public static string ToMoney(this double d, bool useFormat = true)
+    public static string ToMoney(this int n)
+    public static string ToMoney(this int n, System.Formatting.Country country = US)
+
+public enum DataFormat : int
+    public const System.Formatting.DataFormat Bytes = 0
+    public const System.Formatting.DataFormat GB = 9
+    public const System.Formatting.DataFormat KB = 3
+    public const System.Formatting.DataFormat MB = 6
+    public const System.Formatting.DataFormat TB = 12
+
+public static class DataSizeExts
+    public const int Ten = 10
+    public static double ConvertData(this long value, System.Formatting.DataFormat format = MB, int precision = 2)
+    public static double OneGb
+    public static double OneKb
+    public static double OneMb
+    public static double OneTb
+    public static string FormatBytes(this long value, System.Formatting.DataFormat? format = null, int precision = 2)
+    public static string FormatBytes(this long value, int precision = 2)
+    public static string FormatDataSize(this long value, System.Formatting.DataFormat? format = null, int precision = 2)
+    public static string FormatDataSize(this long value, int precision = 2)
+    public static string HumanizeBytes(this long value, System.Formatting.DataFormat? format = null, int precision = 2)
+    public static string HumanizeBytes(this long value, int precision = 2)
+    public static string HumanizeData(this long value, System.Formatting.DataFormat? format = null, int precision = 2)
+    public static string HumanizeData(this long value, int precision = 2)
+
+public static class DateTimeExts
+    public const double OneDay = 86400
+    public const double OneHr = 3600
+    public const double OneMin = 60
+    public const double OneMonth = 2592000
+    public const double OneSec = 1
+    public const double OneWeek = 604800
+    public const double OneYear = 31104000
+    public static string DateFormat
+    public static string DayMonthFormat
+    public static string FormatTimespan(this System.TimeSpan span, bool padFirst = false, bool padSecond = true)
+    public static string SecondsToMoment(this double d)
+    public static string ShortDayFormat
+    public static string TimeFormat
+    public static string TimespanMoment(this System.TimeSpan span)
+    public static string ToDateTimeMoment(this System.DateTime dt)
+    public static string ToDateTimeMoment(this System.DateTimeOffset dt)
+    public static string ToMoment(this System.DateTime pastDate, System.DateTime? currentTime = null)
+    public static string ToMoment(this System.TimeSpan span)
+    public static string ToMoment(this System.TimeSpan span, bool isInThePast = true)
+
+public static class PrimitivesFormatting
+    public static string ToHuman(this double d)
+    public static string ToHuman(this double d, int precision = 2)
+    public static string ToHuman(this int n)
+    public static string ToHuman(this long n)
+    public static string ToHuman(this ulong n)
+
+public static class ZoneExts
+    public static System.Formatting.Country CurrentCountry { get; }
+    public static System.Globalization.RegionInfo Region { get; }
+    public static System.Globalization.ZoneInfo GetCurrentZoneInfo()
+    public static string CurrentGeo { get; }
+    public static string GetCurrentZone()
+
+public class ZoneInfo
+    public ZoneInfo()
+    public string City { get; }
+    public string Code { get; set; }
+    public string Name { get; set; }
+
+public static class FileExts
+    public static bool IsFileNameValid(string fileName)
+    public static string CleanFileName(this string s)
+    public static string ToSafeFileName(string filepath)
+
+public static class StreamExts
+    public static System.IO.Stream ToStream(this byte[] bytes)
+    public static byte[] ToArray(this System.IO.Stream inputStream)
+    public static string ConvertToString(this byte[] bytes)
+    public static string ToBase64String(this byte[] bytes)
+
+public delegate IntEventHandler
+    public IntEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(int n, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(int n)
+
+public static class CollectionExts
+    public static System.Collections.Generic.IEnumerable<T> RemoveWhere<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Func<T, bool> predicate)
+    public static System.Collections.Generic.IEnumerable<T> RemoveWherePredicate<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Predicate<T> predicate)
+    public static System.Collections.ObjectModel.ObservableCollection<T> ToObservableCollection<T>(this System.Collections.Generic.IEnumerable<T> enumerable)
+    public static bool Contains<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Func<T, bool> predicate)
+    public static int GetIndexOf<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Func<T, bool> predicate)
+    public static int GetIndexOf<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Predicate<T> predicate)
+    public static void ForEach<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Action<T> action)
+    public static void ForEach<T>(this System.Collections.Generic.IEnumerable<T> enumerable, System.Action<int, T> action)
+
+public static class ExpressionExts
+    public static string GetMemberName(System.Linq.Expressions.Expression exp)
+
+public static class ReflectionFluentExts
+
+public static class MathExts
+    public static bool IsPositive(this decimal i)
+    public static bool IsPositive(this double i)
+    public static bool IsPositive(this int i)
+    public static decimal Negate(this decimal d)
+    public static double Negate(this double d)
+    public static int Negate(this int i)
+
+public static class AttributesExts
+    public static string DescriptionAttr(System.Type enumType, string propName)
+    public static string DescriptionAttr<T>(this T source) where T : System.Enum
+    public static string GetSymbolAttribute<T>(this T source) where T : System.Enum
+
+public static class ReflectionExts
+    public static System.Collections.Generic.IEnumerable<TAttribute> GetAttributes<TClass, TAttribute>(this TClass class, string prop) where TClass : class where TAttribute : System.Attribute
+    public static TProperty GetPropertyValue<TClass, TProperty>(this TClass class, string propertyName) where TClass : class
+    public static object GetPropertyValue<TClass>(this TClass class, string propertyName) where TClass : class
+    public static void SetPropertyValue<TClass, TValue>(this TClass class, string propertyName, TValue newValue) where TClass : class
+    public static void SetPropertyValue<TClass>(this TClass class, string propertyName, System.Type propType, object newValue) where TClass : class
+    public static void SetPropertyValue<TClass>(this TClass class, string propertyName, object newValue) where TClass : class
+
+public delegate StreamEventHandler
+    public StreamEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(System.IO.Stream stream, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(System.IO.Stream stream)
+
+public delegate StringEventHandler
+    public StringEventHandler(object object, System.IntPtr method)
+    public virtual System.IAsyncResult BeginInvoke(string s, System.AsyncCallback callback, object object)
+    public virtual void EndInvoke(System.IAsyncResult result)
+    public virtual void Invoke(string s)

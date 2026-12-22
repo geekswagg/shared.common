@@ -1,0 +1,426 @@
+{
+  "apiSha256": "518f9fcdda5e0d71ec11a1e2a4ae0671a2ce496827d834d232903190ad3362af",
+  "assembly": "Common",
+  "contracts": [
+    "Common.Attributes.DisplayClassAttribute",
+    "Common.Attributes.SymbolAttribute",
+    "Common.IBaseInterface",
+    "Common.IHttpHandler",
+    "System.BoolEventHandler",
+    "System.BytesEventHandler",
+    "System.DecimalEventHandler",
+    "System.DoubleEventHandler",
+    "System.EmptyEventHandler",
+    "System.IntEventHandler",
+    "System.StreamEventHandler",
+    "System.StringEventHandler"
+  ],
+  "extensionTargets": {
+    "System.Collections.Generic.IEnumerable\u003CT\u003E": 9,
+    "System.DateTime": 2,
+    "System.DateTimeOffset": 1,
+    "System.IO.Stream": 1,
+    "System.TimeSpan": 4,
+    "System.Uri": 1,
+    "T": 6,
+    "TClass": 6,
+    "TEnum": 4,
+    "byte[]": 3,
+    "decimal": 6,
+    "double": 8,
+    "float": 1,
+    "int": 7,
+    "long": 11,
+    "long?": 1,
+    "object": 1,
+    "string": 45,
+    "ulong": 1
+  },
+  "modules": [
+    {
+      "namespace": "Common",
+      "types": [
+        {
+          "extends": {
+            "System.Collections.Generic.IEnumerable\u003CT\u003E": 1
+          },
+          "kind": "static class",
+          "members": 14,
+          "name": "Backpack"
+        },
+        {
+          "extends": {},
+          "kind": "static class",
+          "members": 8,
+          "name": "Constants"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 8,
+          "name": "HttpHandler"
+        },
+        {
+          "extends": {},
+          "kind": "abstract class",
+          "members": 5,
+          "name": "IBaseInterface"
+        },
+        {
+          "extends": {},
+          "kind": "interface",
+          "members": 5,
+          "name": "IHttpHandler"
+        }
+      ]
+    },
+    {
+      "namespace": "Common.Attributes",
+      "types": [
+        {
+          "extends": {},
+          "kind": "attribute",
+          "members": 4,
+          "name": "DisplayClassAttribute"
+        },
+        {
+          "extends": {},
+          "kind": "attribute",
+          "members": 2,
+          "name": "SymbolAttribute"
+        }
+      ]
+    },
+    {
+      "namespace": "Common.Enums",
+      "types": [
+        {
+          "extends": {},
+          "kind": "enum",
+          "members": 4,
+          "name": "HttpVerb"
+        }
+      ]
+    },
+    {
+      "namespace": "Common.Models",
+      "types": [
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 3,
+          "name": "BaseModel\u00601"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 3,
+          "name": "MutableModel"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 8,
+          "name": "PropertyUpdateResult"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 5,
+          "name": "Result\u00601"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 2,
+          "name": "RootModel"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 5,
+          "name": "UpdateResult\u00601"
+        }
+      ]
+    },
+    {
+      "namespace": "Common.Properties",
+      "types": [
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 33,
+          "name": "Resources"
+        }
+      ]
+    },
+    {
+      "namespace": "Newtonsoft.Json",
+      "types": [
+        {
+          "extends": {
+            "T": 4,
+            "string": 4
+          },
+          "kind": "static class",
+          "members": 8,
+          "name": "JsonExts"
+        }
+      ]
+    },
+    {
+      "namespace": "System",
+      "types": [
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "BoolEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "BytesEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "DecimalEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "DoubleEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "EmptyEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "IntEventHandler"
+        },
+        {
+          "extends": {
+            "decimal": 2,
+            "double": 2,
+            "int": 2
+          },
+          "kind": "static class",
+          "members": 6,
+          "name": "MathExts"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "StreamEventHandler"
+        },
+        {
+          "extends": {},
+          "kind": "delegate",
+          "members": 4,
+          "name": "StringEventHandler"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Extensions",
+      "types": [
+        {
+          "extends": {
+            "TEnum": 4
+          },
+          "kind": "static class",
+          "members": 11,
+          "name": "EnumExts"
+        },
+        {
+          "extends": {
+            "int": 1,
+            "long": 1,
+            "long?": 1,
+            "object": 1
+          },
+          "kind": "static class",
+          "members": 4,
+          "name": "GeneralUtils"
+        },
+        {
+          "extends": {
+            "string": 35
+          },
+          "kind": "static class",
+          "members": 35,
+          "name": "StringExts"
+        },
+        {
+          "extends": {
+            "System.Uri": 1,
+            "string": 5
+          },
+          "kind": "static class",
+          "members": 7,
+          "name": "UrlExts"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Formatting",
+      "types": [
+        {
+          "extends": {},
+          "kind": "enum",
+          "members": 244,
+          "name": "Country"
+        },
+        {
+          "extends": {
+            "decimal": 4,
+            "double": 3,
+            "float": 1,
+            "int": 3
+          },
+          "kind": "static class",
+          "members": 11,
+          "name": "CurrencyExts"
+        },
+        {
+          "extends": {},
+          "kind": "enum",
+          "members": 5,
+          "name": "DataFormat"
+        },
+        {
+          "extends": {
+            "long": 9
+          },
+          "kind": "static class",
+          "members": 14,
+          "name": "DataSizeExts"
+        },
+        {
+          "extends": {
+            "System.DateTime": 2,
+            "System.DateTimeOffset": 1,
+            "System.TimeSpan": 4,
+            "double": 1
+          },
+          "kind": "static class",
+          "members": 19,
+          "name": "DateTimeExts"
+        },
+        {
+          "extends": {
+            "double": 2,
+            "int": 1,
+            "long": 1,
+            "ulong": 1
+          },
+          "kind": "static class",
+          "members": 5,
+          "name": "PrimitivesFormatting"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Globalization",
+      "types": [
+        {
+          "extends": {},
+          "kind": "static class",
+          "members": 5,
+          "name": "ZoneExts"
+        },
+        {
+          "extends": {},
+          "kind": "class",
+          "members": 4,
+          "name": "ZoneInfo"
+        }
+      ]
+    },
+    {
+      "namespace": "System.IO",
+      "types": [
+        {
+          "extends": {
+            "string": 1
+          },
+          "kind": "static class",
+          "members": 3,
+          "name": "FileExts"
+        },
+        {
+          "extends": {
+            "System.IO.Stream": 1,
+            "byte[]": 3
+          },
+          "kind": "static class",
+          "members": 4,
+          "name": "StreamExts"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Linq",
+      "types": [
+        {
+          "extends": {
+            "System.Collections.Generic.IEnumerable\u003CT\u003E": 8
+          },
+          "kind": "static class",
+          "members": 8,
+          "name": "CollectionExts"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Linq.Expressions",
+      "types": [
+        {
+          "extends": {},
+          "kind": "static class",
+          "members": 1,
+          "name": "ExpressionExts"
+        },
+        {
+          "extends": {},
+          "kind": "static class",
+          "members": 0,
+          "name": "ReflectionFluentExts"
+        }
+      ]
+    },
+    {
+      "namespace": "System.Reflection.Extensions",
+      "types": [
+        {
+          "extends": {
+            "T": 2
+          },
+          "kind": "static class",
+          "members": 3,
+          "name": "AttributesExts"
+        },
+        {
+          "extends": {
+            "TClass": 6
+          },
+          "kind": "static class",
+          "members": 6,
+          "name": "ReflectionExts"
+        }
+      ]
+    }
+  ],
+  "publicMembers": 544,
+  "publicTypes": 44
+}

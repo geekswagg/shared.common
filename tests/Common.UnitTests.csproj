@@ -19,6 +19,13 @@
     <PackageReference Include="Appveyor.TestLogger" Version="2.0.0" />
   </ItemGroup>
 
+  <!-- This project sits at the top of tests/, so keep the other test projects in subfolders out of its globbing. -->
+  <ItemGroup>
+    <Compile Remove="Common.ArchitectureTests\**" />
+    <EmbeddedResource Remove="Common.ArchitectureTests\**" />
+    <None Remove="Common.ArchitectureTests\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\src\Common.csproj" />
   </ItemGroup>

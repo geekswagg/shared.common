@@ -1,0 +1,93 @@
+# Semgrep rules for this repository. Run locally with:
+#   semgrep scan --config .semgrep/dotnet.yml --config p/csharp --error src/
+# CI runs the same command in .github/workflows/security.yml.
+rules:
+  - id: common.no-shared-random
+    languages: [csharp]
+    severity: WARNING
+    message: >-
+      System.Random instances are not thread-safe. Use Random.Shared (net6+), a [ThreadStatic] instance,
+      or RandomNumberGenerator for anything security related. Common.Constants.random is a known case.
+    pattern: new Random(...)
+    paths:
+      include: ["src/"]
+    metadata:
+      category: correctness
+
+  - id: common.no-insecure-random-for-secrets
+    languages: [csharp]
+    severity: ERROR
+    message: Random is not cryptographically secure. Use System.Security.Cryptography.RandomNumberGenerator for tokens, keys and ids.
+    pattern-either:
+      - pattern: (Random $R).Next(...)
+      - pattern: $R.NextBytes(...)
+    paths:
+      include: ["src/"]
+      exclude: ["src/Constants.cs", "src/Models/"]
+    metadata:
+      category: security
+
+  - id: common.no-weak-hash
+    languages: [csharp]
+    severity: ERROR
+    message: MD5 and SHA1 are broken for security use. Use SHA256 or better.
+    pattern-either:
+      - pattern: MD5.Create(...)
+      - pattern: SHA1.Create(...)
+      - pattern: new MD5CryptoServiceProvider(...)
+      - pattern: new SHA1CryptoServiceProvider(...)
+    metadata:
+      category: security
+
+  - id: common.regex-needs-timeout
+    languages: [csharp]
+    severity: WARNING
+    message: >-
+      Regex without a match timeout can be used for denial of service (ReDoS) when it runs on untrusted input.
+      Pass a TimeSpan timeout, or use RegexOptions.NonBacktracking (net7+).
+    patterns:
+      - pattern-either:
+          - pattern: new Regex($P)
+          - pattern: new Regex($P, $O)
+          - pattern: Regex.IsMatch($S, $P)
+          - pattern: Regex.IsMatch($S, $P, $O)
+          - pattern: Regex.Match($S, $P)
+          - pattern: Regex.Match($S, $P, $O)
+          - pattern: Regex.Replace($S, $P, $R)
+    paths:
+      include: ["src/"]
+    metadata:
+      category: performance
+
+  - id: common.avoid-blocking-on-tasks
+    languages: [csharp]
+    severity: WARNING
+    message: Blocking on a Task (.Result, .Wait(), .GetAwaiter().GetResult()) can deadlock and hurts throughput. Prefer await.
+    pattern-either:
+      - pattern: $T.Result
+      - pattern: $T.Wait()
+      - pattern: $T.GetAwaiter().GetResult()
+    paths:
+      include: ["src/"]
+    metadata:
+      category: performance
+
+  - id: common.no-binaryformatter
+    languages: [csharp]
+    severity: ERROR
+    message: BinaryFormatter is insecure and removed from modern .NET. Use System.Text.Json or Newtonsoft.Json with a safe TypeNameHandling.
+    pattern: new BinaryFormatter(...)
+    metadata:
+      category: security
+
+  - id: common.no-typenamehandling-all
+    languages: [csharp]
+    severity: ERROR
+    message: Newtonsoft.Json TypeNameHandling other than None allows deserialization attacks on untrusted input.
+    pattern-either:
+      - pattern: TypeNameHandling = TypeNameHandling.All
+      - pattern: TypeNameHandling = TypeNameHandling.Auto
+      - pattern: TypeNameHandling = TypeNameHandling.Objects
+      - pattern: TypeNameHandling = TypeNameHandling.Arrays
+    metadata:
+      category: security

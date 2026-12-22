@@ -27,10 +27,14 @@ build_script:
 
 test_script:
   - dotnet test tests/Common.UnitTests.csproj -c Release --logger:Appveyor
+  # Architecture rules and the committed public contract. Writes artifacts\architecture\architecture-report.md/json.
+  - dotnet test tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj -c Release --logger:Appveyor
 
 artifacts:
   - path: artifacts\*.nupkg
     name: NuGetPackage
+  - path: artifacts\architecture\*
+    name: ArchitectureReport
 
 # Publish only for tag builds. api_key is the NuGet API key encrypted with
 # AppVeyor's "Encrypt YAML" tool (https://ci.appveyor.com/tools/encrypt); it only
