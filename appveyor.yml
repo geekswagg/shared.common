@@ -27,7 +27,7 @@ build_script:
   - dotnet pack src/Common.csproj -c Release --no-build -o artifacts
 
 test_script:
-  - dotnet test tests/Common.UnitTests.csproj -c Release
+  - dotnet test tests/Common.UnitTests.csproj -c Release --logger:Appveyor
 
 artifacts:
   - path: artifacts\*.nupkg
