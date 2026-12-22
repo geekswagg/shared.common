@@ -32,8 +32,9 @@ artifacts:
   - path: artifacts\*.nupkg
     name: NuGetPackage
 
-# Publish only for tag builds. Add NUGET_API_KEY as a secure variable in the
-# AppVeyor project settings (Environment > Add variable > encrypt) first.
+# Publish only for tag builds. api_key is the NuGet API key encrypted with
+# AppVeyor's "Encrypt YAML" tool (https://ci.appveyor.com/tools/encrypt); it only
+# decrypts for this AppVeyor account.
 deploy:
   - provider: NuGet
     server: https://api.nuget.org/v3/index.json
