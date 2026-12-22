@@ -6,7 +6,6 @@ image: Visual Studio 2022
 branches:
   only:
     - master
-    - claude/magical-feynman-bq5x5p  # temporary: remove after merging
     - /^v\d.*/
 
 skip_tags: false
@@ -39,7 +38,7 @@ deploy:
   - provider: NuGet
     server: https://api.nuget.org/v3/index.json
     api_key:
-      secure: REPLACE_WITH_ENCRYPTED_NUGET_API_KEY
+      secure: AAI7EXvdkoTIMsDQ2vG39aZFQ22GAB+ppU+qbmze4YT76nCib6OX6drHSr1M5yjP
     skip_symbols: true
     artifact: NuGetPackage
     on:
