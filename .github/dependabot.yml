@@ -15,7 +15,6 @@ updates:
     groups:
       test-tooling:
         patterns: ["NUnit*", "Microsoft.NET.Test.Sdk", "Appveyor.TestLogger", "TngTech.ArchUnitNET*", "BenchmarkDotNet*"]
-    labels: ["dependencies"]
 
   # GitHub Actions are pinned to commit SHAs. Dependabot updates the SHA and the version comment together.
   - package-ecosystem: github-actions
@@ -26,4 +25,3 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-    labels: ["dependencies"]
