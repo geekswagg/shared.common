@@ -14,6 +14,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - Claude Code skills, agents and commands in `.claude/`, and `CLAUDE.md`.
 
 ### Changed
+- Builds are warning-free, and warnings are errors in the tools, tests and style check. `ReflectionExts` rethrows with `throw;`, which keeps the original stack trace.
 - Code style is now the Google C# Style Guide, enforced by `.editorconfig`, the build and CI (`Docs/STYLE.md`). The code was reformatted (whitespace and braces only, no behaviour or public API change). Private members were renamed to `_camelCase`.
 - Packing and restore now fail on known vulnerable packages.
 - Package copyright reads `Timothy Macharia 2019; Centauri Consulting 2026`.

@@ -8,4 +8,10 @@
     <WarningsAsErrors>$(WarningsAsErrors);IDE0011;IDE0036;IDE0040;IDE0055;IDE0065;IDE1006</WarningsAsErrors>
   </PropertyGroup>
 
+  <!-- The tools, tests and benchmarks build with zero warnings, and must stay that way. The library project
+       (Common) is excluded: Common.StyleCheck compiles the same sources with the analyzers on and fails on warnings. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Common'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
 </Project>

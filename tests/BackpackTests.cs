@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 
+// Backpack is [Obsolete] but still public API, so it stays covered by tests.
+#pragma warning disable CS0612
 namespace Common.UnitTests {
   public class BackpackTests {
     [Test]
@@ -21,3 +23,4 @@ namespace Common.UnitTests {
     }
   }
 }
+#pragma warning restore CS0612

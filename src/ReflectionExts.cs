@@ -31,7 +31,10 @@ namespace System.Reflection.Extensions {
       List<PropertyDescriptor> properties = new List<PropertyDescriptor>();
       for (int i = 0; i < props.Count; i++) {
         Type prop = props[i].PropertyType;
+        // Obsolete on newer runtimes only; kept so the returned properties do not change.
+#pragma warning disable SYSLIB0050
         if (prop.IsPublic && prop.IsSerializable) {
+#pragma warning restore SYSLIB0050
           properties.Add(props[i]);
         }
       }
@@ -120,8 +123,8 @@ namespace System.Reflection.Extensions {
         if (prop != null) {
           prop.SetValue(@class, ChangeType(newValue, propType));
         }
-      } catch (Exception e) {
-        throw e;
+      } catch (Exception) {
+        throw;
       }
     }
     /// <summary>
@@ -142,8 +145,8 @@ namespace System.Reflection.Extensions {
           Type propType = prop.PropertyType;
           prop.SetValue(@class, ChangeType(newValue, propType));
         }
-      } catch (Exception ex) {
-        throw ex;
+      } catch (Exception) {
+        throw;
       }
     }
     private static object ChangeType(object value, Type type) {

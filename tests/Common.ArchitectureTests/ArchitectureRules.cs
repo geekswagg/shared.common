@@ -10,7 +10,7 @@ namespace Common.ArchitectureTests {
   /// The architecture the rules describe is documented in Docs/architecture/RULES.md.
   /// </summary>
   public static class ArchitectureRules {
-    public static readonly System.Reflection.Assembly Library = typeof(Backpack).Assembly;
+    public static readonly System.Reflection.Assembly Library = typeof(Constants).Assembly;
 
     public static readonly Architecture Architecture = new ArchLoader().LoadAssemblies(Library).Build();
 

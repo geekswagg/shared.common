@@ -12,7 +12,7 @@ namespace Common.Contract {
       }
 
       var root = args.Length > 1 ? args[1] : RepoRoot.Find();
-      var catalog = new ContractCatalog(typeof(Backpack).Assembly);
+      var catalog = new ContractCatalog(typeof(Constants).Assembly);
       var outputs = catalog.Render();
 
       if (mode == "generate") {
