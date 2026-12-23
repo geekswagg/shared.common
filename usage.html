@@ -1,0 +1,106 @@
+<h1 id="usage-guide">Usage guide</h1>
+
+<p>Every example here was compiled against the package and run. The comments show the real output.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Extensions</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Formatting</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.IO</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Linq</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Reflection.Extensions</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Newtonsoft.Json</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="strings">Strings</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="s">"Hello, wonderful world of extension methods"</span><span class="p">.</span><span class="nf">Truncate</span><span class="p">(</span><span class="m">20</span><span class="p">);</span>       <span class="c1">// "Hello, wonderful wor..."</span>
+<span class="s">"Hello, wonderful world of extension methods"</span><span class="p">.</span><span class="nf">TruncateWords</span><span class="p">(</span><span class="m">3</span><span class="p">);</span>   <span class="c1">// "Hello, wonderful world..."</span>
+<span class="s">"The quick brown fox"</span><span class="p">.</span><span class="nf">WordCount</span><span class="p">();</span>                                <span class="c1">// 4</span>
+<span class="s">"ada@example.com"</span><span class="p">.</span><span class="nf">IsEmailValid</span><span class="p">();</span>                                 <span class="c1">// true</span>
+<span class="s">"Crème Brûlée"</span><span class="p">.</span><span class="nf">RemoveAccents</span><span class="p">();</span>                                   <span class="c1">// "Creme Brulee"</span>
+<span class="s">"hello world"</span><span class="p">.</span><span class="nf">ToTitleCase</span><span class="p">();</span>                                      <span class="c1">// "Hello World"</span>
+<span class="s">"hello world"</span><span class="p">.</span><span class="nf">ToBase64String</span><span class="p">();</span>                                   <span class="c1">// "aGVsbG8gd29ybGQ="</span>
+<span class="s">"Release notes for 2.0"</span><span class="p">.</span><span class="nf">ContainsAnyOf</span><span class="p">(</span><span class="s">"notes"</span><span class="p">,</span> <span class="s">"log"</span><span class="p">);</span>            <span class="c1">// true</span>
+<span class="s">"42"</span><span class="p">.</span><span class="nf">ToInt</span><span class="p">()</span> <span class="p">+</span> <span class="m">1</span><span class="p">;</span>                                                 <span class="c1">// 43</span>
+</code></pre></div></div>
+
+<p>Other helpers: <code class="language-plaintext highlighter-rouge">ContainsAll</code>, <code class="language-plaintext highlighter-rouge">EqualsOIC</code> (equals, ignoring case), <code class="language-plaintext highlighter-rouge">StartsWithIOC</code>, <code class="language-plaintext highlighter-rouge">HasDigit</code>, <code class="language-plaintext highlighter-rouge">IsValidNumber</code>, <code class="language-plaintext highlighter-rouge">GetStringAfter</code>, <code class="language-plaintext highlighter-rouge">GetStringBefore</code>, <code class="language-plaintext highlighter-rouge">DecodeHtml</code>, <code class="language-plaintext highlighter-rouge">ToGuid</code>, <code class="language-plaintext highlighter-rouge">ToStream</code>.</p>
+
+<h2 id="urls-and-slugs">URLs and slugs</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="s">"Hello, World! Ünïcode &amp; more"</span><span class="p">.</span><span class="nf">GenerateUrlSlug</span><span class="p">();</span>   <span class="c1">// "hello-world-unicode-more"</span>
+<span class="n">UrlExts</span><span class="p">.</span><span class="nf">IsValidUrl</span><span class="p">(</span><span class="s">"https://example.com/a"</span><span class="p">);</span>        <span class="c1">// true</span>
+<span class="k">new</span> <span class="nf">Uri</span><span class="p">(</span><span class="s">"https://example.com/search?term=net&amp;page=2"</span><span class="p">).</span><span class="nf">GetQueryStrings</span><span class="p">();</span>
+<span class="c1">// { "term": "net", "page": "2" }</span>
+</code></pre></div></div>
+
+<h2 id="money-sizes-and-dates">Money, sizes and dates</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="m">1234.5m</span><span class="p">.</span><span class="nf">ToMoney</span><span class="p">(</span><span class="n">Country</span><span class="p">.</span><span class="n">US</span><span class="p">);</span>                    <span class="c1">// "$ 1,234.50"</span>
+<span class="m">1234.5m</span><span class="p">.</span><span class="nf">ToMoney</span><span class="p">(</span><span class="n">Country</span><span class="p">.</span><span class="n">KE</span><span class="p">);</span>                    <span class="c1">// "Ksh 1,234.50"</span>
+<span class="m">1234567</span><span class="p">.</span><span class="nf">ToHuman</span><span class="p">();</span>                              <span class="c1">// "1,234,567"</span>
+<span class="m">5400000L</span><span class="p">.</span><span class="nf">HumanizeData</span><span class="p">(</span><span class="m">2</span><span class="p">);</span>                       <span class="c1">// "5.40 MB"</span>
+<span class="m">5400000L</span><span class="p">.</span><span class="nf">HumanizeData</span><span class="p">(</span><span class="n">DataFormat</span><span class="p">.</span><span class="n">MB</span><span class="p">,</span> <span class="m">1</span><span class="p">);</span>        <span class="c1">// "5.4 MB"</span>
+<span class="n">DateTime</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">.</span><span class="nf">AddHours</span><span class="p">(-</span><span class="m">3</span><span class="p">).</span><span class="nf">ToMoment</span><span class="p">();</span>        <span class="c1">// "3 hrs ago"</span>
+<span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromMinutes</span><span class="p">(</span><span class="m">95</span><span class="p">).</span><span class="nf">ToMoment</span><span class="p">();</span>            <span class="c1">// "1 hr ago"</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">DataFormat</code> has <code class="language-plaintext highlighter-rouge">Bytes</code>, <code class="language-plaintext highlighter-rouge">KB</code>, <code class="language-plaintext highlighter-rouge">MB</code>, <code class="language-plaintext highlighter-rouge">GB</code> and <code class="language-plaintext highlighter-rouge">TB</code>. <code class="language-plaintext highlighter-rouge">Country</code> has the full list of countries and their currency symbols.</p>
+
+<p class="note">Pass the precision to <code class="language-plaintext highlighter-rouge">HumanizeData</code>, <code class="language-plaintext highlighter-rouge">FormatBytes</code> and <code class="language-plaintext highlighter-rouge">FormatDataSize</code>. Calling them with no arguments is ambiguous and does not compile.</p>
+
+<h2 id="enums">Enums</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">enum</span> <span class="n">Status</span> <span class="p">{</span> <span class="p">[</span><span class="nf">Description</span><span class="p">(</span><span class="s">"Not started yet"</span><span class="p">)]</span> <span class="n">Pending</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">Active</span> <span class="p">=</span> <span class="m">2</span><span class="p">,</span> <span class="n">Done</span> <span class="p">=</span> <span class="m">3</span> <span class="p">}</span>
+
+<span class="n">Status</span><span class="p">.</span><span class="n">Active</span><span class="p">.</span><span class="nf">GetName</span><span class="p">();</span>                        <span class="c1">// "Active"</span>
+<span class="n">EnumExts</span><span class="p">.</span><span class="n">GetEnumPairs</span><span class="p">&lt;</span><span class="n">Status</span><span class="p">&gt;();</span>                <span class="c1">// { "Pending": 1, "Active": 2, "Done": 3 }</span>
+<span class="n">Status</span><span class="p">.</span><span class="n">Pending</span><span class="p">.</span><span class="nf">DescriptionAttr</span><span class="p">();</span>               <span class="c1">// "Not started yet"  (System.Reflection.Extensions)</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">GetEnumPairs2&lt;T&gt;()</code> returns the same pairs as <code class="language-plaintext highlighter-rouge">Dictionary&lt;int, string&gt;</code>.</p>
+
+<h2 id="collections">Collections</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">nums</span> <span class="p">=</span> <span class="n">Enumerable</span><span class="p">.</span><span class="nf">Range</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">6</span><span class="p">);</span>
+
+<span class="n">nums</span><span class="p">.</span><span class="nf">RemoveWhere</span><span class="p">(</span><span class="n">n</span> <span class="p">=&gt;</span> <span class="n">n</span> <span class="p">%</span> <span class="m">2</span> <span class="p">==</span> <span class="m">0</span><span class="p">);</span>              <span class="c1">// 1,3,5   (lazy: it is an IEnumerable)</span>
+<span class="n">nums</span><span class="p">.</span><span class="nf">ForEach</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">Console</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"</span><span class="p">{</span><span class="n">i</span><span class="p">}</span><span class="s">:</span><span class="p">{</span><span class="n">n</span><span class="p">}</span><span class="s"> "</span><span class="p">));</span>   <span class="c1">// 0:1 1:2 2:3 3:4 4:5 5:6</span>
+<span class="n">nums</span><span class="p">.</span><span class="nf">GetIndexOf</span><span class="p">((</span><span class="n">Func</span><span class="p">&lt;</span><span class="kt">int</span><span class="p">,</span> <span class="kt">bool</span><span class="p">&gt;)(</span><span class="n">n</span> <span class="p">=&gt;</span> <span class="n">n</span> <span class="p">==</span> <span class="m">4</span><span class="p">));</span>      <span class="c1">// 3</span>
+<span class="n">nums</span><span class="p">.</span><span class="nf">ToObservableCollection</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p class="note"><code class="language-plaintext highlighter-rouge">RemoveWhere</code> does not change the source. It returns the elements that do not match the predicate, and the result is evaluated when you enumerate it.</p>
+
+<h2 id="reflection">Reflection</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">person</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Person</span> <span class="p">{</span> <span class="n">Name</span> <span class="p">=</span> <span class="s">"Ada"</span><span class="p">,</span> <span class="n">Age</span> <span class="p">=</span> <span class="m">36</span> <span class="p">};</span>
+
+<span class="n">person</span><span class="p">.</span><span class="nf">SetPropertyValue</span><span class="p">(</span><span class="s">"Age"</span><span class="p">,</span> <span class="m">37</span><span class="p">);</span>
+<span class="n">person</span><span class="p">.</span><span class="n">GetPropertyValue</span><span class="p">&lt;</span><span class="n">Person</span><span class="p">,</span> <span class="kt">int</span><span class="p">&gt;(</span><span class="s">"Age"</span><span class="p">);</span>    <span class="c1">// 37</span>
+<span class="n">person</span><span class="p">.</span><span class="nf">GetPropertyValue</span><span class="p">(</span><span class="s">"Name"</span><span class="p">);</span>                <span class="c1">// "Ada" (as object)</span>
+</code></pre></div></div>
+
+<p>Property descriptors are cached per type, so repeated calls are cheaper than raw reflection.</p>
+
+<h2 id="json">JSON</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">json</span> <span class="p">=</span> <span class="n">person</span><span class="p">.</span><span class="nf">ToJson</span><span class="p">();</span>            <span class="c1">// indented JSON</span>
+<span class="n">json</span><span class="p">.</span><span class="nf">IsValidJson</span><span class="p">();</span>                    <span class="c1">// true</span>
+<span class="n">json</span><span class="p">.</span><span class="n">DeserializeTo</span><span class="p">&lt;</span><span class="n">Person</span><span class="p">&gt;().</span><span class="n">Name</span><span class="p">;</span>     <span class="c1">// "Ada"</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">ToJson</code> and <code class="language-plaintext highlighter-rouge">DeserializeTo</code> use <code class="language-plaintext highlighter-rouge">Newtonsoft.Json</code>. Overloads accept <code class="language-plaintext highlighter-rouge">JsonSerializerSettings</code>, <code class="language-plaintext highlighter-rouge">Formatting</code>, converters, a contract resolver and a <code class="language-plaintext highlighter-rouge">ReferenceLoopHandling</code> value.</p>
+
+<h2 id="files">Files</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">FileExts</span><span class="p">.</span><span class="nf">IsFileNameValid</span><span class="p">(</span><span class="s">"report?.txt"</span><span class="p">);</span>        <span class="c1">// false</span>
+<span class="n">FileExts</span><span class="p">.</span><span class="nf">ToSafeFileName</span><span class="p">(</span><span class="s">"report?.txt"</span><span class="p">);</span>         <span class="c1">// "report.txt"</span>
+<span class="s">"a/b:c.txt"</span><span class="p">.</span><span class="nf">CleanFileName</span><span class="p">();</span>                    <span class="c1">// "abc.txt"</span>
+</code></pre></div></div>
+
+<h2 id="numbers">Numbers</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="m">5</span><span class="p">.</span><span class="nf">IsPositive</span><span class="p">();</span>     <span class="c1">// true</span>
+<span class="m">5</span><span class="p">.</span><span class="nf">Negate</span><span class="p">();</span>         <span class="c1">// -5</span>
+</code></pre></div></div>

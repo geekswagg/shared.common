@@ -1,0 +1,182 @@
+<h1 id="improvement-roadmap">Improvement roadmap</h1>
+
+<p>This is a plan, not a promise. Items are ordered by value and risk. Anything that changes the public API follows semantic versioning:
+additions are a minor version, and a break needs a major version and an entry in the <a href="/shared.common/migration.html">migration guide</a>.
+Performance changes ship only with before and after BenchmarkDotNet numbers.</p>
+
+<h2 id="now-20x-and-21">Now: 2.0.x and 2.1</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Why</th>
+      <th>Version</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Add <code class="language-plaintext highlighter-rouge">net8.0</code> and <code class="language-plaintext highlighter-rouge">net10.0</code> targets next to <code class="language-plaintext highlighter-rouge">netstandard2.0</code></td>
+      <td>Newer runtimes get newer APIs and a newer C# version, with no change for .NET Framework users. Keeping <code class="language-plaintext highlighter-rouge">netstandard2.0</code> avoids a breaking change</td>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <td>System.Text.Json overloads for the JSON helpers, on the <code class="language-plaintext highlighter-rouge">net8.0</code> and <code class="language-plaintext highlighter-rouge">net10.0</code> targets only, under new names. The Newtonsoft overloads are marked <code class="language-plaintext highlighter-rouge">[Obsolete]</code> with a pointer to the replacement</td>
+      <td>Part of moving off Newtonsoft (see below). Additive, so nothing existing changes</td>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <td>Run the benchmark workflow and publish the results on this site</td>
+      <td>The suites exist, but only smoke runs have been done, so there are no numbers to show yet</td>
+      <td>2.0.x (tooling)</td>
+    </tr>
+    <tr>
+      <td>Confirm the GitHub Actions workflows (Build, Security, Benchmarks) on their first runs</td>
+      <td>They have never run. Trivy has not run at all</td>
+      <td>2.0.x (tooling)</td>
+    </tr>
+    <tr>
+      <td>Thread-safe random numbers</td>
+      <td><code class="language-plaintext highlighter-rouge">Constants.random</code> is one shared <code class="language-plaintext highlighter-rouge">Random</code>, which is not thread safe. Use a per-thread source internally</td>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <td>Regex safety</td>
+      <td>Several <code class="language-plaintext highlighter-rouge">Regex</code> calls have no timeout, and <code class="language-plaintext highlighter-rouge">StringExts.Matches</code> builds a pattern from caller input. Add timeouts and an overload that escapes</td>
+      <td>2.1</td>
+    </tr>
+    <tr>
+      <td>Fill in XML documentation</td>
+      <td>Many <code class="language-plaintext highlighter-rouge">&lt;summary&gt;</code> blocks are empty. IntelliSense is the first documentation users see</td>
+      <td>2.1</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="next-allocation-and-speed">Next: allocation and speed</h2>
+
+<p>Each item needs a benchmark first. If the numbers do not show a gain, the change does not ship.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Span&lt;T&gt;</code> based paths for the string helpers (<code class="language-plaintext highlighter-rouge">Truncate</code>, <code class="language-plaintext highlighter-rouge">Shorten</code>, <code class="language-plaintext highlighter-rouge">RemoveAccents</code>, slug generation) on the new targets.</li>
+  <li>Cached or compiled regexes with <code class="language-plaintext highlighter-rouge">RegexOptions.Compiled</code> where the benchmark says it pays.</li>
+  <li>Reflection helpers using compiled delegates, and the property-descriptor cache.</li>
+  <li>JSON benchmarks (<code class="language-plaintext highlighter-rouge">ToJson</code>, <code class="language-plaintext highlighter-rouge">DeserializeTo</code>, <code class="language-plaintext highlighter-rouge">IsValidJson</code>) before any JSON change, comparing Newtonsoft and System.Text.Json.</li>
+  <li><code class="language-plaintext highlighter-rouge">HumanizeData</code> and <code class="language-plaintext highlighter-rouge">ToMoney</code> formatting without intermediate strings.</li>
+  <li>A trimming and AOT check (<code class="language-plaintext highlighter-rouge">IsTrimmable</code>, <code class="language-plaintext highlighter-rouge">IsAotCompatible</code>) on the <code class="language-plaintext highlighter-rouge">net8.0</code> and <code class="language-plaintext highlighter-rouge">net10.0</code> targets.</li>
+</ul>
+
+<h2 id="later-30-breaking-changes-batched">Later: 3.0 (breaking changes, batched)</h2>
+
+<p>These are known debts, recorded as exceptions in the architecture rules. They cannot be fixed without a major version.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Debt</th>
+      <th>Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10 mutable public static fields (<code class="language-plaintext highlighter-rouge">DataSizeExts.OneKb</code>, <code class="language-plaintext highlighter-rouge">DateTimeExts.DateFormat</code>, …)</td>
+      <td>Make them <code class="language-plaintext highlighter-rouge">const</code> or <code class="language-plaintext highlighter-rouge">static readonly</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Constants.random</code> is lowercase</td>
+      <td>Rename to PascalCase</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Common.IBaseInterface</code> is an abstract class named like an interface</td>
+      <td>Rename or turn it into a real interface</td>
+    </tr>
+    <tr>
+      <td>Namespace cycles: <code class="language-plaintext highlighter-rouge">Common</code> and <code class="language-plaintext highlighter-rouge">Common.Models</code>; <code class="language-plaintext highlighter-rouge">System.Formatting</code> and <code class="language-plaintext highlighter-rouge">System.Globalization</code></td>
+      <td>Break the cycles</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">HumanizeData()</code>, <code class="language-plaintext highlighter-rouge">FormatBytes()</code> and siblings are ambiguous without arguments</td>
+      <td>Remove the duplicate overloads</td>
+    </tr>
+    <tr>
+      <td>Namespaces deeper than two levels, and namespaces inside <code class="language-plaintext highlighter-rouge">System</code></td>
+      <td>Move to <code class="language-plaintext highlighter-rouge">Common.*</code> namespaces, with type forwarding for a transition</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Backpack</code> (obsolete)</td>
+      <td>Remove</td>
+    </tr>
+    <tr>
+      <td>Newtonsoft.Json is the only dependency, and its types are in the public API (<code class="language-plaintext highlighter-rouge">JsonSerializerSettings</code>, <code class="language-plaintext highlighter-rouge">Formatting</code>, <code class="language-plaintext highlighter-rouge">JsonConverter</code>, <code class="language-plaintext highlighter-rouge">IContractResolver</code>, <code class="language-plaintext highlighter-rouge">ReferenceLoopHandling</code>)</td>
+      <td>Remove the Newtonsoft overloads and the dependency, see the plan below</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="moving-off-newtonsoftjson">Moving off Newtonsoft.Json</h2>
+
+<p>The goal is a library with no package dependencies. It is staged, because Newtonsoft types appear in the public API, so removing them is a breaking change.
+System.Text.Json is only part of the framework on .NET 6 and later. On <code class="language-plaintext highlighter-rouge">netstandard2.0</code> it is a NuGet package with its own dependencies,
+so swapping it in everywhere would make .NET Framework users worse off.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th>Version</th>
+      <th>What happens</th>
+      <th>Who is affected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Measure</td>
+      <td>2.0.x</td>
+      <td>Benchmark <code class="language-plaintext highlighter-rouge">ToJson</code>, <code class="language-plaintext highlighter-rouge">DeserializeTo</code> and <code class="language-plaintext highlighter-rouge">IsValidJson</code> with both libraries. Record where the output differs</td>
+      <td>Nobody</td>
+    </tr>
+    <tr>
+      <td>2. Add</td>
+      <td>2.1</td>
+      <td>System.Text.Json based overloads on the <code class="language-plaintext highlighter-rouge">net8.0</code> and <code class="language-plaintext highlighter-rouge">net10.0</code> targets, under new names so existing calls do not change. Mark the Newtonsoft overloads <code class="language-plaintext highlighter-rouge">[Obsolete]</code> with a message that names the replacement</td>
+      <td>Nobody breaks. New warnings appear for callers of the obsolete overloads</td>
+    </tr>
+    <tr>
+      <td>3. Keep</td>
+      <td>2.x</td>
+      <td>Newtonsoft keeps working on <code class="language-plaintext highlighter-rouge">netstandard2.0</code>, so .NET Framework users are not affected</td>
+      <td>Nobody</td>
+    </tr>
+    <tr>
+      <td>4. Remove</td>
+      <td>3.0</td>
+      <td>Remove the Newtonsoft overloads and the dependency. The <a href="/shared.common/migration.html">migration guide</a> lists the output differences</td>
+      <td>Callers of the obsolete overloads</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Alternative to stage 4: move the Newtonsoft helpers into a separate package (for example <code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common.Json.Newtonsoft</code>).
+Users who still need Newtonsoft opt in, and the core package has no dependencies. It is a larger restructure and also breaks callers of those methods,
+so it would still be a 3.0 change.</p>
+
+<p>Output differences to document before stage 2:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ToJson()</code> writes indented JSON with the property names as declared. System.Text.Json writes compact JSON by default.</li>
+  <li>Case sensitivity, enum handling, number handling and reference loops are different.</li>
+  <li><code class="language-plaintext highlighter-rouge">IsValidJson</code> must give the same answer for the same input, and tests must pin that.</li>
+</ul>
+
+<h2 id="quality-and-tooling">Quality and tooling</h2>
+
+<ul>
+  <li>Lower the 265 lines over 100 columns toward zero (<code class="language-plaintext highlighter-rouge">STYLE-001</code> ratchets this down).</li>
+  <li>Pay down the Semgrep warnings (shared <code class="language-plaintext highlighter-rouge">Random</code>, <code class="language-plaintext highlighter-rouge">Regex</code> without timeouts).</li>
+  <li>Generate more of the documentation from the contract, so it cannot drift. The <a href="/shared.common/reference/api.html">API reference</a> and <a href="/shared.common/reference/features.html">Features</a> already are.</li>
+  <li>Enable private vulnerability reporting, so the link in <code class="language-plaintext highlighter-rouge">SECURITY.md</code> works.</li>
+</ul>
+
+<h2 id="how-to-influence-it">How to influence it</h2>
+
+<p>Open an <a href="https://github.com/geekswagg/shared.common/issues">issue</a> with the method, the use case and, for performance, a benchmark.</p>

@@ -1,0 +1,37 @@
+<h1 id="contributing">Contributing</h1>
+
+<h2 id="set-up">Set up</h2>
+
+<p>You need the .NET 10 SDK. The library targets <code class="language-plaintext highlighter-rouge">netstandard2.0</code>, and the tests and tools run on .NET 10.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/geekswagg/shared.common.git
+<span class="nb">cd </span>shared.common
+dotnet <span class="nb">test </span>tests/Common.UnitTests.csproj <span class="nt">-c</span> Release
+</code></pre></div></div>
+
+<h2 id="the-gates">The gates</h2>
+
+<p>Run these before you open a pull request. CI runs the same checks.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet format whitespace Shared.Common.sln <span class="nt">--verify-no-changes</span>
+dotnet build tools/Common.StyleCheck <span class="nt">-c</span> Release
+dotnet <span class="nb">test </span>tests/Common.UnitTests.csproj <span class="nt">-c</span> Release
+dotnet <span class="nb">test </span>tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj <span class="nt">-c</span> Release
+dotnet pack src/Common.csproj <span class="nt">-c</span> Release <span class="nt">-o</span> /tmp/pack
+</code></pre></div></div>
+
+<h2 id="rules">Rules</h2>
+
+<ul>
+  <li><strong>The public API is a contract.</strong> Do not remove or change a public member. When you add one on purpose, run
+<code class="language-plaintext highlighter-rouge">dotnet run --project tools/Common.Contract -- generate</code> and commit <code class="language-plaintext highlighter-rouge">contracts/</code> and <code class="language-plaintext highlighter-rouge">Docs/architecture/</code>.</li>
+  <li><strong>Follow the <a href="/shared.common/reference/style.html">code style</a>.</strong> It is the Google C# Style Guide. <code class="language-plaintext highlighter-rouge">dotnet format whitespace Shared.Common.sln</code> fixes most of it.</li>
+  <li><strong>Architecture rules ratchet.</strong> New violations fail the build, and a fixed one must be removed from the known-debt list. See the <a href="/shared.common/reference/architecture-rules.html">rules</a>.</li>
+  <li><strong>Performance claims need numbers.</strong> Include a BenchmarkDotNet before and after.</li>
+  <li><strong>No new package dependencies</strong> without discussion.</li>
+  <li><strong>Security.</strong> Report vulnerabilities as described in the <a href="/shared.common/reference/security.html">security policy</a>, not in a public issue.</li>
+</ul>
+
+<h2 id="releases">Releases</h2>
+
+<p>Maintainers publish by pushing a <code class="language-plaintext highlighter-rouge">v*</code> tag on <code class="language-plaintext highlighter-rouge">master</code>. AppVeyor builds, tests and pushes the package to NuGet. A published version can never be replaced.</p>

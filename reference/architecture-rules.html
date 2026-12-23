@@ -1,0 +1,117 @@
+
+<h1 id="architecture-rules-and-how-their-outcome-is-published">Architecture rules and how their outcome is published</h1>
+
+<p>The architecture of <code class="language-plaintext highlighter-rouge">Common.dll</code> is enforced by tests in <code class="language-plaintext highlighter-rouge">tests/Common.ArchitectureTests</code>, built on
+<a href="https://github.com/TNG/ArchUnitNET">ArchUnitNET</a>. The public contract is reverse-engineered by <code class="language-plaintext highlighter-rouge">tools/Common.Contract</code>.
+Both run on every GitHub Actions and AppVeyor build.</p>
+
+<h2 id="rules">Rules</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Rule</th>
+      <th>Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ARCH-001</td>
+      <td><code class="language-plaintext highlighter-rouge">Common.Models</code> and <code class="language-plaintext highlighter-rouge">Common.Enums</code> do not depend on the behaviour modules (extensions, formatting, IO, reflection, JSON)</td>
+      <td>Data contracts stay stable underneath the modules that change</td>
+    </tr>
+    <tr>
+      <td>ARCH-002</td>
+      <td>Nothing depends on <code class="language-plaintext highlighter-rouge">HttpHandler</code></td>
+      <td>Networking stays a leaf, pure helpers stay pure</td>
+    </tr>
+    <tr>
+      <td>ARCH-003</td>
+      <td>Only <code class="language-plaintext highlighter-rouge">System*</code>, <code class="language-plaintext highlighter-rouge">Microsoft*</code>, <code class="language-plaintext highlighter-rouge">netstandard</code> and <code class="language-plaintext highlighter-rouge">Newtonsoft.Json</code> are referenced</td>
+      <td>The library stays dependency-light</td>
+    </tr>
+    <tr>
+      <td>ARCH-004</td>
+      <td>Classes named <code class="language-plaintext highlighter-rouge">*Exts</code> or <code class="language-plaintext highlighter-rouge">*Utils</code> are static</td>
+      <td>Extension holders have no state</td>
+    </tr>
+    <tr>
+      <td>ARCH-005</td>
+      <td>Types named <code class="language-plaintext highlighter-rouge">I&lt;Name&gt;</code> are interfaces</td>
+      <td>Naming does not lie. Known debt: <code class="language-plaintext highlighter-rouge">Common.IBaseInterface</code> is an abstract class</td>
+    </tr>
+    <tr>
+      <td>ARCH-006</td>
+      <td>Attributes end with <code class="language-plaintext highlighter-rouge">Attribute</code>, delegates with <code class="language-plaintext highlighter-rouge">EventHandler</code></td>
+      <td>Framework naming</td>
+    </tr>
+    <tr>
+      <td>ARCH-007</td>
+      <td>No mutable public static fields</td>
+      <td>Thread safety. Known debt: 10 fields (see the report)</td>
+    </tr>
+    <tr>
+      <td>ARCH-008</td>
+      <td>The namespace dependency graph is acyclic</td>
+      <td>Modules can be split and tested alone. Known debt: 2 cycles</td>
+    </tr>
+    <tr>
+      <td>ARCH-009</td>
+      <td>The set of public namespaces is pinned</td>
+      <td>Moving a public type breaks consumers</td>
+    </tr>
+    <tr>
+      <td>STYLE-001</td>
+      <td>Source lines are at most 100 columns</td>
+      <td>Google C# style. A per-file ratchet, see <a href="style.html">STYLE.md</a></td>
+    </tr>
+    <tr>
+      <td>CONTRACT</td>
+      <td><code class="language-plaintext highlighter-rouge">contracts/</code> and <code class="language-plaintext highlighter-rouge">Docs/architecture/FEATURES.md</code> match the compiled API</td>
+      <td>Every API change is deliberate and reviewed</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Known debt is accepted and visible, never hidden: new violations fail the build, and fixing debt requires deleting its exception
+(a stale exception also fails). <code class="language-plaintext highlighter-rouge">RuleEngineTests</code> proves the dependency checks see real dependencies, so a rule cannot pass by matching nothing.</p>
+
+<h2 id="what-is-published">What is published</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Output</th>
+      <th>Where</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">contracts/public-api.txt</code></td>
+      <td>Every public type and member, sorted. The diff is the API review. Committed.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">contracts/features.json</code></td>
+      <td>Machine-readable modules, types, contracts and extension targets, with the API SHA-256. Committed.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Docs/architecture/FEATURES.md</code></td>
+      <td>Human-readable features and architecture overview. Committed.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">artifacts/architecture/architecture-report.md</code> and <code class="language-plaintext highlighter-rouge">.json</code></td>
+      <td>Result of every rule. GitHub Actions job summary and <code class="language-plaintext highlighter-rouge">architecture-report</code> artifact; AppVeyor <code class="language-plaintext highlighter-rouge">ArchitectureReport</code> artifact.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All generated files are deterministic: no timestamps, ordinal sorting, LF line endings.</p>
+
+<h2 id="commands">Commands</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet run <span class="nt">--project</span> tools/Common.Contract <span class="nt">--</span> generate    <span class="c"># after an intended API change</span>
+dotnet run <span class="nt">--project</span> tools/Common.Contract <span class="nt">--</span> check
+dotnet <span class="nb">test </span>tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj <span class="nt">-c</span> Release
+</code></pre></div></div>
+

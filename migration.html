@@ -1,0 +1,79 @@
+<h1 id="migrating-from-sharedcommon">Migrating from <code class="language-plaintext highlighter-rouge">Shared.Common</code></h1>
+
+<p><code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code> is a stable build of <a href="https://github.com/tmacharia/shared.common">Shared.Common</a> <code class="language-plaintext highlighter-rouge">2.0.0-beta</code> by Timothy Macharia, used under the MIT licence.
+The namespaces, the assembly name (<code class="language-plaintext highlighter-rouge">Common</code>) and the public API are the same. Packing fails if they drift from the beta, so the swap is a package change only.</p>
+
+<h2 id="steps">Steps</h2>
+
+<ol>
+  <li>Remove the <code class="language-plaintext highlighter-rouge">Shared.Common</code> package reference.</li>
+  <li>Add <code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code>.</li>
+  <li>Restore and rebuild. No code changes are needed.</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet remove package Shared.Common
+dotnet add package ForgeFusion.Shared.Common
+</code></pre></div></div>
+
+<p class="warning">Never reference both packages in one project. Both contain <code class="language-plaintext highlighter-rouge">Common.dll</code>, and the build or the runtime will pick one at random.</p>
+
+<h2 id="what-changed">What changed</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Package id</td>
+      <td><code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code></td>
+    </tr>
+    <tr>
+      <td>Version</td>
+      <td>2.0.0 stable, then 2.0.1. Semantic versioning from here</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Newtonsoft.Json</code></td>
+      <td>13.0.4</td>
+    </tr>
+    <tr>
+      <td>Publishing</td>
+      <td>Version tags on <code class="language-plaintext highlighter-rouge">master</code>, through AppVeyor</td>
+    </tr>
+    <tr>
+      <td>Quality</td>
+      <td>Architecture rules, security scanning and the Google C# style on every build</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="version-history">Version history</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Version</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2.0.1</td>
+      <td>README fixes for nuget.org, original stack trace kept on rethrow. No API change</td>
+    </tr>
+    <tr>
+      <td>2.0.0</td>
+      <td>First stable ForgeFusion build</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>See the <a href="/shared.common/reference/changelog.html">changelog</a> for details.</p>
+
+<h2 id="upgrading-within-forgefusionsharedcommon">Upgrading within ForgeFusion.Shared.Common</h2>
+
+<p>The public API is a contract. Additions arrive in minor versions and a break needs a major version. The <a href="/shared.common/roadmap.html">roadmap</a> lists
+the changes that would be breaking, so you can see them coming.</p>

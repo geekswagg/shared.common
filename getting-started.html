@@ -1,0 +1,111 @@
+<h1 id="getting-started">Getting started</h1>
+
+<h2 id="install">Install</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet add package ForgeFusion.Shared.Common
+</code></pre></div></div>
+
+<p>or in a project file:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;PackageReference</span> <span class="na">Include=</span><span class="s">"ForgeFusion.Shared.Common"</span> <span class="na">Version=</span><span class="s">"2.0.1"</span> <span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<p>The only dependency is <code class="language-plaintext highlighter-rouge">Newtonsoft.Json</code>. The package targets <code class="language-plaintext highlighter-rouge">netstandard2.0</code>, so it works with:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Runtime</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>.NET Framework</td>
+      <td>4.6.1</td>
+    </tr>
+    <tr>
+      <td>.NET Core</td>
+      <td>2.0</td>
+    </tr>
+    <tr>
+      <td>.NET and .NET 5+</td>
+      <td>any</td>
+    </tr>
+    <tr>
+      <td>Mono, Xamarin, Unity</td>
+      <td>versions that implement .NET Standard 2.0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="warning">Do not reference both <code class="language-plaintext highlighter-rouge">Shared.Common</code> and <code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code> in one project. Both contain <code class="language-plaintext highlighter-rouge">Common.dll</code>.</p>
+
+<h2 id="namespaces">Namespaces</h2>
+
+<p>The extension methods live in a few namespaces. Add the ones you need:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>You want</th>
+      <th>Add</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Strings, URLs, enums (<code class="language-plaintext highlighter-rouge">StringExts</code>, <code class="language-plaintext highlighter-rouge">UrlExts</code>, <code class="language-plaintext highlighter-rouge">EnumExts</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">using System.Extensions;</code></td>
+    </tr>
+    <tr>
+      <td>Money, data sizes, dates and <code class="language-plaintext highlighter-rouge">ToHuman()</code>, <code class="language-plaintext highlighter-rouge">DataFormat</code>, <code class="language-plaintext highlighter-rouge">Country</code></td>
+      <td><code class="language-plaintext highlighter-rouge">using System.Formatting;</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ToJson()</code>, <code class="language-plaintext highlighter-rouge">DeserializeTo&lt;T&gt;()</code>, <code class="language-plaintext highlighter-rouge">IsValidJson()</code></td>
+      <td><code class="language-plaintext highlighter-rouge">using Newtonsoft.Json;</code></td>
+    </tr>
+    <tr>
+      <td>Collection helpers (<code class="language-plaintext highlighter-rouge">RemoveWhere</code>, <code class="language-plaintext highlighter-rouge">ForEach</code>, …)</td>
+      <td><code class="language-plaintext highlighter-rouge">using System.Linq;</code></td>
+    </tr>
+    <tr>
+      <td>File names and streams</td>
+      <td><code class="language-plaintext highlighter-rouge">using System.IO;</code></td>
+    </tr>
+    <tr>
+      <td>Reflection helpers and <code class="language-plaintext highlighter-rouge">DescriptionAttr()</code></td>
+      <td><code class="language-plaintext highlighter-rouge">using System.Reflection.Extensions;</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IsPositive()</code> and <code class="language-plaintext highlighter-rouge">Negate()</code></td>
+      <td><code class="language-plaintext highlighter-rouge">using System;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The <a href="/shared.common/reference/api.html">API reference</a> lists every type. <a href="/shared.common/reference/features.html">Features</a> lists the namespaces with their sizes.</p>
+
+<h2 id="a-first-program">A first program</h2>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Extensions</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Formatting</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"ada@example.com"</span><span class="p">.</span><span class="nf">IsEmailValid</span><span class="p">());</span>         <span class="c1">// True</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="m">1234.5m</span><span class="p">.</span><span class="nf">ToMoney</span><span class="p">(</span><span class="n">Country</span><span class="p">.</span><span class="n">KE</span><span class="p">));</span>              <span class="c1">// Ksh 1,234.50</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="m">5400000L</span><span class="p">.</span><span class="nf">HumanizeData</span><span class="p">(</span><span class="m">2</span><span class="p">));</span>                 <span class="c1">// 5.40 MB</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">DateTime</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">.</span><span class="nf">AddHours</span><span class="p">(-</span><span class="m">3</span><span class="p">).</span><span class="nf">ToMoment</span><span class="p">());</span>  <span class="c1">// 3 hrs ago</span>
+</code></pre></div></div>
+
+<h2 id="things-to-know">Things to know</h2>
+
+<ul>
+  <li><strong>Pass the precision to the data-size helpers.</strong> <code class="language-plaintext highlighter-rouge">5L.HumanizeData()</code>, <code class="language-plaintext highlighter-rouge">FormatBytes()</code> and their siblings are ambiguous when called with no
+arguments, because two overloads both have defaults. Write <code class="language-plaintext highlighter-rouge">HumanizeData(2)</code>. This is a known issue on the <a href="/shared.common/roadmap.html">roadmap</a>.</li>
+  <li><strong>Lambdas and <code class="language-plaintext highlighter-rouge">GetIndexOf</code>.</strong> <code class="language-plaintext highlighter-rouge">GetIndexOf</code> has a <code class="language-plaintext highlighter-rouge">Func&lt;T, bool&gt;</code> and a <code class="language-plaintext highlighter-rouge">Predicate&lt;T&gt;</code> overload, so a bare lambda is ambiguous.
+Cast it: <code class="language-plaintext highlighter-rouge">list.GetIndexOf((Func&lt;int, bool&gt;)(n =&gt; n == 4))</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Backpack</code> is obsolete.</strong> It is still public, and it is not recommended for new code.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ToMoment()</code> is relative to now.</strong> It is meant for display. Do not parse its output.</li>
+  <li><strong>Thread safety.</strong> <code class="language-plaintext highlighter-rouge">Constants.random</code> is a shared <code class="language-plaintext highlighter-rouge">Random</code>, which is not thread safe. Do not use it from several threads.</li>
+</ul>

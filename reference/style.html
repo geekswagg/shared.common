@@ -1,0 +1,105 @@
+
+<h1 id="code-style-google-c-style-guide">Code style: Google C# Style Guide</h1>
+
+<p>This repository follows the <a href="https://google.github.io/styleguide/csharpguide.html">Google C# Style Guide</a>.
+The mechanical parts are in <a href="https://github.com/geekswagg/shared.common/blob/master/.editorconfig"><code class="language-plaintext highlighter-rouge">.editorconfig</code></a> and enforced by the build. The rest is checked in review.</p>
+
+<h2 id="what-is-enforced-and-where">What is enforced, and where</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Guide rule</th>
+      <th>How</th>
+      <th>Fails the build</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2-space indent, no tabs, K&amp;R braces, no break before <code class="language-plaintext highlighter-rouge">else</code>/<code class="language-plaintext highlighter-rouge">catch</code>, spacing</td>
+      <td><code class="language-plaintext highlighter-rouge">dotnet format whitespace Shared.Common.sln --verify-no-changes</code></td>
+      <td>yes (CI, AppVeyor, <code class="language-plaintext highlighter-rouge">/verify</code>)</td>
+    </tr>
+    <tr>
+      <td>Braces always used (IDE0011), modifier order (IDE0036), accessibility modifiers (IDE0040), <code class="language-plaintext highlighter-rouge">using</code> outside the namespace (IDE0065)</td>
+      <td>build with <code class="language-plaintext highlighter-rouge">EnforceCodeStyleInBuild</code>. <code class="language-plaintext highlighter-rouge">Directory.Build.props</code> for net10.0 projects, <code class="language-plaintext highlighter-rouge">tools/Common.StyleCheck</code> for <code class="language-plaintext highlighter-rouge">src/</code></td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td>Naming: PascalCase types, methods and public members; camelCase locals and parameters; <code class="language-plaintext highlighter-rouge">_camelCase</code> private, protected and internal fields and properties; <code class="language-plaintext highlighter-rouge">I</code> prefix for interfaces (IDE1006)</td>
+      <td>same</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td>100 column limit</td>
+      <td><code class="language-plaintext highlighter-rouge">STYLE-001</code> in the architecture tests, a per-file ratchet in <code class="language-plaintext highlighter-rouge">tests/Common.ArchitectureTests/line-length-baseline.txt</code></td>
+      <td>yes, for any file that gets worse</td>
+    </tr>
+    <tr>
+      <td>Comments, <code class="language-plaintext highlighter-rouge">var</code> usage, containers (<code class="language-plaintext highlighter-rouge">IReadOnlyList</code> vs <code class="language-plaintext highlighter-rouge">List</code>), LINQ chains, lambdas vs named methods, <code class="language-plaintext highlighter-rouge">out</code> placement, <code class="language-plaintext highlighter-rouge">ref</code> use, tuples</td>
+      <td>review, see <code class="language-plaintext highlighter-rouge">.claude/skills/google-csharp-style</code></td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">src/</code> targets <code class="language-plaintext highlighter-rouge">netstandard2.0</code> with C# 7.3, where the build does not run the code-style analyzers, so <code class="language-plaintext highlighter-rouge">tools/Common.StyleCheck</code>
+compiles the same sources as net10.0 with the analyzers on. Run <code class="language-plaintext highlighter-rouge">dotnet build tools/Common.StyleCheck -c Release</code>.</p>
+
+<h2 id="fixing-violations">Fixing violations</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet format whitespace Shared.Common.sln          <span class="c"># indentation, braces layout, spacing</span>
+dotnet build tools/Common.StyleCheck <span class="nt">-c</span> Release     <span class="c"># shows the remaining style errors in src/</span>
+</code></pre></div></div>
+
+<p>Commit formatting-only changes on their own so they can be listed in <code class="language-plaintext highlighter-rouge">.git-blame-ignore-revs</code>.</p>
+
+<h2 id="deliberate-exceptions">Deliberate exceptions</h2>
+
+<p>The guide is written for application code. This library is a public API, so some rules give way to compatibility:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Guide says</th>
+      <th>Here</th>
+      <th>Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Be sparing with extension methods</td>
+      <td>The library is extension methods</td>
+      <td>It is the library’s purpose and public API</td>
+    </tr>
+    <tr>
+      <td>Namespaces at most 2 levels deep</td>
+      <td><code class="language-plaintext highlighter-rouge">System.Reflection.Extensions</code>, <code class="language-plaintext highlighter-rouge">System.Linq.Expressions</code></td>
+      <td>Public namespaces, pinned by <code class="language-plaintext highlighter-rouge">ARCH-009</code>. Moving them is a breaking change</td>
+    </tr>
+    <tr>
+      <td>Public fields are PascalCase</td>
+      <td><code class="language-plaintext highlighter-rouge">Common.Constants.random</code></td>
+      <td>Public API. Renaming breaks consumers. Suppressed in place with a comment. Candidate for the next major version</td>
+    </tr>
+    <tr>
+      <td>Prefer <code class="language-plaintext highlighter-rouge">const</code>/<code class="language-plaintext highlighter-rouge">readonly</code></td>
+      <td>10 mutable public static fields</td>
+      <td>Public API, recorded as known debt in <code class="language-plaintext highlighter-rouge">ARCH-007</code></td>
+    </tr>
+    <tr>
+      <td>Use <code class="language-plaintext highlighter-rouge">out</code> for additional returns; avoid tuples</td>
+      <td>Existing members unchanged</td>
+      <td>Changing a signature is a breaking change</td>
+    </tr>
+    <tr>
+      <td>100 columns</td>
+      <td>265 existing long lines</td>
+      <td>Baseline in <code class="language-plaintext highlighter-rouge">line-length-baseline.txt</code>, reduce over time</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Never change a public name, signature or namespace to satisfy style. If a style rule conflicts with the public API, the API wins:
+add the exception here and suppress that one diagnostic in place with a reason.</p>
+

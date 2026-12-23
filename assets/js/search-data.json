@@ -1,0 +1,779 @@
+{"0": {
+    "doc": "API reference",
+    "title": "API reference",
+    "content": "The complete public API of the Common assembly, generated from the compiled package. Use the search box to find a method. Extension methods show this on their first parameter. This page lists signatures. The usage guide has examples. ",
+    "url": "/shared.common/reference/api.html",
+    
+    "relUrl": "/reference/api.html"
+  },"1": {
+    "doc": "API reference",
+    "title": "DisplayClassAttribute",
+    "content": "public class DisplayClassAttribute : System.Attribute public DisplayClassAttribute(string name) public DisplayClassAttribute(string name, string description) public string Description { get; set; } public string Name { get; set; } . ",
+    "url": "/shared.common/reference/api.html#displayclassattribute",
+    
+    "relUrl": "/reference/api.html#displayclassattribute"
+  },"2": {
+    "doc": "API reference",
+    "title": "SymbolAttribute",
+    "content": "public class SymbolAttribute : System.Attribute public SymbolAttribute(string symbolValue) public string Symbol { get; set; } . ",
+    "url": "/shared.common/reference/api.html#symbolattribute",
+    
+    "relUrl": "/reference/api.html#symbolattribute"
+  },"3": {
+    "doc": "API reference",
+    "title": "Backpack",
+    "content": "public static class Backpack public static System.Collections.Generic.IList&lt;T&gt; GetEntities&lt;T&gt;() where T : Common.Models.RootModel public static System.Collections.Generic.IList&lt;T&gt; GetEntities&lt;T&gt;(string path) where T : Common.Models.RootModel public static System.Collections.Generic.IList&lt;T&gt; Ordered&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; ts) where T : Common.Models.RootModel public static T AddOrUpdate&lt;T&gt;(T model) where T : Common.Models.RootModel public static T GetById&lt;T&gt;(string id) where T : Common.Models.RootModel public static T GetWhere&lt;T&gt;(System.Func&lt;T, bool&gt; predicate) where T : Common.Models.RootModel public static bool Contains&lt;T&gt;(string id) where T : Common.Models.RootModel public static bool ContainsWhere&lt;T&gt;(System.Func&lt;T, bool&gt; func) where T : Common.Models.RootModel public static string AppFolder { get; } public static string FolderName public static string GetAppFilePath&lt;T&gt;() public static string PredictFileName&lt;T&gt;() public static void Clear&lt;T&gt;() where T : Common.Models.RootModel public static void RemoveModel&lt;T&gt;(params string[] ids) where T : Common.Models.RootModel . ",
+    "url": "/shared.common/reference/api.html#backpack",
+    
+    "relUrl": "/reference/api.html#backpack"
+  },"4": {
+    "doc": "API reference",
+    "title": "Constants",
+    "content": "public static class Constants public const string EmailRegex = \"^(?(\\\")(\\\".+?(?&lt;!\\\\\\\\)\\\"@)|(([0-9a-z]((\\\\.(?!\\\\.))|[-!#\\\\$%&amp;'\\\\*\\\\+/=\\\\?\\\\^`\\\\{\\\\}\\\\|~\\\\w])*)(?&lt;=[0-9a-z])@))(?(\\\\[)(\\\\[(\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\])|(([0-9a-z][-0-9a-z]*[0-9a-z]*\\\\.)+[a-z0-9][\\\\-a-z0-9]{0,22}[a-z0-9]))$\" public const string TrailingText = \"...\" public const string UrlRegex = \"(https?:\\\\/\\\\/(?:www\\\\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\\\.[^\\\\s]{2,}|www\\\\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\\\\.[^\\\\s]{2,}|https?:\\\\/\\\\/(?:www\\\\.|(?!www))[a-zA-Z0-9]+\\\\.[^\\\\s]{2,}|www\\\\.[a-zA-Z0-9]+\\\\.[^\\\\s]{2,})\" public static System.Globalization.CultureInfo Culture { get; } public static System.Random random public static System.StringComparison StringComparison { get; set; } public static System.StringComparison StringComparisonIgnoreCase { get; } public static System.Text.Encoding Encoding { get; } . ",
+    "url": "/shared.common/reference/api.html#constants",
+    
+    "relUrl": "/reference/api.html#constants"
+  },"5": {
+    "doc": "API reference",
+    "title": "HttpVerb",
+    "content": "public enum HttpVerb : int public const Common.Enums.HttpVerb DELETE = 3 public const Common.Enums.HttpVerb GET = 0 public const Common.Enums.HttpVerb POST = 1 public const Common.Enums.HttpVerb PUT = 2 . ",
+    "url": "/shared.common/reference/api.html#httpverb",
+    
+    "relUrl": "/reference/api.html#httpverb"
+  },"6": {
+    "doc": "API reference",
+    "title": "HttpHandler",
+    "content": "public class HttpHandler : Common.IBaseInterface, Common.IHttpHandler, System.IDisposable protected virtual void Dispose(bool isDisposing) public HttpHandler() public HttpHandler(System.Net.Http.HttpClientHandler httpClientHandler) public System.Net.Http.HttpClient Client { get; } public System.Threading.Tasks.Task&lt;System.Net.Http.HttpResponseMessage&gt; GetAsync(System.Uri uri) public System.Threading.Tasks.Task&lt;System.Net.Http.HttpResponseMessage&gt; PostAsync(System.Uri uri, System.Net.Http.HttpContent content) public System.Uri BaseAddress { get; set; } public void AddHeader(string key, string value) . ",
+    "url": "/shared.common/reference/api.html#httphandler",
+    
+    "relUrl": "/reference/api.html#httphandler"
+  },"7": {
+    "doc": "API reference",
+    "title": "IBaseInterface",
+    "content": "public abstract class IBaseInterface : System.IDisposable protected IBaseInterface() protected virtual void Dispose(bool isDisposing) protected virtual void Finalize() public void Dispose() public void DisposeItem&lt;TItem&gt;(ref TItem item) . ",
+    "url": "/shared.common/reference/api.html#ibaseinterface",
+    
+    "relUrl": "/reference/api.html#ibaseinterface"
+  },"8": {
+    "doc": "API reference",
+    "title": "IHttpHandler",
+    "content": "public interface IHttpHandler : System.IDisposable public System.Net.Http.HttpClient Client { get; } public System.Uri BaseAddress { get; set; } public abstract System.Threading.Tasks.Task&lt;System.Net.Http.HttpResponseMessage&gt; GetAsync(System.Uri uri) public abstract System.Threading.Tasks.Task&lt;System.Net.Http.HttpResponseMessage&gt; PostAsync(System.Uri uri, System.Net.Http.HttpContent content) public abstract void AddHeader(string key, string value) . ",
+    "url": "/shared.common/reference/api.html#ihttphandler",
+    
+    "relUrl": "/reference/api.html#ihttphandler"
+  },"9": {
+    "doc": "API reference",
+    "title": "BaseModel",
+    "content": "public class BaseModel&lt;TKey&gt; public BaseModel() public System.DateTime Timestamp { get; set; } public TKey Id { get; set; } . ",
+    "url": "/shared.common/reference/api.html#basemodel",
+    
+    "relUrl": "/reference/api.html#basemodel"
+  },"10": {
+    "doc": "API reference",
+    "title": "MutableModel",
+    "content": "public class MutableModel : System.ComponentModel.INotifyPropertyChanged protected void NotifyPropertyChanged(string propertyName = \"\") public MutableModel() public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged . ",
+    "url": "/shared.common/reference/api.html#mutablemodel",
+    
+    "relUrl": "/reference/api.html#mutablemodel"
+  },"11": {
+    "doc": "API reference",
+    "title": "PropertyUpdateResult",
+    "content": "public class PropertyUpdateResult public PropertyUpdateResult() public PropertyUpdateResult(string propertyName, object oldValue, object newValue) public bool HasChanges { get; } public double PercentageChange { get; set; } public object NewValue { get; set; } public object OldValue { get; set; } public string PropertyName { get; set; } public virtual string ToString() . ",
+    "url": "/shared.common/reference/api.html#propertyupdateresult",
+    
+    "relUrl": "/reference/api.html#propertyupdateresult"
+  },"12": {
+    "doc": "API reference",
+    "title": "Result",
+    "content": "public class Result&lt;T&gt; public Result() public System.Collections.Generic.List&lt;System.Exception&gt; Errors { get; set; } public T Model { get; set; } public bool IsSuccess { get; } public string Message { get; set; } . ",
+    "url": "/shared.common/reference/api.html#result",
+    
+    "relUrl": "/reference/api.html#result"
+  },"13": {
+    "doc": "API reference",
+    "title": "RootModel",
+    "content": "public class RootModel : Common.Models.BaseModel&lt;string&gt; public RootModel() public System.DateTime? LastModified { get; set; } . ",
+    "url": "/shared.common/reference/api.html#rootmodel",
+    
+    "relUrl": "/reference/api.html#rootmodel"
+  },"14": {
+    "doc": "API reference",
+    "title": "UpdateResult",
+    "content": "public class UpdateResult&lt;TModel&gt; public System.Collections.Generic.ICollection&lt;Common.Models.PropertyUpdateResult&gt; PropertyUpdates { get; set; } public System.Collections.Generic.IEnumerable&lt;string&gt; GetChangesAsString() public TModel BaseModel { get; set; } public TModel UpdatedModel { get; set; } public UpdateResult() . ",
+    "url": "/shared.common/reference/api.html#updateresult",
+    
+    "relUrl": "/reference/api.html#updateresult"
+  },"15": {
+    "doc": "API reference",
+    "title": "Resources",
+    "content": "public class Resources public static System.Globalization.CultureInfo Culture { get; set; } public static System.Resources.ResourceManager ResourceManager { get; } public static string Days { get; } public static string DaysAgo { get; } public static string Hour { get; } public static string Hours { get; } public static string HoursAgo { get; } public static string In { get; } public static string InOneHr { get; } public static string InOneMin { get; } public static string InOneMonth { get; } public static string InOneSec { get; } public static string InOneYear { get; } public static string JustNow { get; } public static string Min { get; } public static string Mins { get; } public static string MinsAgo { get; } public static string Months { get; } public static string MonthsAgo { get; } public static string Ms { get; } public static string OneHrAgo { get; } public static string OneMinAgo { get; } public static string OneMonthAgo { get; } public static string OneSecAgo { get; } public static string OneYearAgo { get; } public static string Sec { get; } public static string Secs { get; } public static string SecsAgo { get; } public static string Today { get; } public static string Tomorrow { get; } public static string Years { get; } public static string YearsAgo { get; } public static string Yesterday { get; } . ",
+    "url": "/shared.common/reference/api.html#resources",
+    
+    "relUrl": "/reference/api.html#resources"
+  },"16": {
+    "doc": "API reference",
+    "title": "JsonExts",
+    "content": "public static class JsonExts public static T DeserializeTo&lt;T&gt;(this string json) public static T DeserializeTo&lt;T&gt;(this string json, Newtonsoft.Json.ReferenceLoopHandling loopHandling) public static TResult DeserializeTo&lt;TResult&gt;(this string json, Newtonsoft.Json.Serialization.IContractResolver resolver = null) where TResult : class public static bool IsValidJson(this string json) public static string ToJson&lt;T&gt;(this T value) where T : class public static string ToJson&lt;T&gt;(this T value, Newtonsoft.Json.Formatting formatting) where T : class public static string ToJson&lt;T&gt;(this T value, Newtonsoft.Json.JsonSerializerSettings settings) where T : class public static string ToJson&lt;T&gt;(this T value, params Newtonsoft.Json.JsonConverter[] converters) where T : class . ",
+    "url": "/shared.common/reference/api.html#jsonexts",
+    
+    "relUrl": "/reference/api.html#jsonexts"
+  },"17": {
+    "doc": "API reference",
+    "title": "BoolEventHandler",
+    "content": "public delegate BoolEventHandler public BoolEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(bool b, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(bool b) . ",
+    "url": "/shared.common/reference/api.html#booleventhandler",
+    
+    "relUrl": "/reference/api.html#booleventhandler"
+  },"18": {
+    "doc": "API reference",
+    "title": "BytesEventHandler",
+    "content": "public delegate BytesEventHandler public BytesEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(byte[] bytes, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(byte[] bytes) . ",
+    "url": "/shared.common/reference/api.html#byteseventhandler",
+    
+    "relUrl": "/reference/api.html#byteseventhandler"
+  },"19": {
+    "doc": "API reference",
+    "title": "DecimalEventHandler",
+    "content": "public delegate DecimalEventHandler public DecimalEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(decimal d, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(decimal d) . ",
+    "url": "/shared.common/reference/api.html#decimaleventhandler",
+    
+    "relUrl": "/reference/api.html#decimaleventhandler"
+  },"20": {
+    "doc": "API reference",
+    "title": "DoubleEventHandler",
+    "content": "public delegate DoubleEventHandler public DoubleEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(double d, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(double d) . ",
+    "url": "/shared.common/reference/api.html#doubleeventhandler",
+    
+    "relUrl": "/reference/api.html#doubleeventhandler"
+  },"21": {
+    "doc": "API reference",
+    "title": "EmptyEventHandler",
+    "content": "public delegate EmptyEventHandler public EmptyEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke() . ",
+    "url": "/shared.common/reference/api.html#emptyeventhandler",
+    
+    "relUrl": "/reference/api.html#emptyeventhandler"
+  },"22": {
+    "doc": "API reference",
+    "title": "EnumExts",
+    "content": "public static class EnumExts public static System.Collections.Generic.Dictionary&lt;int, string&gt; GetEnumPairs2(System.Type enumType) public static System.Collections.Generic.Dictionary&lt;int, string&gt; GetEnumPairs2&lt;TEnum&gt;() where TEnum : System.Enum public static System.Collections.Generic.Dictionary&lt;int, string&gt; GetEnumPairs2&lt;TEnum&gt;(this TEnum enum) where TEnum : System.Enum public static System.Collections.Generic.Dictionary&lt;string, int&gt; GetEnumPairs(System.Type enumType) public static System.Collections.Generic.Dictionary&lt;string, int&gt; GetEnumPairs&lt;TEnum&gt;() where TEnum : System.Enum public static System.Collections.Generic.Dictionary&lt;string, int&gt; GetEnumPairs&lt;TEnum&gt;(this TEnum enum) where TEnum : System.Enum public static string GetFullName(System.Type enumType, string propName) public static string GetFullName&lt;TEnum&gt;(this TEnum enum, string propName) where TEnum : System.Enum public static string GetName(System.Type enumType, object valueToCheck) public static string GetName&lt;TEnum&gt;(int valueToCheck) where TEnum : System.Enum public static string GetName&lt;TEnum&gt;(this TEnum enum) where TEnum : System.Enum . ",
+    "url": "/shared.common/reference/api.html#enumexts",
+    
+    "relUrl": "/reference/api.html#enumexts"
+  },"23": {
+    "doc": "API reference",
+    "title": "GeneralUtils",
+    "content": "public static class GeneralUtils public static bool IsOfType&lt;T&gt;(this object obj) where T : class public static string PadInt(this int n, bool padded = true) public static string PadInt(this long l) public static string PadInt(this long? l) . ",
+    "url": "/shared.common/reference/api.html#generalutils",
+    
+    "relUrl": "/reference/api.html#generalutils"
+  },"24": {
+    "doc": "API reference",
+    "title": "StringExts",
+    "content": "public static class StringExts public static System.Guid? ToGuid(this string s) public static System.IO.Stream ToStream(this string s) public static bool ContainsAll(this string s, params string[] args) public static bool ContainsAnyOf(this string s, params string[] args) public static bool EqualsAnyOf(this string s, params string[] queries) public static bool EqualsOIC(this string s, params string[] args) public static bool EqualsOIC(this string s, string q, bool splitQueryByCommas = false) public static bool Has(this string s, string q) public static bool HasDigit(this string s) public static bool Is(this string s, string query, bool ignoreCase = true) public static bool IsEmailValid(this string email) public static bool IsUpper(this string s) public static bool IsValid(this string s) public static bool IsValidNumber(this string s) public static bool Matches(this string s, string q) public static bool MatchesAny(this string s, params string[] args) public static bool StartsWithAnyOf(this string s, params string[] args) public static bool StartsWithIOC(this string s, string q) public static byte[] FromBase64ToArray(this string s) public static byte[] ToByteArray(this string s) public static decimal ToDecimal(this string doubleAsString) public static double ToDouble(this string doubleAsString) public static int ToInt(this string intAsString) public static int WordCount(this string s) public static string DecodeHtml(this string html) public static string GetStringAfter(this string text, string start) public static string GetStringBefore(this string text, string end) public static string RemoveAccents(this string text) public static string Shorten(this string s, int maxCharactersLength, string trailingTextToAppend = \"...\") public static string ToBase64String(this string s) public static string ToTitleCase(this string s) public static string Truncate(this string s, int maxCharactersLength, string trailingText = \"...\") public static string TruncateByWords(this string s, int maxWords, string trailingText = \"...\") public static string TruncateWords(this string s, int maxWords, string trailingText = \"...\") public static string[] GetFullWords(this string s) . ",
+    "url": "/shared.common/reference/api.html#stringexts",
+    
+    "relUrl": "/reference/api.html#stringexts"
+  },"25": {
+    "doc": "API reference",
+    "title": "UrlExts",
+    "content": "public static class UrlExts public static System.Collections.Generic.Dictionary&lt;string, string&gt; GetQueryStrings(this System.Uri uri) public static bool IsValidUrl(string url) public static bool IsValidUrlSlug(this string s) public static string GenerateUrlSlug(this string value) public static string Sluggify(this string s) public static string UrlDecode(this string url) public static string UrlEncode(this string url) . ",
+    "url": "/shared.common/reference/api.html#urlexts",
+    
+    "relUrl": "/reference/api.html#urlexts"
+  },"26": {
+    "doc": "API reference",
+    "title": "Country",
+    "content": "public enum Country : int public const System.Formatting.Country AD = 5 public const System.Formatting.Country AE = 231 public const System.Formatting.Country AF = 0 public const System.Formatting.Country AG = 8 public const System.Formatting.Country AI = 7 public const System.Formatting.Country AL = 2 public const System.Formatting.Country AM = 10 public const System.Formatting.Country AO = 6 public const System.Formatting.Country AR = 9 public const System.Formatting.Country AS = 4 public const System.Formatting.Country AT = 13 public const System.Formatting.Country AU = 12 public const System.Formatting.Country AW = 11 public const System.Formatting.Country AX = 1 public const System.Formatting.Country AZ = 14 public const System.Formatting.Country BA = 27 public const System.Formatting.Country BB = 18 public const System.Formatting.Country BD = 17 public const System.Formatting.Country BE = 20 public const System.Formatting.Country BF = 34 public const System.Formatting.Country BG = 33 public const System.Formatting.Country BH = 16 public const System.Formatting.Country BI = 35 public const System.Formatting.Country BJ = 22 public const System.Formatting.Country BL = 181 public const System.Formatting.Country BM = 23 public const System.Formatting.Country BN = 32 public const System.Formatting.Country BO = 25 public const System.Formatting.Country BQ = 26 public const System.Formatting.Country BR = 29 public const System.Formatting.Country BS = 15 public const System.Formatting.Country BT = 24 public const System.Formatting.Country BW = 28 public const System.Formatting.Country BY = 19 public const System.Formatting.Country BZ = 21 public const System.Formatting.Country CA = 39 public const System.Formatting.Country CC = 46 public const System.Formatting.Country CD = 50 public const System.Formatting.Country CF = 41 public const System.Formatting.Country CG = 49 public const System.Formatting.Country CH = 211 public const System.Formatting.Country CI = 53 public const System.Formatting.Country CK = 51 public const System.Formatting.Country CL = 43 public const System.Formatting.Country CM = 38 public const System.Formatting.Country CN = 44 public const System.Formatting.Country CO = 47 public const System.Formatting.Country CR = 52 public const System.Formatting.Country CU = 55 public const System.Formatting.Country CV = 36 public const System.Formatting.Country CW = 56 public const System.Formatting.Country CX = 45 public const System.Formatting.Country CY = 57 public const System.Formatting.Country CZ = 58 public const System.Formatting.Country DE = 80 public const System.Formatting.Country DJ = 60 public const System.Formatting.Country DK = 59 public const System.Formatting.Country DM = 61 public const System.Formatting.Country DO = 62 public const System.Formatting.Country DZ = 3 public const System.Formatting.Country EC = 63 public const System.Formatting.Country EE = 68 public const System.Formatting.Country EG = 64 public const System.Formatting.Country ER = 67 public const System.Formatting.Country ES = 203 public const System.Formatting.Country ET = 69 public const System.Formatting.Country FI = 73 public const System.Formatting.Country FJ = 72 public const System.Formatting.Country FK = 70 public const System.Formatting.Country FM = 140 public const System.Formatting.Country FO = 71 public const System.Formatting.Country FR = 74 public const System.Formatting.Country GA = 77 public const System.Formatting.Country GB = 232 public const System.Formatting.Country GD = 85 public const System.Formatting.Country GE = 79 public const System.Formatting.Country GF = 75 public const System.Formatting.Country GG = 89 public const System.Formatting.Country GH = 81 public const System.Formatting.Country GI = 82 public const System.Formatting.Country GL = 84 public const System.Formatting.Country GM = 78 public const System.Formatting.Country GN = 90 public const System.Formatting.Country GP = 86 public const System.Formatting.Country GQ = 66 public const System.Formatting.Country GR = 83 public const System.Formatting.Country GT = 88 public const System.Formatting.Country GU = 87 public const System.Formatting.Country GW = 91 public const System.Formatting.Country GY = 92 public const System.Formatting.Country HK = 95 public const System.Formatting.Country HN = 94 public const System.Formatting.Country HR = 54 public const System.Formatting.Country HT = 93 public const System.Formatting.Country HU = 96 public const System.Formatting.Country ID = 99 public const System.Formatting.Country IE = 102 public const System.Formatting.Country IL = 104 public const System.Formatting.Country IM = 103 public const System.Formatting.Country IN = 98 public const System.Formatting.Country IO = 30 public const System.Formatting.Country IQ = 101 public const System.Formatting.Country IR = 100 public const System.Formatting.Country IS = 97 public const System.Formatting.Country IT = 105 public const System.Formatting.Country JE = 108 public const System.Formatting.Country JM = 106 public const System.Formatting.Country JO = 109 public const System.Formatting.Country JP = 107 public const System.Formatting.Country KE = 111 public const System.Formatting.Country KG = 116 public const System.Formatting.Country KH = 37 public const System.Formatting.Country KI = 112 public const System.Formatting.Country KM = 48 public const System.Formatting.Country KN = 182 public const System.Formatting.Country KP = 160 public const System.Formatting.Country KR = 113 public const System.Formatting.Country KW = 115 public const System.Formatting.Country KY = 40 public const System.Formatting.Country KZ = 110 public const System.Formatting.Country LA = 117 public const System.Formatting.Country LB = 119 public const System.Formatting.Country LC = 183 public const System.Formatting.Country LI = 123 public const System.Formatting.Country LK = 204 public const System.Formatting.Country LR = 121 public const System.Formatting.Country LS = 120 public const System.Formatting.Country LT = 124 public const System.Formatting.Country LU = 125 public const System.Formatting.Country LV = 118 public const System.Formatting.Country LY = 122 public const System.Formatting.Country MA = 146 public const System.Formatting.Country MC = 142 public const System.Formatting.Country MD = 141 public const System.Formatting.Country ME = 144 public const System.Formatting.Country MF = 184 public const System.Formatting.Country MG = 128 public const System.Formatting.Country MH = 134 public const System.Formatting.Country MK = 127 public const System.Formatting.Country ML = 132 public const System.Formatting.Country MM = 148 public const System.Formatting.Country MN = 143 public const System.Formatting.Country MO = 126 public const System.Formatting.Country MP = 161 public const System.Formatting.Country MQ = 135 public const System.Formatting.Country MR = 136 public const System.Formatting.Country MS = 145 public const System.Formatting.Country MT = 133 public const System.Formatting.Country MU = 137 public const System.Formatting.Country MV = 131 public const System.Formatting.Country MW = 129 public const System.Formatting.Country MX = 139 public const System.Formatting.Country MY = 130 public const System.Formatting.Country MZ = 147 public const System.Formatting.Country NA = 149 public const System.Formatting.Country NC = 153 public const System.Formatting.Country NE = 156 public const System.Formatting.Country NF = 159 public const System.Formatting.Country NG = 157 public const System.Formatting.Country NI = 155 public const System.Formatting.Country NL = 152 public const System.Formatting.Country NO = 162 public const System.Formatting.Country NP = 151 public const System.Formatting.Country NR = 150 public const System.Formatting.Country NU = 158 public const System.Formatting.Country NZ = 154 public const System.Formatting.Country OM = 163 public const System.Formatting.Country PA = 167 public const System.Formatting.Country PE = 170 public const System.Formatting.Country PF = 76 public const System.Formatting.Country PG = 168 public const System.Formatting.Country PH = 171 public const System.Formatting.Country PK = 164 public const System.Formatting.Country PL = 173 public const System.Formatting.Country PM = 185 public const System.Formatting.Country PN = 172 public const System.Formatting.Country PR = 175 public const System.Formatting.Country PS = 166 public const System.Formatting.Country PT = 174 public const System.Formatting.Country PW = 165 public const System.Formatting.Country PY = 169 public const System.Formatting.Country QA = 176 public const System.Formatting.Country RE = 177 public const System.Formatting.Country RO = 178 public const System.Formatting.Country RS = 192 public const System.Formatting.Country RU = 179 public const System.Formatting.Country RW = 180 public const System.Formatting.Country SA = 190 public const System.Formatting.Country SB = 199 public const System.Formatting.Country SC = 193 public const System.Formatting.Country SD = 206 public const System.Formatting.Country SE = 210 public const System.Formatting.Country SG = 195 public const System.Formatting.Country SH = 205 public const System.Formatting.Country SI = 198 public const System.Formatting.Country SJ = 208 public const System.Formatting.Country SK = 197 public const System.Formatting.Country SL = 194 public const System.Formatting.Country SM = 188 public const System.Formatting.Country SN = 191 public const System.Formatting.Country SO = 200 public const System.Formatting.Country SR = 207 public const System.Formatting.Country SS = 202 public const System.Formatting.Country ST = 189 public const System.Formatting.Country SV = 65 public const System.Formatting.Country SX = 196 public const System.Formatting.Country SY = 212 public const System.Formatting.Country SZ = 209 public const System.Formatting.Country TC = 225 public const System.Formatting.Country TD = 42 public const System.Formatting.Country TG = 218 public const System.Formatting.Country TH = 216 public const System.Formatting.Country TJ = 214 public const System.Formatting.Country TK = 219 public const System.Formatting.Country TL = 217 public const System.Formatting.Country TM = 224 public const System.Formatting.Country TN = 222 public const System.Formatting.Country TO = 220 public const System.Formatting.Country TR = 223 public const System.Formatting.Country TT = 221 public const System.Formatting.Country TV = 226 public const System.Formatting.Country TW = 213 public const System.Formatting.Country TZ = 215 public const System.Formatting.Country UA = 230 public const System.Formatting.Country UG = 229 public const System.Formatting.Country UM = 227 public const System.Formatting.Country US = 233 public const System.Formatting.Country UY = 234 public const System.Formatting.Country UZ = 235 public const System.Formatting.Country VA = 237 public const System.Formatting.Country VC = 186 public const System.Formatting.Country VE = 238 public const System.Formatting.Country VG = 31 public const System.Formatting.Country VI = 228 public const System.Formatting.Country VN = 239 public const System.Formatting.Country VU = 236 public const System.Formatting.Country WF = 240 public const System.Formatting.Country WS = 187 public const System.Formatting.Country XK = 114 public const System.Formatting.Country YE = 241 public const System.Formatting.Country YT = 138 public const System.Formatting.Country ZA = 201 public const System.Formatting.Country ZM = 242 public const System.Formatting.Country ZW = 243 . ",
+    "url": "/shared.common/reference/api.html#country",
+    
+    "relUrl": "/reference/api.html#country"
+  },"27": {
+    "doc": "API reference",
+    "title": "CurrencyExts",
+    "content": "public static class CurrencyExts public static string ToLocalCurrency(this decimal d, int precision = 2) public static string ToLocalCurrency(this float f, int precision = 2) public static string ToLocalCurrency(this int n) public static string ToMoney(this decimal d, System.Formatting.Country country = US) public static string ToMoney(this decimal d, System.Formatting.Country country = US, bool useFormat = true) public static string ToMoney(this decimal d, bool useFormat = true) public static string ToMoney(this double d, System.Formatting.Country country = US) public static string ToMoney(this double d, System.Formatting.Country country = US, bool useFormat = true) public static string ToMoney(this double d, bool useFormat = true) public static string ToMoney(this int n) public static string ToMoney(this int n, System.Formatting.Country country = US) . ",
+    "url": "/shared.common/reference/api.html#currencyexts",
+    
+    "relUrl": "/reference/api.html#currencyexts"
+  },"28": {
+    "doc": "API reference",
+    "title": "DataFormat",
+    "content": "public enum DataFormat : int public const System.Formatting.DataFormat Bytes = 0 public const System.Formatting.DataFormat GB = 9 public const System.Formatting.DataFormat KB = 3 public const System.Formatting.DataFormat MB = 6 public const System.Formatting.DataFormat TB = 12 . ",
+    "url": "/shared.common/reference/api.html#dataformat",
+    
+    "relUrl": "/reference/api.html#dataformat"
+  },"29": {
+    "doc": "API reference",
+    "title": "DataSizeExts",
+    "content": "public static class DataSizeExts public const int Ten = 10 public static double ConvertData(this long value, System.Formatting.DataFormat format = MB, int precision = 2) public static double OneGb public static double OneKb public static double OneMb public static double OneTb public static string FormatBytes(this long value, System.Formatting.DataFormat? format = null, int precision = 2) public static string FormatBytes(this long value, int precision = 2) public static string FormatDataSize(this long value, System.Formatting.DataFormat? format = null, int precision = 2) public static string FormatDataSize(this long value, int precision = 2) public static string HumanizeBytes(this long value, System.Formatting.DataFormat? format = null, int precision = 2) public static string HumanizeBytes(this long value, int precision = 2) public static string HumanizeData(this long value, System.Formatting.DataFormat? format = null, int precision = 2) public static string HumanizeData(this long value, int precision = 2) . ",
+    "url": "/shared.common/reference/api.html#datasizeexts",
+    
+    "relUrl": "/reference/api.html#datasizeexts"
+  },"30": {
+    "doc": "API reference",
+    "title": "DateTimeExts",
+    "content": "public static class DateTimeExts public const double OneDay = 86400 public const double OneHr = 3600 public const double OneMin = 60 public const double OneMonth = 2592000 public const double OneSec = 1 public const double OneWeek = 604800 public const double OneYear = 31104000 public static string DateFormat public static string DayMonthFormat public static string FormatTimespan(this System.TimeSpan span, bool padFirst = false, bool padSecond = true) public static string SecondsToMoment(this double d) public static string ShortDayFormat public static string TimeFormat public static string TimespanMoment(this System.TimeSpan span) public static string ToDateTimeMoment(this System.DateTime dt) public static string ToDateTimeMoment(this System.DateTimeOffset dt) public static string ToMoment(this System.DateTime pastDate, System.DateTime? currentTime = null) public static string ToMoment(this System.TimeSpan span) public static string ToMoment(this System.TimeSpan span, bool isInThePast = true) . ",
+    "url": "/shared.common/reference/api.html#datetimeexts",
+    
+    "relUrl": "/reference/api.html#datetimeexts"
+  },"31": {
+    "doc": "API reference",
+    "title": "PrimitivesFormatting",
+    "content": "public static class PrimitivesFormatting public static string ToHuman(this double d) public static string ToHuman(this double d, int precision = 2) public static string ToHuman(this int n) public static string ToHuman(this long n) public static string ToHuman(this ulong n) . ",
+    "url": "/shared.common/reference/api.html#primitivesformatting",
+    
+    "relUrl": "/reference/api.html#primitivesformatting"
+  },"32": {
+    "doc": "API reference",
+    "title": "ZoneExts",
+    "content": "public static class ZoneExts public static System.Formatting.Country CurrentCountry { get; } public static System.Globalization.RegionInfo Region { get; } public static System.Globalization.ZoneInfo GetCurrentZoneInfo() public static string CurrentGeo { get; } public static string GetCurrentZone() . ",
+    "url": "/shared.common/reference/api.html#zoneexts",
+    
+    "relUrl": "/reference/api.html#zoneexts"
+  },"33": {
+    "doc": "API reference",
+    "title": "ZoneInfo",
+    "content": "public class ZoneInfo public ZoneInfo() public string City { get; } public string Code { get; set; } public string Name { get; set; } . ",
+    "url": "/shared.common/reference/api.html#zoneinfo",
+    
+    "relUrl": "/reference/api.html#zoneinfo"
+  },"34": {
+    "doc": "API reference",
+    "title": "FileExts",
+    "content": "public static class FileExts public static bool IsFileNameValid(string fileName) public static string CleanFileName(this string s) public static string ToSafeFileName(string filepath) . ",
+    "url": "/shared.common/reference/api.html#fileexts",
+    
+    "relUrl": "/reference/api.html#fileexts"
+  },"35": {
+    "doc": "API reference",
+    "title": "StreamExts",
+    "content": "public static class StreamExts public static System.IO.Stream ToStream(this byte[] bytes) public static byte[] ToArray(this System.IO.Stream inputStream) public static string ConvertToString(this byte[] bytes) public static string ToBase64String(this byte[] bytes) . ",
+    "url": "/shared.common/reference/api.html#streamexts",
+    
+    "relUrl": "/reference/api.html#streamexts"
+  },"36": {
+    "doc": "API reference",
+    "title": "IntEventHandler",
+    "content": "public delegate IntEventHandler public IntEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(int n, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(int n) . ",
+    "url": "/shared.common/reference/api.html#inteventhandler",
+    
+    "relUrl": "/reference/api.html#inteventhandler"
+  },"37": {
+    "doc": "API reference",
+    "title": "CollectionExts",
+    "content": "public static class CollectionExts public static System.Collections.Generic.IEnumerable&lt;T&gt; RemoveWhere&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Func&lt;T, bool&gt; predicate) public static System.Collections.Generic.IEnumerable&lt;T&gt; RemoveWherePredicate&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Predicate&lt;T&gt; predicate) public static System.Collections.ObjectModel.ObservableCollection&lt;T&gt; ToObservableCollection&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable) public static bool Contains&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Func&lt;T, bool&gt; predicate) public static int GetIndexOf&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Func&lt;T, bool&gt; predicate) public static int GetIndexOf&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Predicate&lt;T&gt; predicate) public static void ForEach&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Action&lt;T&gt; action) public static void ForEach&lt;T&gt;(this System.Collections.Generic.IEnumerable&lt;T&gt; enumerable, System.Action&lt;int, T&gt; action) . ",
+    "url": "/shared.common/reference/api.html#collectionexts",
+    
+    "relUrl": "/reference/api.html#collectionexts"
+  },"38": {
+    "doc": "API reference",
+    "title": "ExpressionExts",
+    "content": "public static class ExpressionExts public static string GetMemberName(System.Linq.Expressions.Expression exp) . ",
+    "url": "/shared.common/reference/api.html#expressionexts",
+    
+    "relUrl": "/reference/api.html#expressionexts"
+  },"39": {
+    "doc": "API reference",
+    "title": "ReflectionFluentExts",
+    "content": "public static class ReflectionFluentExts . ",
+    "url": "/shared.common/reference/api.html#reflectionfluentexts",
+    
+    "relUrl": "/reference/api.html#reflectionfluentexts"
+  },"40": {
+    "doc": "API reference",
+    "title": "MathExts",
+    "content": "public static class MathExts public static bool IsPositive(this decimal i) public static bool IsPositive(this double i) public static bool IsPositive(this int i) public static decimal Negate(this decimal d) public static double Negate(this double d) public static int Negate(this int i) . ",
+    "url": "/shared.common/reference/api.html#mathexts",
+    
+    "relUrl": "/reference/api.html#mathexts"
+  },"41": {
+    "doc": "API reference",
+    "title": "AttributesExts",
+    "content": "public static class AttributesExts public static string DescriptionAttr(System.Type enumType, string propName) public static string DescriptionAttr&lt;T&gt;(this T source) where T : System.Enum public static string GetSymbolAttribute&lt;T&gt;(this T source) where T : System.Enum . ",
+    "url": "/shared.common/reference/api.html#attributesexts",
+    
+    "relUrl": "/reference/api.html#attributesexts"
+  },"42": {
+    "doc": "API reference",
+    "title": "ReflectionExts",
+    "content": "public static class ReflectionExts public static System.Collections.Generic.IEnumerable&lt;TAttribute&gt; GetAttributes&lt;TClass, TAttribute&gt;(this TClass class, string prop) where TClass : class where TAttribute : System.Attribute public static TProperty GetPropertyValue&lt;TClass, TProperty&gt;(this TClass class, string propertyName) where TClass : class public static object GetPropertyValue&lt;TClass&gt;(this TClass class, string propertyName) where TClass : class public static void SetPropertyValue&lt;TClass, TValue&gt;(this TClass class, string propertyName, TValue newValue) where TClass : class public static void SetPropertyValue&lt;TClass&gt;(this TClass class, string propertyName, System.Type propType, object newValue) where TClass : class public static void SetPropertyValue&lt;TClass&gt;(this TClass class, string propertyName, object newValue) where TClass : class . ",
+    "url": "/shared.common/reference/api.html#reflectionexts",
+    
+    "relUrl": "/reference/api.html#reflectionexts"
+  },"43": {
+    "doc": "API reference",
+    "title": "StreamEventHandler",
+    "content": "public delegate StreamEventHandler public StreamEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(System.IO.Stream stream, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(System.IO.Stream stream) . ",
+    "url": "/shared.common/reference/api.html#streameventhandler",
+    
+    "relUrl": "/reference/api.html#streameventhandler"
+  },"44": {
+    "doc": "API reference",
+    "title": "StringEventHandler",
+    "content": "public delegate StringEventHandler public StringEventHandler(object object, System.IntPtr method) public virtual System.IAsyncResult BeginInvoke(string s, System.AsyncCallback callback, object object) public virtual void EndInvoke(System.IAsyncResult result) public virtual void Invoke(string s) . ",
+    "url": "/shared.common/reference/api.html#stringeventhandler",
+    
+    "relUrl": "/reference/api.html#stringeventhandler"
+  },"45": {
+    "doc": "Architecture rules",
+    "title": "Architecture rules and how their outcome is published",
+    "content": "The architecture of Common.dll is enforced by tests in tests/Common.ArchitectureTests, built on ArchUnitNET. The public contract is reverse-engineered by tools/Common.Contract. Both run on every GitHub Actions and AppVeyor build. ",
+    "url": "/shared.common/reference/architecture-rules.html#architecture-rules-and-how-their-outcome-is-published",
+    
+    "relUrl": "/reference/architecture-rules.html#architecture-rules-and-how-their-outcome-is-published"
+  },"46": {
+    "doc": "Architecture rules",
+    "title": "Rules",
+    "content": "| Id | Rule | Why | . | ARCH-001 | Common.Models and Common.Enums do not depend on the behaviour modules (extensions, formatting, IO, reflection, JSON) | Data contracts stay stable underneath the modules that change | . | ARCH-002 | Nothing depends on HttpHandler | Networking stays a leaf, pure helpers stay pure | . | ARCH-003 | Only System*, Microsoft*, netstandard and Newtonsoft.Json are referenced | The library stays dependency-light | . | ARCH-004 | Classes named *Exts or *Utils are static | Extension holders have no state | . | ARCH-005 | Types named I&lt;Name&gt; are interfaces | Naming does not lie. Known debt: Common.IBaseInterface is an abstract class | . | ARCH-006 | Attributes end with Attribute, delegates with EventHandler | Framework naming | . | ARCH-007 | No mutable public static fields | Thread safety. Known debt: 10 fields (see the report) | . | ARCH-008 | The namespace dependency graph is acyclic | Modules can be split and tested alone. Known debt: 2 cycles | . | ARCH-009 | The set of public namespaces is pinned | Moving a public type breaks consumers | . | STYLE-001 | Source lines are at most 100 columns | Google C# style. A per-file ratchet, see STYLE.md | . | CONTRACT | contracts/ and Docs/architecture/FEATURES.md match the compiled API | Every API change is deliberate and reviewed | . Known debt is accepted and visible, never hidden: new violations fail the build, and fixing debt requires deleting its exception (a stale exception also fails). RuleEngineTests proves the dependency checks see real dependencies, so a rule cannot pass by matching nothing. ",
+    "url": "/shared.common/reference/architecture-rules.html#rules",
+    
+    "relUrl": "/reference/architecture-rules.html#rules"
+  },"47": {
+    "doc": "Architecture rules",
+    "title": "What is published",
+    "content": "| Output | Where | . | contracts/public-api.txt | Every public type and member, sorted. The diff is the API review. Committed. | . | contracts/features.json | Machine-readable modules, types, contracts and extension targets, with the API SHA-256. Committed. | . | Docs/architecture/FEATURES.md | Human-readable features and architecture overview. Committed. | . | artifacts/architecture/architecture-report.md and .json | Result of every rule. GitHub Actions job summary and architecture-report artifact; AppVeyor ArchitectureReport artifact. | . All generated files are deterministic: no timestamps, ordinal sorting, LF line endings. ",
+    "url": "/shared.common/reference/architecture-rules.html#what-is-published",
+    
+    "relUrl": "/reference/architecture-rules.html#what-is-published"
+  },"48": {
+    "doc": "Architecture rules",
+    "title": "Commands",
+    "content": "dotnet run --project tools/Common.Contract -- generate # after an intended API change dotnet run --project tools/Common.Contract -- check dotnet test tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj -c Release . ",
+    "url": "/shared.common/reference/architecture-rules.html#commands",
+    
+    "relUrl": "/reference/architecture-rules.html#commands"
+  },"49": {
+    "doc": "Architecture rules",
+    "title": "Architecture rules",
+    "content": " ",
+    "url": "/shared.common/reference/architecture-rules.html",
+    
+    "relUrl": "/reference/architecture-rules.html"
+  },"50": {
+    "doc": "Changelog",
+    "title": "Changelog",
+    "content": "All notable changes to ForgeFusion.Shared.Common are documented in this file. The format follows Keep a Changelog, and the project uses Semantic Versioning. ",
+    "url": "/shared.common/reference/changelog.html#changelog",
+    
+    "relUrl": "/reference/changelog.html#changelog"
+  },"51": {
+    "doc": "Changelog",
+    "title": "Unreleased",
+    "content": "Added . | Documentation site on GitHub Pages (site/, .github/workflows/docs.yml): getting started, a usage guide with compiled and run examples, a migration guide, a roadmap, and reference pages generated from the contract. | Roadmap: staged plan to move off Newtonsoft.Json (additive System.Text.Json overloads in 2.1, removal in 3.0). | . Fixed . | README listed methods that are not public API (ToCommaSeparated, ToDictionary, IsNull, IsNotNull, GetPropertyType, GetPropertyDescriptors, GetDescriptor, UpdateWith, GetPropertyUpdates). They were removed, and ToHuman replaces ToCommaSeparated. | . ",
+    "url": "/shared.common/reference/changelog.html#unreleased",
+    
+    "relUrl": "/reference/changelog.html#unreleased"
+  },"52": {
+    "doc": "Changelog",
+    "title": "2.0.1 - 2026-12-23",
+    "content": "No public API changes. The contract in contracts/ is identical to 2.0.0. Fixed . | The README on nuget.org: the logo now loads, the untrusted test-status badge and malformed badge links are gone, relative links are absolute, and there is an Install section with the NuGet link. | ReflectionExts.SetPropertyValue rethrows with throw; instead of throw e;, so the original stack trace is kept (CA2200). | The NuGet deploy step in appveyor.yml now pushes to https://www.nuget.org/api/v2/package. The v3 index URL returned 404. | . Added . | Deterministic public-API contract (contracts/, Docs/architecture/FEATURES.md) generated by tools/Common.Contract. | ArchUnitNET architecture rules (tests/Common.ArchitectureTests) with a published report and a known-debt ratchet. | BenchmarkDotNet suites (benchmarks/Common.Benchmarks) and a weekly benchmark workflow. | Trivy, Semgrep and NuGet vulnerability scanning (.github/workflows/security.yml, .semgrep/), SECURITY.md and Dependabot. | Claude Code skills, agents and commands in .claude/, and CLAUDE.md. | . Changed . | Builds are warning-free, and warnings are errors in the tools, tests and style check. ReflectionExts rethrows with throw;, which keeps the original stack trace. | Code style is now the Google C# Style Guide, enforced by .editorconfig, the build and CI (Docs/STYLE.md). The code was reformatted (whitespace and braces only, no behaviour or public API change). Private members were renamed to _camelCase. | Packing and restore now fail on known vulnerable packages. | Package copyright reads Timothy Macharia 2019; Centauri Consulting 2026. | . ",
+    "url": "/shared.common/reference/changelog.html#201---2026-12-23",
+    
+    "relUrl": "/reference/changelog.html#201---2026-12-23"
+  },"53": {
+    "doc": "Changelog",
+    "title": "2.0.0 - 2026-12-22",
+    "content": "First stable release of the ForgeFusion build of Shared.Common 2.0.0-beta by Timothy Macharia. Added . | Published as the NuGet package ForgeFusion.Shared.Common. | AppVeyor pipeline (appveyor.yml) that builds, tests and, for version tags, publishes to NuGet. | Package validation: packing fails if the public API breaks compared with Shared.Common 2.0.0-beta. | CHANGELOG.md, RELEASE_NOTES.md, CONTRIBUTORS.md, OWNERS.md and .github/CODEOWNERS. | . Changed . | Updated Newtonsoft.Json to 13.0.4. | Unit tests now run on .NET 10. | README badges point at this fork’s CI and NuGet package. | . Removed . | The workflow that published to nuget.org on every push to master. Publishing now happens only for version tags. | . Compatibility . | The namespaces, the assembly name (Common) and the public API are unchanged. | Reference only one of Shared.Common and ForgeFusion.Shared.Common in a project, because both contain Common.dll. | . ",
+    "url": "/shared.common/reference/changelog.html#200---2026-12-22",
+    
+    "relUrl": "/reference/changelog.html#200---2026-12-22"
+  },"54": {
+    "doc": "Changelog",
+    "title": "Changelog",
+    "content": " ",
+    "url": "/shared.common/reference/changelog.html",
+    
+    "relUrl": "/reference/changelog.html"
+  },"55": {
+    "doc": "Contributing",
+    "title": "Contributing",
+    "content": " ",
+    "url": "/shared.common/contributing.html",
+    
+    "relUrl": "/contributing.html"
+  },"56": {
+    "doc": "Contributing",
+    "title": "Set up",
+    "content": "You need the .NET 10 SDK. The library targets netstandard2.0, and the tests and tools run on .NET 10. git clone https://github.com/geekswagg/shared.common.git cd shared.common dotnet test tests/Common.UnitTests.csproj -c Release . ",
+    "url": "/shared.common/contributing.html#set-up",
+    
+    "relUrl": "/contributing.html#set-up"
+  },"57": {
+    "doc": "Contributing",
+    "title": "The gates",
+    "content": "Run these before you open a pull request. CI runs the same checks. dotnet format whitespace Shared.Common.sln --verify-no-changes dotnet build tools/Common.StyleCheck -c Release dotnet test tests/Common.UnitTests.csproj -c Release dotnet test tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj -c Release dotnet pack src/Common.csproj -c Release -o /tmp/pack . ",
+    "url": "/shared.common/contributing.html#the-gates",
+    
+    "relUrl": "/contributing.html#the-gates"
+  },"58": {
+    "doc": "Contributing",
+    "title": "Rules",
+    "content": ". | The public API is a contract. Do not remove or change a public member. When you add one on purpose, run dotnet run --project tools/Common.Contract -- generate and commit contracts/ and Docs/architecture/. | Follow the code style. It is the Google C# Style Guide. dotnet format whitespace Shared.Common.sln fixes most of it. | Architecture rules ratchet. New violations fail the build, and a fixed one must be removed from the known-debt list. See the rules. | Performance claims need numbers. Include a BenchmarkDotNet before and after. | No new package dependencies without discussion. | Security. Report vulnerabilities as described in the security policy, not in a public issue. | . ",
+    "url": "/shared.common/contributing.html#rules",
+    
+    "relUrl": "/contributing.html#rules"
+  },"59": {
+    "doc": "Contributing",
+    "title": "Releases",
+    "content": "Maintainers publish by pushing a v* tag on master. AppVeyor builds, tests and pushes the package to NuGet. A published version can never be replaced. ",
+    "url": "/shared.common/contributing.html#releases",
+    
+    "relUrl": "/contributing.html#releases"
+  },"60": {
+    "doc": "Features",
+    "title": "Features and architecture",
+    "content": "Generated by tools/Common.Contract from the compiled assembly. Do not edit by hand. Regenerate with dotnet run --project tools/Common.Contract -- generate; CI fails when this file or contracts/ is out of date. |   |   | . | Assembly | Common | . | Public types | 44 | . | Public members | 544 | . | Extension methods | 118 | . | API fingerprint (SHA-256 of contracts/public-api.txt) | 518f9fcdda5e0d71 | . ",
+    "url": "/shared.common/reference/features.html#features-and-architecture",
+    
+    "relUrl": "/reference/features.html#features-and-architecture"
+  },"61": {
+    "doc": "Features",
+    "title": "Modules",
+    "content": "A module is a namespace. Consumers use the library through these namespaces. | Namespace | Types | Members | Kinds | . | Common | 5 | 40 | 1 abstract class, 1 class, 1 interface, 2 static class | . | Common.Attributes | 2 | 6 | 2 attribute | . | Common.Enums | 1 | 4 | 1 enum | . | Common.Models | 6 | 26 | 6 class | . | Common.Properties | 1 | 33 | 1 class | . | Newtonsoft.Json | 1 | 8 | 1 static class | . | System | 9 | 38 | 8 delegate, 1 static class | . | System.Extensions | 4 | 57 | 4 static class | . | System.Formatting | 6 | 298 | 2 enum, 4 static class | . | System.Globalization | 2 | 9 | 1 class, 1 static class | . | System.IO | 2 | 7 | 2 static class | . | System.Linq | 1 | 8 | 1 static class | . | System.Linq.Expressions | 2 | 1 | 2 static class | . | System.Reflection.Extensions | 2 | 9 | 2 static class | . ",
+    "url": "/shared.common/reference/features.html#modules",
+    
+    "relUrl": "/reference/features.html#modules"
+  },"62": {
+    "doc": "Features",
+    "title": "Extension methods by extended type",
+    "content": "| Extended type | Methods | Declared in | . | System.Collections.Generic.IEnumerable&lt;T&gt; | 9 | Backpack, CollectionExts | . | System.DateTime | 2 | DateTimeExts | . | System.DateTimeOffset | 1 | DateTimeExts | . | System.IO.Stream | 1 | StreamExts | . | System.TimeSpan | 4 | DateTimeExts | . | System.Uri | 1 | UrlExts | . | T | 6 | AttributesExts, JsonExts | . | TClass | 6 | ReflectionExts | . | TEnum | 4 | EnumExts | . | byte[] | 3 | StreamExts | . | decimal | 6 | CurrencyExts, MathExts | . | double | 8 | CurrencyExts, DateTimeExts, MathExts, PrimitivesFormatting | . | float | 1 | CurrencyExts | . | int | 7 | CurrencyExts, GeneralUtils, MathExts, PrimitivesFormatting | . | long | 11 | DataSizeExts, GeneralUtils, PrimitivesFormatting | . | long? | 1 | GeneralUtils | . | object | 1 | GeneralUtils | . | string | 45 | FileExts, JsonExts, StringExts, UrlExts | . | ulong | 1 | PrimitivesFormatting | . ",
+    "url": "/shared.common/reference/features.html#extension-methods-by-extended-type",
+    
+    "relUrl": "/reference/features.html#extension-methods-by-extended-type"
+  },"63": {
+    "doc": "Features",
+    "title": "Contracts",
+    "content": "Interfaces, delegates, abstract classes and attributes: the extension points other code builds on. | Type | Kind | Members | . | Common.Attributes.DisplayClassAttribute | attribute | 4 | . | Common.Attributes.SymbolAttribute | attribute | 2 | . | Common.IBaseInterface | abstract class | 5 | . | Common.IHttpHandler | interface | 5 | . | System.BoolEventHandler | delegate | 4 | . | System.BytesEventHandler | delegate | 4 | . | System.DecimalEventHandler | delegate | 4 | . | System.DoubleEventHandler | delegate | 4 | . | System.EmptyEventHandler | delegate | 4 | . | System.IntEventHandler | delegate | 4 | . | System.StreamEventHandler | delegate | 4 | . | System.StringEventHandler | delegate | 4 | . ",
+    "url": "/shared.common/reference/features.html#contracts",
+    
+    "relUrl": "/reference/features.html#contracts"
+  },"64": {
+    "doc": "Features",
+    "title": "Types",
+    "content": "Common . | Type | Kind | Public members | . | Backpack | static class | 14 | . | Constants | static class | 8 | . | HttpHandler | class | 8 | . | IBaseInterface | abstract class | 5 | . | IHttpHandler | interface | 5 | . Common.Attributes . | Type | Kind | Public members | . | DisplayClassAttribute | attribute | 4 | . | SymbolAttribute | attribute | 2 | . Common.Enums . | Type | Kind | Public members | . | HttpVerb | enum | 4 | . Common.Models . | Type | Kind | Public members |—|—|—:| BaseModel1 | class | 3 | MutableModel | class | 3 | PropertyUpdateResult | class | 8 | Result1 | class | 5 | RootModel | class | 2 | UpdateResult1` | class | 5 | . Common.Properties . | Type | Kind | Public members | . | Resources | class | 33 | . Newtonsoft.Json . | Type | Kind | Public members | . | JsonExts | static class | 8 | . System . | Type | Kind | Public members | . | BoolEventHandler | delegate | 4 | . | BytesEventHandler | delegate | 4 | . | DecimalEventHandler | delegate | 4 | . | DoubleEventHandler | delegate | 4 | . | EmptyEventHandler | delegate | 4 | . | IntEventHandler | delegate | 4 | . | MathExts | static class | 6 | . | StreamEventHandler | delegate | 4 | . | StringEventHandler | delegate | 4 | . System.Extensions . | Type | Kind | Public members | . | EnumExts | static class | 11 | . | GeneralUtils | static class | 4 | . | StringExts | static class | 35 | . | UrlExts | static class | 7 | . System.Formatting . | Type | Kind | Public members | . | Country | enum | 244 | . | CurrencyExts | static class | 11 | . | DataFormat | enum | 5 | . | DataSizeExts | static class | 14 | . | DateTimeExts | static class | 19 | . | PrimitivesFormatting | static class | 5 | . System.Globalization . | Type | Kind | Public members | . | ZoneExts | static class | 5 | . | ZoneInfo | class | 4 | . System.IO . | Type | Kind | Public members | . | FileExts | static class | 3 | . | StreamExts | static class | 4 | . System.Linq . | Type | Kind | Public members | . | CollectionExts | static class | 8 | . System.Linq.Expressions . | Type | Kind | Public members | . | ExpressionExts | static class | 1 | . | ReflectionFluentExts | static class | 0 | . System.Reflection.Extensions . | Type | Kind | Public members | . | AttributesExts | static class | 3 | . | ReflectionExts | static class | 6 | . ",
+    "url": "/shared.common/reference/features.html#types",
+    
+    "relUrl": "/reference/features.html#types"
+  },"65": {
+    "doc": "Features",
+    "title": "Features",
+    "content": " ",
+    "url": "/shared.common/reference/features.html",
+    
+    "relUrl": "/reference/features.html"
+  },"66": {
+    "doc": "Getting started",
+    "title": "Getting started",
+    "content": " ",
+    "url": "/shared.common/getting-started.html",
+    
+    "relUrl": "/getting-started.html"
+  },"67": {
+    "doc": "Getting started",
+    "title": "Install",
+    "content": "dotnet add package ForgeFusion.Shared.Common . or in a project file: . &lt;PackageReference Include=\"ForgeFusion.Shared.Common\" Version=\"2.0.1\" /&gt; . The only dependency is Newtonsoft.Json. The package targets netstandard2.0, so it works with: . | Runtime | Minimum | . | .NET Framework | 4.6.1 | . | .NET Core | 2.0 | . | .NET and .NET 5+ | any | . | Mono, Xamarin, Unity | versions that implement .NET Standard 2.0 | . Do not reference both Shared.Common and ForgeFusion.Shared.Common in one project. Both contain Common.dll. ",
+    "url": "/shared.common/getting-started.html#install",
+    
+    "relUrl": "/getting-started.html#install"
+  },"68": {
+    "doc": "Getting started",
+    "title": "Namespaces",
+    "content": "The extension methods live in a few namespaces. Add the ones you need: . | You want | Add | . | Strings, URLs, enums (StringExts, UrlExts, EnumExts) | using System.Extensions; | . | Money, data sizes, dates and ToHuman(), DataFormat, Country | using System.Formatting; | . | ToJson(), DeserializeTo&lt;T&gt;(), IsValidJson() | using Newtonsoft.Json; | . | Collection helpers (RemoveWhere, ForEach, …) | using System.Linq; | . | File names and streams | using System.IO; | . | Reflection helpers and DescriptionAttr() | using System.Reflection.Extensions; | . | IsPositive() and Negate() | using System; | . The API reference lists every type. Features lists the namespaces with their sizes. ",
+    "url": "/shared.common/getting-started.html#namespaces",
+    
+    "relUrl": "/getting-started.html#namespaces"
+  },"69": {
+    "doc": "Getting started",
+    "title": "A first program",
+    "content": "using System; using System.Extensions; using System.Formatting; Console.WriteLine(\"ada@example.com\".IsEmailValid()); // True Console.WriteLine(1234.5m.ToMoney(Country.KE)); // Ksh 1,234.50 Console.WriteLine(5400000L.HumanizeData(2)); // 5.40 MB Console.WriteLine(DateTime.UtcNow.AddHours(-3).ToMoment()); // 3 hrs ago . ",
+    "url": "/shared.common/getting-started.html#a-first-program",
+    
+    "relUrl": "/getting-started.html#a-first-program"
+  },"70": {
+    "doc": "Getting started",
+    "title": "Things to know",
+    "content": ". | Pass the precision to the data-size helpers. 5L.HumanizeData(), FormatBytes() and their siblings are ambiguous when called with no arguments, because two overloads both have defaults. Write HumanizeData(2). This is a known issue on the roadmap. | Lambdas and GetIndexOf. GetIndexOf has a Func&lt;T, bool&gt; and a Predicate&lt;T&gt; overload, so a bare lambda is ambiguous. Cast it: list.GetIndexOf((Func&lt;int, bool&gt;)(n =&gt; n == 4)). | Backpack is obsolete. It is still public, and it is not recommended for new code. | ToMoment() is relative to now. It is meant for display. Do not parse its output. | Thread safety. Constants.random is a shared Random, which is not thread safe. Do not use it from several threads. | . ",
+    "url": "/shared.common/getting-started.html#things-to-know",
+    
+    "relUrl": "/getting-started.html#things-to-know"
+  },"71": {
+    "doc": "Reference",
+    "title": "Reference",
+    "content": "These pages are generated from the repository when the site is built, so they match the released code. ",
+    "url": "/shared.common/reference/",
+    
+    "relUrl": "/reference/"
+  },"72": {
+    "doc": "Home",
+    "title": "ForgeFusion.Shared.Common",
+    "content": "A dependency-light .NET library of extension methods and helpers for strings, formatting, reflection, collections, IO and JSON. It targets netstandard2.0, so it runs on .NET Framework 4.6.1 and later, .NET Core 2.0 and later, and every current .NET. dotnet add package ForgeFusion.Shared.Common . using System.Extensions; \"Hello, wonderful world of extension methods\".Truncate(20); // \"Hello, wonderful wor...\" \"Hello, World! Ünïcode &amp; more\".GenerateUrlSlug(); // \"hello-world-unicode-more\" . ",
+    "url": "/shared.common/#forgefusionsharedcommon",
+    
+    "relUrl": "/#forgefusionsharedcommon"
+  },"73": {
+    "doc": "Home",
+    "title": "Where to go",
+    "content": "| I want to | Read | . | Install it and make a first call | Getting started | . | See working examples by area | Usage guide | . | Move from Shared.Common | Migration guide | . | Look up a method | API reference | . | See what is planned | Roadmap | . | Contribute | Contributing | . ",
+    "url": "/shared.common/#where-to-go",
+    
+    "relUrl": "/#where-to-go"
+  },"74": {
+    "doc": "Home",
+    "title": "What you get",
+    "content": ". | 118 extension methods over string, numbers, dates, enums, collections, streams and objects. | A stable public API. It is a contract, checked on every build against a generated snapshot, and packing fails if it breaks. | Quality gates on every change: unit tests, ArchUnitNET architecture rules, Semgrep, Trivy, NuGet vulnerability audit and the Google C# style. | . ",
+    "url": "/shared.common/#what-you-get",
+    
+    "relUrl": "/#what-you-get"
+  },"75": {
+    "doc": "Home",
+    "title": "Home",
+    "content": " ",
+    "url": "/shared.common/",
+    
+    "relUrl": "/"
+  },"76": {
+    "doc": "Migration guide",
+    "title": "Migrating from Shared.Common",
+    "content": "ForgeFusion.Shared.Common is a stable build of Shared.Common 2.0.0-beta by Timothy Macharia, used under the MIT licence. The namespaces, the assembly name (Common) and the public API are the same. Packing fails if they drift from the beta, so the swap is a package change only. ",
+    "url": "/shared.common/migration.html#migrating-from-sharedcommon",
+    
+    "relUrl": "/migration.html#migrating-from-sharedcommon"
+  },"77": {
+    "doc": "Migration guide",
+    "title": "Steps",
+    "content": ". | Remove the Shared.Common package reference. | Add ForgeFusion.Shared.Common. | Restore and rebuild. No code changes are needed. | . dotnet remove package Shared.Common dotnet add package ForgeFusion.Shared.Common . Never reference both packages in one project. Both contain Common.dll, and the build or the runtime will pick one at random. ",
+    "url": "/shared.common/migration.html#steps",
+    
+    "relUrl": "/migration.html#steps"
+  },"78": {
+    "doc": "Migration guide",
+    "title": "What changed",
+    "content": "| Area | Change | . | Package id | ForgeFusion.Shared.Common | . | Version | 2.0.0 stable, then 2.0.1. Semantic versioning from here | . | Newtonsoft.Json | 13.0.4 | . | Publishing | Version tags on master, through AppVeyor | . | Quality | Architecture rules, security scanning and the Google C# style on every build | . ",
+    "url": "/shared.common/migration.html#what-changed",
+    
+    "relUrl": "/migration.html#what-changed"
+  },"79": {
+    "doc": "Migration guide",
+    "title": "Version history",
+    "content": "| Version | Notes | . | 2.0.1 | README fixes for nuget.org, original stack trace kept on rethrow. No API change | . | 2.0.0 | First stable ForgeFusion build | . See the changelog for details. ",
+    "url": "/shared.common/migration.html#version-history",
+    
+    "relUrl": "/migration.html#version-history"
+  },"80": {
+    "doc": "Migration guide",
+    "title": "Upgrading within ForgeFusion.Shared.Common",
+    "content": "The public API is a contract. Additions arrive in minor versions and a break needs a major version. The roadmap lists the changes that would be breaking, so you can see them coming. ",
+    "url": "/shared.common/migration.html#upgrading-within-forgefusionsharedcommon",
+    
+    "relUrl": "/migration.html#upgrading-within-forgefusionsharedcommon"
+  },"81": {
+    "doc": "Migration guide",
+    "title": "Migration guide",
+    "content": " ",
+    "url": "/shared.common/migration.html",
+    
+    "relUrl": "/migration.html"
+  },"82": {
+    "doc": "Roadmap",
+    "title": "Improvement roadmap",
+    "content": "This is a plan, not a promise. Items are ordered by value and risk. Anything that changes the public API follows semantic versioning: additions are a minor version, and a break needs a major version and an entry in the migration guide. Performance changes ship only with before and after BenchmarkDotNet numbers. ",
+    "url": "/shared.common/roadmap.html#improvement-roadmap",
+    
+    "relUrl": "/roadmap.html#improvement-roadmap"
+  },"83": {
+    "doc": "Roadmap",
+    "title": "Now: 2.0.x and 2.1",
+    "content": "| Item | Why | Version | . | Add net8.0 and net10.0 targets next to netstandard2.0 | Newer runtimes get newer APIs and a newer C# version, with no change for .NET Framework users. Keeping netstandard2.0 avoids a breaking change | 2.1 | . | System.Text.Json overloads for the JSON helpers, on the net8.0 and net10.0 targets only, under new names. The Newtonsoft overloads are marked [Obsolete] with a pointer to the replacement | Part of moving off Newtonsoft (see below). Additive, so nothing existing changes | 2.1 | . | Run the benchmark workflow and publish the results on this site | The suites exist, but only smoke runs have been done, so there are no numbers to show yet | 2.0.x (tooling) | . | Confirm the GitHub Actions workflows (Build, Security, Benchmarks) on their first runs | They have never run. Trivy has not run at all | 2.0.x (tooling) | . | Thread-safe random numbers | Constants.random is one shared Random, which is not thread safe. Use a per-thread source internally | 2.1 | . | Regex safety | Several Regex calls have no timeout, and StringExts.Matches builds a pattern from caller input. Add timeouts and an overload that escapes | 2.1 | . | Fill in XML documentation | Many &lt;summary&gt; blocks are empty. IntelliSense is the first documentation users see | 2.1 | . ",
+    "url": "/shared.common/roadmap.html#now-20x-and-21",
+    
+    "relUrl": "/roadmap.html#now-20x-and-21"
+  },"84": {
+    "doc": "Roadmap",
+    "title": "Next: allocation and speed",
+    "content": "Each item needs a benchmark first. If the numbers do not show a gain, the change does not ship. | Span&lt;T&gt; based paths for the string helpers (Truncate, Shorten, RemoveAccents, slug generation) on the new targets. | Cached or compiled regexes with RegexOptions.Compiled where the benchmark says it pays. | Reflection helpers using compiled delegates, and the property-descriptor cache. | JSON benchmarks (ToJson, DeserializeTo, IsValidJson) before any JSON change, comparing Newtonsoft and System.Text.Json. | HumanizeData and ToMoney formatting without intermediate strings. | A trimming and AOT check (IsTrimmable, IsAotCompatible) on the net8.0 and net10.0 targets. | . ",
+    "url": "/shared.common/roadmap.html#next-allocation-and-speed",
+    
+    "relUrl": "/roadmap.html#next-allocation-and-speed"
+  },"85": {
+    "doc": "Roadmap",
+    "title": "Later: 3.0 (breaking changes, batched)",
+    "content": "These are known debts, recorded as exceptions in the architecture rules. They cannot be fixed without a major version. | Debt | Fix | . | 10 mutable public static fields (DataSizeExts.OneKb, DateTimeExts.DateFormat, …) | Make them const or static readonly | . | Constants.random is lowercase | Rename to PascalCase | . | Common.IBaseInterface is an abstract class named like an interface | Rename or turn it into a real interface | . | Namespace cycles: Common and Common.Models; System.Formatting and System.Globalization | Break the cycles | . | HumanizeData(), FormatBytes() and siblings are ambiguous without arguments | Remove the duplicate overloads | . | Namespaces deeper than two levels, and namespaces inside System | Move to Common.* namespaces, with type forwarding for a transition | . | Backpack (obsolete) | Remove | . | Newtonsoft.Json is the only dependency, and its types are in the public API (JsonSerializerSettings, Formatting, JsonConverter, IContractResolver, ReferenceLoopHandling) | Remove the Newtonsoft overloads and the dependency, see the plan below | . ",
+    "url": "/shared.common/roadmap.html#later-30-breaking-changes-batched",
+    
+    "relUrl": "/roadmap.html#later-30-breaking-changes-batched"
+  },"86": {
+    "doc": "Roadmap",
+    "title": "Moving off Newtonsoft.Json",
+    "content": "The goal is a library with no package dependencies. It is staged, because Newtonsoft types appear in the public API, so removing them is a breaking change. System.Text.Json is only part of the framework on .NET 6 and later. On netstandard2.0 it is a NuGet package with its own dependencies, so swapping it in everywhere would make .NET Framework users worse off. | Stage | Version | What happens | Who is affected | . | 1. Measure | 2.0.x | Benchmark ToJson, DeserializeTo and IsValidJson with both libraries. Record where the output differs | Nobody | . | 2. Add | 2.1 | System.Text.Json based overloads on the net8.0 and net10.0 targets, under new names so existing calls do not change. Mark the Newtonsoft overloads [Obsolete] with a message that names the replacement | Nobody breaks. New warnings appear for callers of the obsolete overloads | . | 3. Keep | 2.x | Newtonsoft keeps working on netstandard2.0, so .NET Framework users are not affected | Nobody | . | 4. Remove | 3.0 | Remove the Newtonsoft overloads and the dependency. The migration guide lists the output differences | Callers of the obsolete overloads | . Alternative to stage 4: move the Newtonsoft helpers into a separate package (for example ForgeFusion.Shared.Common.Json.Newtonsoft). Users who still need Newtonsoft opt in, and the core package has no dependencies. It is a larger restructure and also breaks callers of those methods, so it would still be a 3.0 change. Output differences to document before stage 2: . | ToJson() writes indented JSON with the property names as declared. System.Text.Json writes compact JSON by default. | Case sensitivity, enum handling, number handling and reference loops are different. | IsValidJson must give the same answer for the same input, and tests must pin that. | . ",
+    "url": "/shared.common/roadmap.html#moving-off-newtonsoftjson",
+    
+    "relUrl": "/roadmap.html#moving-off-newtonsoftjson"
+  },"87": {
+    "doc": "Roadmap",
+    "title": "Quality and tooling",
+    "content": ". | Lower the 265 lines over 100 columns toward zero (STYLE-001 ratchets this down). | Pay down the Semgrep warnings (shared Random, Regex without timeouts). | Generate more of the documentation from the contract, so it cannot drift. The API reference and Features already are. | Enable private vulnerability reporting, so the link in SECURITY.md works. | . ",
+    "url": "/shared.common/roadmap.html#quality-and-tooling",
+    
+    "relUrl": "/roadmap.html#quality-and-tooling"
+  },"88": {
+    "doc": "Roadmap",
+    "title": "How to influence it",
+    "content": "Open an issue with the method, the use case and, for performance, a benchmark. ",
+    "url": "/shared.common/roadmap.html#how-to-influence-it",
+    
+    "relUrl": "/roadmap.html#how-to-influence-it"
+  },"89": {
+    "doc": "Roadmap",
+    "title": "Roadmap",
+    "content": " ",
+    "url": "/shared.common/roadmap.html",
+    
+    "relUrl": "/roadmap.html"
+  },"90": {
+    "doc": "Security policy",
+    "title": "Security policy",
+    "content": " ",
+    "url": "/shared.common/reference/security.html#security-policy",
+    
+    "relUrl": "/reference/security.html#security-policy"
+  },"91": {
+    "doc": "Security policy",
+    "title": "Supported versions",
+    "content": "Security fixes are released for the latest minor version of ForgeFusion.Shared.Common. | Version | Supported | . | 2.0.x | Yes | . | Older, and Shared.Common 2.0.0-beta or earlier | No. Upgrade to ForgeFusion.Shared.Common. | . ",
+    "url": "/shared.common/reference/security.html#supported-versions",
+    
+    "relUrl": "/reference/security.html#supported-versions"
+  },"92": {
+    "doc": "Security policy",
+    "title": "Reporting a vulnerability",
+    "content": "Please do not open a public issue for a security problem. Report it privately through GitHub: https://github.com/geekswagg/shared.common/security/advisories/new . Include the affected version, what you found, and steps or code to reproduce it. We aim to acknowledge a report within 5 working days and to publish a fix or mitigation for confirmed issues within 30 days. You will be told if a fix needs longer. ",
+    "url": "/shared.common/reference/security.html#reporting-a-vulnerability",
+    
+    "relUrl": "/reference/security.html#reporting-a-vulnerability"
+  },"93": {
+    "doc": "Security policy",
+    "title": "How the project is checked",
+    "content": "| Check | Tool | When | . | Known vulnerabilities in dependencies, secrets, misconfiguration | Trivy | every push and pull request, weekly | . | NuGet vulnerability audit, direct and transitive | dotnet list package --vulnerable | every push and pull request, weekly | . | Static analysis for insecure patterns | Semgrep, rules in .semgrep/ | every push and pull request, weekly | . | Dependency updates | Dependabot, see .github/dependabot.yml | weekly | . | Architecture rules and public API contract | ArchUnitNET, see Docs/architecture/ | every build | . Workflow actions are pinned to commit SHAs. Packages are published from tagged builds only. ",
+    "url": "/shared.common/reference/security.html#how-the-project-is-checked",
+    
+    "relUrl": "/reference/security.html#how-the-project-is-checked"
+  },"94": {
+    "doc": "Security policy",
+    "title": "Known issues",
+    "content": "Semgrep reports, and the architecture rules record, some existing debt: for example regular expressions without a match timeout and a shared System.Random instance in Common.Constants. Treat Common.StringExts.Matches as unsafe for untrusted patterns. These are tracked in the architecture report and are not hidden. ",
+    "url": "/shared.common/reference/security.html#known-issues",
+    
+    "relUrl": "/reference/security.html#known-issues"
+  },"95": {
+    "doc": "Security policy",
+    "title": "Security policy",
+    "content": " ",
+    "url": "/shared.common/reference/security.html",
+    
+    "relUrl": "/reference/security.html"
+  },"96": {
+    "doc": "Code style",
+    "title": "Code style: Google C# Style Guide",
+    "content": "This repository follows the Google C# Style Guide. The mechanical parts are in .editorconfig and enforced by the build. The rest is checked in review. ",
+    "url": "/shared.common/reference/style.html#code-style-google-c-style-guide",
+    
+    "relUrl": "/reference/style.html#code-style-google-c-style-guide"
+  },"97": {
+    "doc": "Code style",
+    "title": "What is enforced, and where",
+    "content": "| Guide rule | How | Fails the build | . | 2-space indent, no tabs, K&amp;R braces, no break before else/catch, spacing | dotnet format whitespace Shared.Common.sln --verify-no-changes | yes (CI, AppVeyor, /verify) | . | Braces always used (IDE0011), modifier order (IDE0036), accessibility modifiers (IDE0040), using outside the namespace (IDE0065) | build with EnforceCodeStyleInBuild. Directory.Build.props for net10.0 projects, tools/Common.StyleCheck for src/ | yes | . | Naming: PascalCase types, methods and public members; camelCase locals and parameters; _camelCase private, protected and internal fields and properties; I prefix for interfaces (IDE1006) | same | yes | . | 100 column limit | STYLE-001 in the architecture tests, a per-file ratchet in tests/Common.ArchitectureTests/line-length-baseline.txt | yes, for any file that gets worse | . | Comments, var usage, containers (IReadOnlyList vs List), LINQ chains, lambdas vs named methods, out placement, ref use, tuples | review, see .claude/skills/google-csharp-style | no | . src/ targets netstandard2.0 with C# 7.3, where the build does not run the code-style analyzers, so tools/Common.StyleCheck compiles the same sources as net10.0 with the analyzers on. Run dotnet build tools/Common.StyleCheck -c Release. ",
+    "url": "/shared.common/reference/style.html#what-is-enforced-and-where",
+    
+    "relUrl": "/reference/style.html#what-is-enforced-and-where"
+  },"98": {
+    "doc": "Code style",
+    "title": "Fixing violations",
+    "content": "dotnet format whitespace Shared.Common.sln # indentation, braces layout, spacing dotnet build tools/Common.StyleCheck -c Release # shows the remaining style errors in src/ . Commit formatting-only changes on their own so they can be listed in .git-blame-ignore-revs. ",
+    "url": "/shared.common/reference/style.html#fixing-violations",
+    
+    "relUrl": "/reference/style.html#fixing-violations"
+  },"99": {
+    "doc": "Code style",
+    "title": "Deliberate exceptions",
+    "content": "The guide is written for application code. This library is a public API, so some rules give way to compatibility: . | Guide says | Here | Why | . | Be sparing with extension methods | The library is extension methods | It is the library’s purpose and public API | . | Namespaces at most 2 levels deep | System.Reflection.Extensions, System.Linq.Expressions | Public namespaces, pinned by ARCH-009. Moving them is a breaking change | . | Public fields are PascalCase | Common.Constants.random | Public API. Renaming breaks consumers. Suppressed in place with a comment. Candidate for the next major version | . | Prefer const/readonly | 10 mutable public static fields | Public API, recorded as known debt in ARCH-007 | . | Use out for additional returns; avoid tuples | Existing members unchanged | Changing a signature is a breaking change | . | 100 columns | 265 existing long lines | Baseline in line-length-baseline.txt, reduce over time | . Never change a public name, signature or namespace to satisfy style. If a style rule conflicts with the public API, the API wins: add the exception here and suppress that one diagnostic in place with a reason. ",
+    "url": "/shared.common/reference/style.html#deliberate-exceptions",
+    
+    "relUrl": "/reference/style.html#deliberate-exceptions"
+  },"100": {
+    "doc": "Code style",
+    "title": "Code style",
+    "content": " ",
+    "url": "/shared.common/reference/style.html",
+    
+    "relUrl": "/reference/style.html"
+  },"101": {
+    "doc": "Usage guide",
+    "title": "Usage guide",
+    "content": "Every example here was compiled against the package and run. The comments show the real output. using System; using System.Extensions; using System.Formatting; using System.IO; using System.Linq; using System.Reflection.Extensions; using Newtonsoft.Json; . ",
+    "url": "/shared.common/usage.html",
+    
+    "relUrl": "/usage.html"
+  },"102": {
+    "doc": "Usage guide",
+    "title": "Strings",
+    "content": "\"Hello, wonderful world of extension methods\".Truncate(20); // \"Hello, wonderful wor...\" \"Hello, wonderful world of extension methods\".TruncateWords(3); // \"Hello, wonderful world...\" \"The quick brown fox\".WordCount(); // 4 \"ada@example.com\".IsEmailValid(); // true \"Crème Brûlée\".RemoveAccents(); // \"Creme Brulee\" \"hello world\".ToTitleCase(); // \"Hello World\" \"hello world\".ToBase64String(); // \"aGVsbG8gd29ybGQ=\" \"Release notes for 2.0\".ContainsAnyOf(\"notes\", \"log\"); // true \"42\".ToInt() + 1; // 43 . Other helpers: ContainsAll, EqualsOIC (equals, ignoring case), StartsWithIOC, HasDigit, IsValidNumber, GetStringAfter, GetStringBefore, DecodeHtml, ToGuid, ToStream. ",
+    "url": "/shared.common/usage.html#strings",
+    
+    "relUrl": "/usage.html#strings"
+  },"103": {
+    "doc": "Usage guide",
+    "title": "URLs and slugs",
+    "content": "\"Hello, World! Ünïcode &amp; more\".GenerateUrlSlug(); // \"hello-world-unicode-more\" UrlExts.IsValidUrl(\"https://example.com/a\"); // true new Uri(\"https://example.com/search?term=net&amp;page=2\").GetQueryStrings(); // { \"term\": \"net\", \"page\": \"2\" } . ",
+    "url": "/shared.common/usage.html#urls-and-slugs",
+    
+    "relUrl": "/usage.html#urls-and-slugs"
+  },"104": {
+    "doc": "Usage guide",
+    "title": "Money, sizes and dates",
+    "content": "1234.5m.ToMoney(Country.US); // \"$ 1,234.50\" 1234.5m.ToMoney(Country.KE); // \"Ksh 1,234.50\" 1234567.ToHuman(); // \"1,234,567\" 5400000L.HumanizeData(2); // \"5.40 MB\" 5400000L.HumanizeData(DataFormat.MB, 1); // \"5.4 MB\" DateTime.UtcNow.AddHours(-3).ToMoment(); // \"3 hrs ago\" TimeSpan.FromMinutes(95).ToMoment(); // \"1 hr ago\" . DataFormat has Bytes, KB, MB, GB and TB. Country has the full list of countries and their currency symbols. Pass the precision to HumanizeData, FormatBytes and FormatDataSize. Calling them with no arguments is ambiguous and does not compile. ",
+    "url": "/shared.common/usage.html#money-sizes-and-dates",
+    
+    "relUrl": "/usage.html#money-sizes-and-dates"
+  },"105": {
+    "doc": "Usage guide",
+    "title": "Enums",
+    "content": "public enum Status { [Description(\"Not started yet\")] Pending = 1, Active = 2, Done = 3 } Status.Active.GetName(); // \"Active\" EnumExts.GetEnumPairs&lt;Status&gt;(); // { \"Pending\": 1, \"Active\": 2, \"Done\": 3 } Status.Pending.DescriptionAttr(); // \"Not started yet\" (System.Reflection.Extensions) . GetEnumPairs2&lt;T&gt;() returns the same pairs as Dictionary&lt;int, string&gt;. ",
+    "url": "/shared.common/usage.html#enums",
+    
+    "relUrl": "/usage.html#enums"
+  },"106": {
+    "doc": "Usage guide",
+    "title": "Collections",
+    "content": "var nums = Enumerable.Range(1, 6); nums.RemoveWhere(n =&gt; n % 2 == 0); // 1,3,5 (lazy: it is an IEnumerable) nums.ForEach((i, n) =&gt; Console.Write($\"{i}:{n} \")); // 0:1 1:2 2:3 3:4 4:5 5:6 nums.GetIndexOf((Func&lt;int, bool&gt;)(n =&gt; n == 4)); // 3 nums.ToObservableCollection(); . RemoveWhere does not change the source. It returns the elements that do not match the predicate, and the result is evaluated when you enumerate it. ",
+    "url": "/shared.common/usage.html#collections",
+    
+    "relUrl": "/usage.html#collections"
+  },"107": {
+    "doc": "Usage guide",
+    "title": "Reflection",
+    "content": "var person = new Person { Name = \"Ada\", Age = 36 }; person.SetPropertyValue(\"Age\", 37); person.GetPropertyValue&lt;Person, int&gt;(\"Age\"); // 37 person.GetPropertyValue(\"Name\"); // \"Ada\" (as object) . Property descriptors are cached per type, so repeated calls are cheaper than raw reflection. ",
+    "url": "/shared.common/usage.html#reflection",
+    
+    "relUrl": "/usage.html#reflection"
+  },"108": {
+    "doc": "Usage guide",
+    "title": "JSON",
+    "content": "var json = person.ToJson(); // indented JSON json.IsValidJson(); // true json.DeserializeTo&lt;Person&gt;().Name; // \"Ada\" . ToJson and DeserializeTo use Newtonsoft.Json. Overloads accept JsonSerializerSettings, Formatting, converters, a contract resolver and a ReferenceLoopHandling value. ",
+    "url": "/shared.common/usage.html#json",
+    
+    "relUrl": "/usage.html#json"
+  },"109": {
+    "doc": "Usage guide",
+    "title": "Files",
+    "content": "FileExts.IsFileNameValid(\"report?.txt\"); // false FileExts.ToSafeFileName(\"report?.txt\"); // \"report.txt\" \"a/b:c.txt\".CleanFileName(); // \"abc.txt\" . ",
+    "url": "/shared.common/usage.html#files",
+    
+    "relUrl": "/usage.html#files"
+  },"110": {
+    "doc": "Usage guide",
+    "title": "Numbers",
+    "content": "5.IsPositive(); // true 5.Negate(); // -5 . ",
+    "url": "/shared.common/usage.html#numbers",
+    
+    "relUrl": "/usage.html#numbers"
+  }
+}

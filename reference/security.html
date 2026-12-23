@@ -1,0 +1,85 @@
+
+<h1 id="security-policy">Security policy</h1>
+
+<h2 id="supported-versions">Supported versions</h2>
+
+<p>Security fixes are released for the latest minor version of <code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Version</th>
+      <th>Supported</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2.0.x</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Older, and <code class="language-plaintext highlighter-rouge">Shared.Common</code> 2.0.0-beta or earlier</td>
+      <td>No. Upgrade to <code class="language-plaintext highlighter-rouge">ForgeFusion.Shared.Common</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+
+<p>Please do not open a public issue for a security problem.</p>
+
+<p>Report it privately through GitHub:
+<a href="https://github.com/geekswagg/shared.common/security/advisories/new">https://github.com/geekswagg/shared.common/security/advisories/new</a></p>
+
+<p>Include the affected version, what you found, and steps or code to reproduce it. We aim to
+acknowledge a report within 5 working days and to publish a fix or mitigation for confirmed issues
+within 30 days. You will be told if a fix needs longer.</p>
+
+<h2 id="how-the-project-is-checked">How the project is checked</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Tool</th>
+      <th>When</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Known vulnerabilities in dependencies, secrets, misconfiguration</td>
+      <td><a href="https://trivy.dev">Trivy</a></td>
+      <td>every push and pull request, weekly</td>
+    </tr>
+    <tr>
+      <td>NuGet vulnerability audit, direct and transitive</td>
+      <td><code class="language-plaintext highlighter-rouge">dotnet list package --vulnerable</code></td>
+      <td>every push and pull request, weekly</td>
+    </tr>
+    <tr>
+      <td>Static analysis for insecure patterns</td>
+      <td><a href="https://semgrep.dev">Semgrep</a>, rules in <code class="language-plaintext highlighter-rouge">.semgrep/</code></td>
+      <td>every push and pull request, weekly</td>
+    </tr>
+    <tr>
+      <td>Dependency updates</td>
+      <td>Dependabot, see <code class="language-plaintext highlighter-rouge">.github/dependabot.yml</code></td>
+      <td>weekly</td>
+    </tr>
+    <tr>
+      <td>Architecture rules and public API contract</td>
+      <td>ArchUnitNET, see <code class="language-plaintext highlighter-rouge">Docs/architecture/</code></td>
+      <td>every build</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Workflow actions are pinned to commit SHAs. Packages are published from tagged builds only.</p>
+
+<h2 id="known-issues">Known issues</h2>
+
+<p>Semgrep reports, and the architecture rules record, some existing debt: for example regular
+expressions without a match timeout and a shared <code class="language-plaintext highlighter-rouge">System.Random</code> instance in <code class="language-plaintext highlighter-rouge">Common.Constants</code>.
+Treat <code class="language-plaintext highlighter-rouge">Common.StringExts.Matches</code> as unsafe for untrusted patterns. These are tracked in the
+architecture report and are not hidden.</p>
+
