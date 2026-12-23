@@ -7,7 +7,7 @@ project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
-- Documentation site on GitHub Pages (`site/`, `.github/workflows/docs.yml`): getting started, a usage guide with compiled and run examples, a migration guide, a roadmap, and reference pages generated from the contract. `site/publish.sh` publishes it to the `gh-pages` branch without GitHub Actions.
+- Documentation site on GitHub Pages (`site/`): getting started, a usage guide with compiled and run examples, a migration guide, a roadmap, and reference pages generated from the contract. `site/publish.sh` publishes it to the `gh-pages` branch without GitHub Actions.
 - Roadmap: staged plan to move off Newtonsoft.Json (additive System.Text.Json overloads in 2.1, removal in 3.0).
 
 ### Fixed
