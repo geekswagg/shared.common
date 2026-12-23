@@ -8,6 +8,7 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 - Documentation site on GitHub Pages (`site/`, `.github/workflows/docs.yml`): getting started, a usage guide with compiled and run examples, a migration guide, a roadmap, and reference pages generated from the contract.
+- Roadmap: staged plan to move off Newtonsoft.Json (additive System.Text.Json overloads in 2.1, removal in 3.0).
 
 ### Fixed
 - README listed methods that are not public API (`ToCommaSeparated`, `ToDictionary`, `IsNull`, `IsNotNull`, `GetPropertyType`, `GetPropertyDescriptors`, `GetDescriptor`, `UpdateWith`, `GetPropertyUpdates`). They were removed, and `ToHuman` replaces `ToCommaSeparated`.
