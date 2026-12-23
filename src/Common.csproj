@@ -17,8 +17,7 @@
     <Authors>Timothy Macharia</Authors>
     <Company>Centauri Consulting</Company>
     <Description>The ForgeFusion build of Shared.Common by Timothy Macharia. A lightweight .NET library with re-usable resources/software components that can be shared among multiple application blocks or programs. It has a rich set of commonly used functions and methods with most of which are Extension Methods to assist software developers avoid re-writing code blocks and only focus on writing new features.</Description>
-    <PackageReleaseNotes>First stable ForgeFusion build of Shared.Common 2.0.0-beta. The namespaces, the assembly name (Common) and the public API are unchanged.
-Newtonsoft.Json is updated to 13.0.4. See https://github.com/geekswagg/shared.common/blob/master/CHANGELOG.md for details.</PackageReleaseNotes>
+    <PackageReleaseNotes>Patch release. No public API changes. Fixes the README on nuget.org (logo, badges, links) and rethrows exceptions in SetPropertyValue with the original stack trace. See https://github.com/geekswagg/shared.common/blob/master/CHANGELOG.md for details.</PackageReleaseNotes>
     <Copyright>© Timothy Macharia 2019; © Centauri Consulting 2026</Copyright>
     <PackageProjectUrl>https://github.com/geekswagg/shared.common</PackageProjectUrl>
     <PackageIcon>logo.png</PackageIcon>
@@ -43,13 +42,13 @@ Newtonsoft.Json is updated to 13.0.4. See https://github.com/geekswagg/shared.co
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageVersion>2.0.0</PackageVersion>
+    <PackageVersion>2.0.1</PackageVersion>
     <Language>en-US</Language>
     <LangVersion>7.3</LangVersion>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <Product>ForgeFusion.Shared.Common</Product>
     <Title>Common Shared Library</Title>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <Win32Resource />
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <AssemblyOriginatorKeyFile>PackageSigningKeyFile.pfx</AssemblyOriginatorKeyFile>

@@ -1,5 +1,15 @@
 # Release notes
 
+## 2.0.1 (2026-12-23)
+
+A patch release. There are no API or behaviour changes, so upgrading from 2.0.0 needs no code changes.
+
+**Highlights**
+- The package README on nuget.org now shows the logo, working badges and working links, and has an Install section.
+- `SetPropertyValue` keeps the original stack trace when it rethrows an exception.
+- The library builds with zero warnings, and the repository now follows the Google C# Style Guide.
+  This is internal tooling and has no effect on the package contents.
+
 ## 2.0.0 (2026-12-22)
 
 The first stable ForgeFusion build of Shared.Common, based on `Shared.Common` `2.0.0-beta`.
