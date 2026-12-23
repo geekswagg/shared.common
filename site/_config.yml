@@ -19,6 +19,11 @@ aux_links:
   NuGet: https://www.nuget.org/packages/ForgeFusion.Shared.Common
   GitHub: https://github.com/geekswagg/shared.common
 aux_links_new_tab: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
 exclude:
   - Gemfile
   - Gemfile.lock
