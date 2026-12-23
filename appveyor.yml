@@ -44,7 +44,7 @@ artifacts:
 # decrypts for this AppVeyor account.
 deploy:
   - provider: NuGet
-    server: https://api.nuget.org/v3/index.json
+    server: https://www.nuget.org/api/v2/package
     api_key:
       secure: AAI7EXvdkoTIMsDQ2vG39aZFQ22GAB+ppU+qbmze4YT76nCib6OX6drHSr1M5yjP
     skip_symbols: true
