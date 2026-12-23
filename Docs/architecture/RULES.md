@@ -17,6 +17,7 @@ Both run on every GitHub Actions and AppVeyor build.
 | ARCH-007 | No mutable public static fields | Thread safety. Known debt: 10 fields (see the report) |
 | ARCH-008 | The namespace dependency graph is acyclic | Modules can be split and tested alone. Known debt: 2 cycles |
 | ARCH-009 | The set of public namespaces is pinned | Moving a public type breaks consumers |
+| STYLE-001 | Source lines are at most 100 columns | Google C# style. A per-file ratchet, see [STYLE.md](../STYLE.md) |
 | CONTRACT | `contracts/` and `Docs/architecture/FEATURES.md` match the compiled API | Every API change is deliberate and reviewed |
 
 Known debt is accepted and visible, never hidden: new violations fail the build, and fixing debt requires deleting its exception

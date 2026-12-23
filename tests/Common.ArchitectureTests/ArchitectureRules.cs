@@ -4,50 +4,45 @@ using System.Linq;
 using ArchUnitNET.Domain;
 using ArchUnitNET.Loader;
 
-namespace Common.ArchitectureTests
-{
-    /// <summary>
-    /// The architecture of Common.dll, codified. Each rule has a stable id; add new rules at the end and never reuse an id.
-    /// The architecture the rules describe is documented in Docs/architecture/RULES.md.
-    /// </summary>
-    public static class ArchitectureRules
+namespace Common.ArchitectureTests {
+  /// <summary>
+  /// The architecture of Common.dll, codified. Each rule has a stable id; add new rules at the end and never reuse an id.
+  /// The architecture the rules describe is documented in Docs/architecture/RULES.md.
+  /// </summary>
+  public static class ArchitectureRules {
+    public static readonly System.Reflection.Assembly Library = typeof(Backpack).Assembly;
+
+    public static readonly Architecture Architecture = new ArchLoader().LoadAssemblies(Library).Build();
+
+    /// <summary>Namespaces that hold behaviour (extension methods and utilities) rather than data.</summary>
+    private static readonly string[] _behaviourNamespaces =
     {
-        public static readonly System.Reflection.Assembly Library = typeof(Backpack).Assembly;
-
-        public static readonly Architecture Architecture = new ArchLoader().LoadAssemblies(Library).Build();
-
-        /// <summary>Namespaces that hold behaviour (extension methods and utilities) rather than data.</summary>
-        private static readonly string[] BehaviourNamespaces =
-        {
             "System.Extensions", "System.Formatting", "System.Linq", "System.Linq.Expressions", "System.IO",
             "System.Globalization", "System.Reflection.Extensions", "Newtonsoft.Json"
         };
 
-        /// <summary>Namespaces that hold data contracts. They sit at the bottom of the dependency order.</summary>
-        internal static readonly string[] DataNamespaces = { "Common.Models", "Common.Enums" };
+    /// <summary>Namespaces that hold data contracts. They sit at the bottom of the dependency order.</summary>
+    internal static readonly string[] _dataNamespaces = { "Common.Models", "Common.Enums" };
 
-        private static bool InLibrary(IType t) => t.Assembly != null && t.Assembly.Name == Library.GetName().Name;
+    private static bool InLibrary(IType t) => t.Assembly != null && t.Assembly.Name == Library.GetName().Name;
 
-        /// <summary>Exact namespace match, restricted to the library. Framework types such as System.Linq.Enumerable never match.</summary>
-        internal static bool InNamespaces(IType t, IEnumerable<string> namespaces) => InLibrary(t) && namespaces.Contains(t.Namespace.FullName);
+    /// <summary>Exact namespace match, restricted to the library. Framework types such as System.Linq.Enumerable never match.</summary>
+    internal static bool InNamespaces(IType t, IEnumerable<string> namespaces) => InLibrary(t) && namespaces.Contains(t.Namespace.FullName);
 
-        /// <summary>One line per type in the library that depends on a matching target. Uses the ArchUnitNET architecture model.</summary>
-        internal static IEnumerable<string> DependenciesBetween(Func<IType, bool> from, Func<IType, bool> to)
-        {
-            foreach (var type in Architecture.Types.Where(t => InLibrary(t) && from(t)))
-            {
-                foreach (var target in type.Dependencies.Select(d => d.Target).Where(t => InLibrary(t) && to(t)).Select(t => t.FullName).Distinct())
-                {
-                    yield return type.FullName + " depends on " + target;
-                }
-            }
+    /// <summary>One line per type in the library that depends on a matching target. Uses the ArchUnitNET architecture model.</summary>
+    internal static IEnumerable<string> DependenciesBetween(Func<IType, bool> from, Func<IType, bool> to) {
+      foreach (var type in Architecture.Types.Where(t => InLibrary(t) && from(t))) {
+        foreach (var target in type.Dependencies.Select(d => d.Target).Where(t => InLibrary(t) && to(t)).Select(t => t.FullName).Distinct()) {
+          yield return type.FullName + " depends on " + target;
         }
+      }
+    }
 
-        public static IReadOnlyList<ArchitectureRule> All { get; } = new List<ArchitectureRule>
-        {
+    public static IReadOnlyList<ArchitectureRule> All { get; } = new List<ArchitectureRule>
+    {
             new ArchitectureRule("ARCH-001", "Data types do not depend on behaviour modules",
                 "Models and enums are the stable core. They must not reach into extension modules, so the extension modules can change without rippling into data contracts.",
-                () => DependenciesBetween(t => InNamespaces(t, DataNamespaces), t => InNamespaces(t, BehaviourNamespaces))),
+                () => DependenciesBetween(t => InNamespaces(t, _dataNamespaces), t => InNamespaces(t, _behaviourNamespaces))),
 
             new ArchitectureRule("ARCH-002", "Nothing depends on HttpHandler",
                 "HttpHandler is the only networking type. Keeping it a leaf stops I/O leaking into the pure extension methods.",
@@ -102,92 +97,161 @@ namespace Common.ArchitectureTests
                 "cycle: Common -> Common.Models -> Common",
                 "cycle: System.Formatting -> System.Globalization -> System.Formatting"),
 
-            new ArchitectureRule("ARCH-009", "Public types of the library live in the namespaces they have always lived in",
+            new ArchitectureRule("STYLE-001", "Source lines are at most 100 columns (Google C# style)",
+          "The Google C# style guide sets a 100 column limit. A formatter cannot wrap lines, so existing long lines are a per-file baseline "
+          + "in line-length-baseline.txt: no file may get worse, and when a file improves its baseline must be lowered.",
+          LineLengthViolations),
+
+        new ArchitectureRule("ARCH-009", "Public types of the library live in the namespaces they have always lived in",
                 "Moving a public type changes its identity for consumers. This pins the module list; adding a namespace is an API decision recorded in contracts/public-api.txt.",
                 () => Library.GetExportedTypes().Select(t => t.Namespace ?? "(global)").Distinct()
-                    .Where(n => !AllowedNamespaces.Contains(n)).Select(n => "unexpected public namespace " + n)),
+                    .Where(n => !_allowedNamespaces.Contains(n)).Select(n => "unexpected public namespace " + n)),
         };
 
-        private static readonly HashSet<string> AllowedNamespaces = new HashSet<string>(StringComparer.Ordinal)
-        {
+    private static readonly HashSet<string> _allowedNamespaces = new HashSet<string>(StringComparer.Ordinal)
+    {
             "(global)", "Common", "Common.Attributes", "Common.Enums", "Common.Models", "Common.Properties", "Newtonsoft.Json", "System",
             "System.Extensions", "System.Formatting", "System.Globalization", "System.IO", "System.Linq", "System.Linq.Expressions",
             "System.Reflection.Extensions"
         };
 
-        /// <summary>Strongly connected components with more than one namespace, from the namespace dependency graph.</summary>
-        private static IEnumerable<string> NamespaceCycles()
-        {
-            var graph = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
-            foreach (var type in Architecture.Types.Where(InLibrary))
-            {
-                var from = type.Namespace.FullName;
-                if (!graph.TryGetValue(from, out var edges)) graph[from] = edges = new SortedSet<string>(StringComparer.Ordinal);
-                foreach (var dep in type.Dependencies.Select(d => d.Target).Where(InLibrary))
-                {
-                    var to = dep.Namespace.FullName;
-                    if (to != from) edges.Add(to);
-                }
-            }
-            foreach (var n in graph.Values.SelectMany(e => e).Distinct().ToList())
-                if (!graph.ContainsKey(n)) graph[n] = new SortedSet<string>(StringComparer.Ordinal);
+    internal const int _maxLineLength = 100;
 
-            foreach (var scc in StronglyConnected(graph).Where(c => c.Count > 1))
-            {
-                var nodes = scc.OrderBy(s => s, StringComparer.Ordinal).ToList();
-                yield return "cycle: " + string.Join(" -> ", FindCycle(graph, nodes)) ;
-            }
+    private static readonly string[] _sourceRoots = { "src", "tests", "tools", "benchmarks" };
+
+    /// <summary>Lines over the limit per source file, compared with line-length-baseline.txt (a ratchet).</summary>
+    private static IEnumerable<string> LineLengthViolations() {
+      var root = Contract.RepoRoot.Find();
+      var baseline = new Dictionary<string, int>(StringComparer.Ordinal);
+      var baselinePath = System.IO.Path.Combine(root, "tests", "Common.ArchitectureTests", "line-length-baseline.txt");
+      foreach (var line in System.IO.File.ReadAllLines(baselinePath)) {
+        var parts = line.Split(' ');
+        if (parts.Length == 2 && !line.StartsWith("#", StringComparison.Ordinal)) {
+          baseline[parts[0]] = int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
         }
-
-        private static List<string> FindCycle(IDictionary<string, SortedSet<string>> graph, List<string> component)
-        {
-            var inside = new HashSet<string>(component);
-            var start = component[0];
-            var path = new List<string> { start };
-            bool Walk(string node, HashSet<string> seen)
-            {
-                foreach (var next in graph[node].Where(inside.Contains))
-                {
-                    if (next == start && path.Count > 1) { path.Add(start); return true; }
-                    if (!seen.Add(next)) continue;
-                    path.Add(next);
-                    if (Walk(next, seen)) return true;
-                    path.RemoveAt(path.Count - 1);
-                }
-                return false;
-            }
-            Walk(start, new HashSet<string> { start });
-            return path;
+      }
+      foreach (var file in LongLineCounts(root)) {
+        baseline.TryGetValue(file.Key, out var allowed);
+        if (file.Value > allowed) {
+          yield return $"{file.Key} has {file.Value} lines over {_maxLineLength} columns, baseline is {allowed}";
+        } else if (file.Value < allowed) {
+          yield return $"{file.Key} improved to {file.Value} lines over {_maxLineLength} columns: lower its baseline from {allowed}";
         }
-
-        private static List<List<string>> StronglyConnected(IDictionary<string, SortedSet<string>> graph)
-        {
-            var index = 0;
-            var indices = new Dictionary<string, int>();
-            var low = new Dictionary<string, int>();
-            var stack = new Stack<string>();
-            var onStack = new HashSet<string>();
-            var result = new List<List<string>>();
-
-            void Connect(string v)
-            {
-                indices[v] = low[v] = index++;
-                stack.Push(v);
-                onStack.Add(v);
-                foreach (var w in graph[v])
-                {
-                    if (!indices.ContainsKey(w)) { Connect(w); low[v] = Math.Min(low[v], low[w]); }
-                    else if (onStack.Contains(w)) low[v] = Math.Min(low[v], indices[w]);
-                }
-                if (low[v] != indices[v]) return;
-                var component = new List<string>();
-                string x;
-                do { x = stack.Pop(); onStack.Remove(x); component.Add(x); } while (x != v);
-                result.Add(component);
-            }
-
-            foreach (var v in graph.Keys.ToList()) if (!indices.ContainsKey(v)) Connect(v);
-            return result;
-        }
+      }
+      foreach (var missing in baseline.Keys.Where(k => !System.IO.File.Exists(System.IO.Path.Combine(root, k)))) {
+        yield return $"{missing} is in the baseline but no longer exists: remove it";
+      }
     }
+
+    /// <summary>Lines longer than the limit per file, ignoring generated code and lines that hold a URL (which cannot wrap).</summary>
+    public static SortedDictionary<string, int> LongLineCounts(string root) {
+      var counts = new SortedDictionary<string, int>(StringComparer.Ordinal);
+      foreach (var dir in _sourceRoots) {
+        var path = System.IO.Path.Combine(root, dir);
+        if (!System.IO.Directory.Exists(path)) {
+          continue;
+        }
+        foreach (var file in System.IO.Directory.GetFiles(path, "*.cs", System.IO.SearchOption.AllDirectories)) {
+          var relative = System.IO.Path.GetRelativePath(root, file).Replace('\\', '/');
+          if (relative.Contains("/obj/") || relative.Contains("/bin/") || relative.EndsWith(".Designer.cs", StringComparison.Ordinal)) {
+            continue;
+          }
+          var n = System.IO.File.ReadAllLines(file)
+              .Count(l => l.Length > _maxLineLength && !l.Contains("http://") && !l.Contains("https://"));
+          if (n > 0) {
+            counts[relative] = n;
+          }
+        }
+      }
+      return counts;
+    }
+
+    /// <summary>Strongly connected components with more than one namespace, from the namespace dependency graph.</summary>
+    private static IEnumerable<string> NamespaceCycles() {
+      var graph = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+      foreach (var type in Architecture.Types.Where(InLibrary)) {
+        var from = type.Namespace.FullName;
+        if (!graph.TryGetValue(from, out var edges)) {
+          graph[from] = edges = new SortedSet<string>(StringComparer.Ordinal);
+        }
+
+        foreach (var dep in type.Dependencies.Select(d => d.Target).Where(InLibrary)) {
+          var to = dep.Namespace.FullName;
+          if (to != from) {
+            edges.Add(to);
+          }
+        }
+      }
+      foreach (var n in graph.Values.SelectMany(e => e).Distinct().ToList()) {
+        if (!graph.ContainsKey(n)) {
+          graph[n] = new SortedSet<string>(StringComparer.Ordinal);
+        }
+      }
+
+      foreach (var scc in StronglyConnected(graph).Where(c => c.Count > 1)) {
+        var nodes = scc.OrderBy(s => s, StringComparer.Ordinal).ToList();
+        yield return "cycle: " + string.Join(" -> ", FindCycle(graph, nodes));
+      }
+    }
+
+    private static List<string> FindCycle(IDictionary<string, SortedSet<string>> graph, List<string> component) {
+      var inside = new HashSet<string>(component);
+      var start = component[0];
+      var path = new List<string> { start };
+      bool Walk(string node, HashSet<string> seen) {
+        foreach (var next in graph[node].Where(inside.Contains)) {
+          if (next == start && path.Count > 1) { path.Add(start); return true; }
+          if (!seen.Add(next)) {
+            continue;
+          }
+
+          path.Add(next);
+          if (Walk(next, seen)) {
+            return true;
+          }
+
+          path.RemoveAt(path.Count - 1);
+        }
+        return false;
+      }
+      Walk(start, new HashSet<string> { start });
+      return path;
+    }
+
+    private static List<List<string>> StronglyConnected(IDictionary<string, SortedSet<string>> graph) {
+      var index = 0;
+      var indices = new Dictionary<string, int>();
+      var low = new Dictionary<string, int>();
+      var stack = new Stack<string>();
+      var onStack = new HashSet<string>();
+      var result = new List<List<string>>();
+
+      void Connect(string v) {
+        indices[v] = low[v] = index++;
+        stack.Push(v);
+        onStack.Add(v);
+        foreach (var w in graph[v]) {
+          if (!indices.ContainsKey(w)) { Connect(w); low[v] = Math.Min(low[v], low[w]); } else if (onStack.Contains(w)) {
+            low[v] = Math.Min(low[v], indices[w]);
+          }
+        }
+        if (low[v] != indices[v]) {
+          return;
+        }
+
+        var component = new List<string>();
+        string x;
+        do { x = stack.Pop(); onStack.Remove(x); component.Add(x); } while (x != v);
+        result.Add(component);
+      }
+
+      foreach (var v in graph.Keys.ToList()) {
+        if (!indices.ContainsKey(v)) {
+          Connect(v);
+        }
+      }
+
+      return result;
+    }
+  }
 }

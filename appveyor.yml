@@ -26,6 +26,9 @@ build_script:
   - dotnet pack src/Common.csproj -c Release --no-build -o artifacts
 
 test_script:
+  # Google C# style (see Docs/STYLE.md).
+  - dotnet format whitespace Shared.Common.sln --verify-no-changes
+  - dotnet build tools/Common.StyleCheck -c Release
   - dotnet test tests/Common.UnitTests.csproj -c Release --logger:Appveyor
   # Architecture rules and the committed public contract. Writes artifacts\architecture\architecture-report.md/json.
   - dotnet test tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj -c Release --logger:Appveyor

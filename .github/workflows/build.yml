@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
+      # Google C# style: formatting, then the code-style analyzers on src/ (see Docs/STYLE.md).
+      - name: Style (Google C#)
+        run: |
+          dotnet format whitespace Shared.Common.sln --verify-no-changes
+          dotnet build tools/Common.StyleCheck -c Release
       - name: Test
         run: dotnet test tests/Common.UnitTests.csproj -c Release
       # Architecture rules (ArchUnitNET) and the committed public contract. Fails on any new violation or API drift.

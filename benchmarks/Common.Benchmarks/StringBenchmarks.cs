@@ -1,23 +1,21 @@
 using System.Extensions;
-using Newtonsoft.Json;
 using BenchmarkDotNet.Attributes;
+using Newtonsoft.Json;
 
-namespace Common.Benchmarks
-{
-    [MemoryDiagnoser]
-    public class StringBenchmarks
-    {
-        private const string Sentence = "The quick brown fox jumps over the lazy dog, then reads a long article about performance.";
-        private const string Email = "first.last+tag@example-domain.co.ke";
-        private const string Json = "{\"id\":1,\"name\":\"Common\",\"tags\":[\"a\",\"b\",\"c\"],\"nested\":{\"ok\":true}}";
+namespace Common.Benchmarks {
+  [MemoryDiagnoser]
+  public class StringBenchmarks {
+    private const string _sentence = "The quick brown fox jumps over the lazy dog, then reads a long article about performance.";
+    private const string _email = "first.last+tag@example-domain.co.ke";
+    private const string _json = "{\"id\":1,\"name\":\"Common\",\"tags\":[\"a\",\"b\",\"c\"],\"nested\":{\"ok\":true}}";
 
-        [Benchmark] public string Truncate() => Sentence.Truncate(30);
-        [Benchmark] public string Shorten() => Sentence.Shorten(30);
-        [Benchmark] public int WordCount() => Sentence.WordCount();
-        [Benchmark] public string GenerateUrlSlug() => Sentence.GenerateUrlSlug();
-        [Benchmark] public bool IsEmailValid() => Email.IsEmailValid();
-        [Benchmark] public bool IsValidJson() => Json.IsValidJson();
-        [Benchmark] public bool ContainsAnyOf() => Sentence.ContainsAnyOf("cat", "bird", "dog");
-        [Benchmark] public string ToBase64String() => Sentence.ToBase64String();
-    }
+    [Benchmark] public string Truncate() => _sentence.Truncate(30);
+    [Benchmark] public string Shorten() => _sentence.Shorten(30);
+    [Benchmark] public int WordCount() => _sentence.WordCount();
+    [Benchmark] public string GenerateUrlSlug() => _sentence.GenerateUrlSlug();
+    [Benchmark] public bool IsEmailValid() => _email.IsEmailValid();
+    [Benchmark] public bool IsValidJson() => _json.IsValidJson();
+    [Benchmark] public bool ContainsAnyOf() => _sentence.ContainsAnyOf("cat", "bird", "dog");
+    [Benchmark] public string ToBase64String() => _sentence.ToBase64String();
+  }
 }

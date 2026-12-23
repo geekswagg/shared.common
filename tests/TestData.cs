@@ -1,77 +1,67 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 
-namespace Common.UnitTests
-{
-    public class TestData
-    {
-        #region Traits
-        internal const string COLLECTION_TESTS = "Collections";
-        #endregion
+namespace Common.UnitTests {
+  public class TestData {
+    #region Traits
+    internal const string _collectionTests = "Collections";
+    #endregion
 
 #if DEBUG
-        public static bool _printToConsole = true;
+    public static bool PrintToConsole = true;
 #else
-        public static bool _printToConsole = false;
+        public static bool PrintToConsole = false;
 #endif
-        public const string Color1 = "Black";
-        public const string Color2 = "White";
+    public const string Color1 = "Black";
+    public const string Color2 = "White";
 
-        public static string RootDir = Directory.GetCurrentDirectory();
+    public static string RootDir = Directory.GetCurrentDirectory();
 
-        public static string[] CarNames = "Bmw,Audi,Golf".Split(',');
+    public static string[] CarNames = "Bmw,Audi,Golf".Split(',');
 
-        public static void Log(int n) => Log(n.ToString());
-        public static void Log(string value) => Log("{0}", value);
-        public static void Log(string format, params object[] args)
-        {
-            if (_printToConsole)
-                Console.WriteLine(format, args);
-        }
-        public static IEnumerable<string> GetTwoLetter_Strings()
-        {
-            yield return "aa";
-            yield return "bb";
-            yield return "cc";
-            yield return "dd";
-        }
+    public static void Log(int n) => Log(n.ToString());
+    public static void Log(string value) => Log("{0}", value);
+    public static void Log(string format, params object[] args) {
+      if (PrintToConsole) {
+        Console.WriteLine(format, args);
+      }
     }
-    public class Country
-    {
-        public string Name { get; set; }
-        public string IsoCode { get; set; }
-        public string Currency { get; set; }
-        public string CurrencyName { get; set; }
+    public static IEnumerable<string> GetTwoLetter_Strings() {
+      yield return "aa";
+      yield return "bb";
+      yield return "cc";
+      yield return "dd";
     }
-    public class CountryEquality : IEqualityComparer<Country>
-    {
-        public bool Equals(Country x, Country y)
-        {
-            return x.IsoCode == y.IsoCode;
-        }
+  }
+  public class Country {
+    public string Name { get; set; }
+    public string IsoCode { get; set; }
+    public string Currency { get; set; }
+    public string CurrencyName { get; set; }
+  }
+  public class CountryEquality : IEqualityComparer<Country> {
+    public bool Equals(Country x, Country y) {
+      return x.IsoCode == y.IsoCode;
+    }
 
-        public int GetHashCode(Country obj)
-        {
-            return obj.IsoCode.GetHashCode();
-        }
+    public int GetHashCode(Country obj) {
+      return obj.IsoCode.GetHashCode();
     }
-    public class Car
-    {
-        public int Id { get; set; } = 10;
-        public Car()
-        {
-            Color = TestData.Color1;
-        }
-        public Car(string name, string color = TestData.Color1)
-        {
-            Name = name;
-            Color = color;
-        }
-        public string Name { get; set; }
-        public string Color { get; set; }
-        public DateTime? Timestamp { get; set; }
+  }
+  public class Car {
+    public int Id { get; set; } = 10;
+    public Car() {
+      Color = TestData.Color1;
     }
+    public Car(string name, string color = TestData.Color1) {
+      Name = name;
+      Color = color;
+    }
+    public string Name { get; set; }
+    public string Color { get; set; }
+    public DateTime? Timestamp { get; set; }
+  }
 }

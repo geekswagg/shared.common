@@ -1,22 +1,21 @@
-﻿namespace System.Globalization
-{
-    using System.Linq;
+using System.Linq;
+
+namespace System.Globalization {
+  /// <summary>
+  /// Represents TimeZone information
+  /// </summary>
+  public class ZoneInfo {
     /// <summary>
-    /// Represents TimeZone information
+    /// 2-Letter ISO code representing the country where the timezone is.
     /// </summary>
-    public class ZoneInfo
-    {
-        /// <summary>
-        /// 2-Letter ISO code representing the country where the timezone is.
-        /// </summary>
-        public string Code { get; set; }
-        /// <summary>
-        /// The general name of the timezone.
-        /// </summary>
-        public string Name { get; set; }
-        /// <summary>
-        /// Name of the city
-        /// </summary>
-        public string City => string.IsNullOrWhiteSpace(Name) ? string.Empty : Name.Split(' ').Last();
-    }
+    public string Code { get; set; }
+    /// <summary>
+    /// The general name of the timezone.
+    /// </summary>
+    public string Name { get; set; }
+    /// <summary>
+    /// Name of the city
+    /// </summary>
+    public string City => string.IsNullOrWhiteSpace(Name) ? string.Empty : Name.Split(' ').Last();
+  }
 }

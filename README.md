@@ -167,7 +167,7 @@ only without affecting the other properties.
 
 ## Quality gates
 
-Every build runs the unit tests, [ArchUnitNET architecture rules](Docs/architecture/RULES.md) and a check that the public API still
+Code follows the [Google C# Style Guide](Docs/STYLE.md). Every build checks the style, runs the unit tests, [ArchUnitNET architecture rules](Docs/architecture/RULES.md) and a check that the public API still
 matches the committed contract ([`contracts/`](contracts/), [features overview](Docs/architecture/FEATURES.md)). Trivy, Semgrep and a
 NuGet vulnerability audit run in CI (see [SECURITY.md](SECURITY.md)). Performance is tracked with BenchmarkDotNet in
 [`benchmarks/`](benchmarks/Common.Benchmarks).

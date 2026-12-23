@@ -17,6 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="line-length-baseline.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Common.csproj" />
     <ProjectReference Include="..\..\tools\Common.Contract\Common.Contract.csproj" />
   </ItemGroup>

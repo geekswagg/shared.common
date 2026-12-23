@@ -1,0 +1,33 @@
+# Lines over 100 columns per file (Google C# style). A ratchet: counts may only go down.
+# When you shorten lines, lower the number here (STYLE-001 tells you). Files not listed must have no long lines.
+benchmarks/Common.Benchmarks/Program.cs 2
+benchmarks/Common.Benchmarks/ReflectionBenchmarks.cs 3
+benchmarks/Common.Benchmarks/StringBenchmarks.cs 2
+src/AttributesExts.cs 1
+src/Backpack.cs 3
+src/CollectionExts.cs 8
+src/Constants.cs 4
+src/EnumExts.cs 4
+src/GeneralUtils.cs 1
+src/IO/FileExts.cs 2
+src/IO/StreamExts.cs 1
+src/JsonExts.cs 2
+src/Primitives/CurrencyExts.cs 25
+src/Primitives/DataSizeExts.cs 16
+src/Primitives/PrimitivesFormatting.cs 4
+src/ReflectionExts.cs 6
+src/ReflectionFluentExts.cs 5
+src/StringExts.cs 22
+src/Structs/DateTimeExts.cs 24
+src/ZoneExts.cs 3
+tests/Common.ArchitectureTests/ArchitectureReport.cs 16
+tests/Common.ArchitectureTests/ArchitectureRule.cs 8
+tests/Common.ArchitectureTests/ArchitectureRules.cs 53
+tests/Common.ArchitectureTests/ArchitectureTests.cs 1
+tests/Common.ArchitectureTests/RuleEngineTests.cs 8
+tests/ConstantValueCheckers.cs 1
+tests/FileExtsTests.cs 1
+tests/ReflectionFluentExtsTests.cs 1
+tools/Common.Contract/ApiSurface.cs 19
+tools/Common.Contract/ContractCatalog.cs 16
+tools/Common.Contract/Program.cs 3

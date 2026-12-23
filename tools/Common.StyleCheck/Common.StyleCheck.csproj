@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Compiles the library sources as net10.0 with the code-style analyzers on, so the .editorconfig (Google C# style)
+       is enforced on src/. The shipped library targets netstandard2.0 with C# 7.3, where the build does not run these
+       analyzers. Run: dotnet build tools/Common.StyleCheck -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <NoWarn>$(NoWarn);CS0612;CS0618;CS8073</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);IDE0011;IDE0036;IDE0040;IDE0055;IDE0065;IDE1006</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\**\*.cs" Exclude="..\..\src\obj\**;..\..\src\bin\**" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+</Project>

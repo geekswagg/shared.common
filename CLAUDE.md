@@ -11,6 +11,7 @@ Assembly name `Common`, public API unchanged from upstream beta. See `CHANGELOG.
 | `src/` | The library. Targets `netstandard2.0`, `LangVersion 7.3`. |
 | `tests/Common.UnitTests.csproj` | NUnit unit tests (net10.0). |
 | `tests/Common.ArchitectureTests/` | ArchUnitNET rules plus the public-contract drift test. Writes `artifacts/architecture/architecture-report.{md,json}`. |
+| `tools/Common.StyleCheck/` | Compiles `src/` as net10.0 with the style analyzers on. Enforces `.editorconfig` on the shipped library. |
 | `tools/Common.Contract/` | Deterministic reverse-engineering of the public API into `contracts/` and `Docs/architecture/FEATURES.md`. |
 | `benchmarks/Common.Benchmarks/` | BenchmarkDotNet suites. |
 | `.semgrep/` | Semgrep rules. Trivy and Semgrep run in `.github/workflows/security.yml`. |
@@ -19,6 +20,8 @@ Assembly name `Common`, public API unchanged from upstream beta. See `CHANGELOG.
 ## The gates (run all before you say a change is done)
 
 ```bash
+dotnet format whitespace Shared.Common.sln --verify-no-changes   # Google C# style, see Docs/STYLE.md
+dotnet build tools/Common.StyleCheck -c Release                   # style analyzers on src/
 dotnet test tests/Common.UnitTests.csproj -c Release
 dotnet test tests/Common.ArchitectureTests/Common.ArchitectureTests.csproj -c Release
 dotnet pack src/Common.csproj -c Release -o /tmp/pack          # package validation fails on API breaks vs 2.0.0-beta
@@ -36,6 +39,9 @@ Or run `/verify`.
 - **Architecture rules ratchet.** A rule in `tests/Common.ArchitectureTests/ArchitectureRules.cs` may list known violations (debt).
   New violations fail the build. When debt is fixed the stale exception must be deleted, or the build fails.
   Do not add a known violation to make a build pass without saying so to the user.
+- **Code style is the Google C# Style Guide** (`.editorconfig`, `Docs/STYLE.md`): 2-space indent, K&R braces, `_camelCase` private fields,
+  100 columns. Run `dotnet format whitespace Shared.Common.sln` before committing. Never rename or reshape a public member for style:
+  the public API wins, and the exception goes in `Docs/STYLE.md`. Do not raise a file's long-line baseline (STYLE-001).
 - **Performance claims need numbers.** Change a hot path only with a BenchmarkDotNet before/after (see the `perf-benchmark` skill).
   Do not quote `--job dry` results; they are cold-start smoke tests.
 - **No new package dependencies** without asking. ARCH-003 limits references to System, Microsoft and Newtonsoft.Json.
