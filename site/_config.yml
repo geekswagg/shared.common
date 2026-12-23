@@ -24,4 +24,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - prepare.py
+  - publish.sh
   - README.md

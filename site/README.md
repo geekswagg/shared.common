@@ -10,4 +10,16 @@ python3 site/prepare.py
 cd site && bundle install && bundle exec jekyll serve
 ```
 
+## Publishing
+
+The site is served from the `gh-pages` branch (Settings > Pages > Deploy from a branch > `gh-pages`, `/ (root)`). No GitHub Actions run is needed.
+
+```bash
+site/publish.sh              # build, commit to gh-pages, push
+site/publish.sh --no-push    # build and commit locally only
+```
+
+It is idempotent: if the built site matches `gh-pages`, nothing is committed. `.github/workflows/docs.yml` is an alternative that deploys with
+the GitHub Actions Pages source instead. Use one or the other, not both.
+
 Every code sample in the guides was compiled and run against the package. Re-check them when the public API changes.
