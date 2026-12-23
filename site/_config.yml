@@ -1,0 +1,27 @@
+title: ForgeFusion.Shared.Common
+description: Extension methods and helpers for .NET. Strings, formatting, reflection, collections, IO and JSON.
+url: https://geekswagg.github.io
+baseurl: /shared.common
+theme: just-the-docs
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: Back to top
+footer_content: 'MIT licence. © Timothy Macharia 2019; © Centauri Consulting 2026.'
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/geekswagg/shared.common
+gh_edit_branch: master
+gh_edit_source: site
+gh_edit_view_mode: edit
+aux_links:
+  NuGet: https://www.nuget.org/packages/ForgeFusion.Shared.Common
+  GitHub: https://github.com/geekswagg/shared.common
+aux_links_new_tab: true
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - prepare.py
+  - README.md

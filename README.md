@@ -11,6 +11,8 @@
 
 ## Install
 
+Documentation: **https://geekswagg.github.io/shared.common/**
+
 [ForgeFusion.Shared.Common on NuGet](https://www.nuget.org/packages/ForgeFusion.Shared.Common)
 
 ```bash
@@ -21,7 +23,7 @@ A lightweight .NET library with re-usable resources/software components that can
 
 ## Extension Methods
 
-Below is a list of methods that you can re-use in your code.
+Below is a short list of methods that you can re-use in your code. The complete, generated list is the [API reference](https://geekswagg.github.io/shared.common/reference/api.html), and the [usage guide](https://geekswagg.github.io/shared.common/usage.html) has examples that were compiled and run.
 
 ### Primitives
 
@@ -30,21 +32,20 @@ Below is a list of methods that you can re-use in your code.
 + `.IsPositive()`
 + `.Negate()`
 + `.ToMoney(Country country)`  `// e.g US, GB, FR, KE, NG e.t.c`
-+ `.ToCommaSeparated(this int i)`
++ `.ToHuman()`  `// 1234567 --> "1,234,567"`
 
 #### Decimals
 
 + `.IsPositive()`
 + `.Negate()`
 + `.ToMoney(Country country)`  `// e.g US, GB, FR, KE, NG e.t.c`
-+ `.ToCommaSeparated(this decimal d, int precision = 2)`
   
 #### Doubles
 
 + `.IsPositive()`
 + `.Negate()`
 + `.ToMoney(Country country)`  `// e.g US, GB, FR, KE, NG e.t.c`
-+ `.ToCommaSeparated(this double d, int precision = 2)`
++ `.ToHuman(int precision = 2)`
 
 #### Long
 
@@ -57,7 +58,7 @@ Below is a list of methods that you can re-use in your code.
 + `.FormatBytes(DataFormat? format = null, int precision = 2)`
 + `.HumanizeBytes(int precision = 2)`
 + `.HumanizeBytes(DataFormat? format = null, int precision = 2)`
-+ `.ToCommaSeparated(this long l)`
++ `.ToHuman()`
 
 ### Non-Primitive Structs
 
@@ -117,10 +118,7 @@ Below is a list of methods that you can re-use in your code.
 #### Objects/General
 
 + `.IsOfType<T>(this object obj)`
-+ `.ToDictionary<T>(this T model)` `// returns IDictionary<string, string>`
 + `.ToJson<T>(this T value)`
-+ `.IsNull(this object value)`
-+ `.IsNotNull(this object value)`
 
 ### Collections
 
@@ -134,24 +132,13 @@ Below is a list of methods that you can re-use in your code.
 
 Reflection in c# is said to be slow, the following methods use delegates, TypeDescriptors & PropertyDescriptors to improved on perfomance.
 
-+ `.GetPropertyType<TClass>(this TClass @class, string propertyName)`
 + `.GetPropertyValue<TClass>(this TClass @class, string propertyName)`
 + `.GetPropertyValue<TClass, TProperty>(string propertyName)`
 + `.SetPropertyValue<TClass, TValue>(string propertyName, TValue newValue)`
 + `.SetPropertyValue<TClass>(string propertyName, Type propType, object newValue)`
 + `.SetPropertyValue<TClass>(this TClass @class, string propertyName, object newValue)`
 
-
-+ `PropertyDescriptor[] GetPropertyDescriptors<TClass>(this TClass @class)`
-+ `PropertyDescriptor GetDescriptor<TClass>(this TClass @class, string prop)`
 + `IEnumerable<TAttribute> GetAttributes<TClass, TAttribute>(this TClass @class, string prop)`
-
-
-Use when you are processing updates or patches on a model. This method allows you to specify which properties to update 
-only without affecting the other properties.
-
-+ `TModel UpdateWith<TModel>(this TModel baseModel, TModel updatedModel, params Expression<Func<TModel,object>>[] propertySelectors)`
-+ `UpdateResult<TModel> GetPropertyUpdates<TModel>(this TModel baseModel, TModel updatedModel, params Expression<Func<TModel, object>>[] propertySelectors)`
 
 ### IO
 

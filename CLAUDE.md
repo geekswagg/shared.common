@@ -15,6 +15,7 @@ Assembly name `Common`, public API unchanged from upstream beta. See `CHANGELOG.
 | `tools/Common.Contract/` | Deterministic reverse-engineering of the public API into `contracts/` and `Docs/architecture/FEATURES.md`. |
 | `benchmarks/Common.Benchmarks/` | BenchmarkDotNet suites. |
 | `.semgrep/` | Semgrep rules. Trivy and Semgrep run in `.github/workflows/security.yml`. |
+| `site/` | GitHub Pages docs (Jekyll, just-the-docs). `python3 site/prepare.py` generates `site/reference/` from `contracts/`, `Docs/`, `CHANGELOG.md`. Samples in the guides must compile: re-check them when the API changes. |
 | `appveyor.yml` | Build, test and NuGet publish (tag builds only). |
 
 ## The gates (run all before you say a change is done)

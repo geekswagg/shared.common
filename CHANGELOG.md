@@ -6,6 +6,12 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Documentation site on GitHub Pages (`site/`, `.github/workflows/docs.yml`): getting started, a usage guide with compiled and run examples, a migration guide, a roadmap, and reference pages generated from the contract.
+
+### Fixed
+- README listed methods that are not public API (`ToCommaSeparated`, `ToDictionary`, `IsNull`, `IsNotNull`, `GetPropertyType`, `GetPropertyDescriptors`, `GetDescriptor`, `UpdateWith`, `GetPropertyUpdates`). They were removed, and `ToHuman` replaces `ToCommaSeparated`.
+
 ## [2.0.1] - 2026-12-23
 
 No public API changes. The contract in `contracts/` is identical to 2.0.0.
