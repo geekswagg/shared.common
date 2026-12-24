@@ -17,9 +17,8 @@
     <Authors>Timothy Macharia</Authors>
     <Company>Neon Clouds</Company>
     <Description>A lightweight .NET library with re-usable resources/software components that can be shared among multiple application blocks or programs. It has a rich set of commonly used functions and methods with most of which are Extension Methods to assist software developers avoid re-writing code blocks and only focus on writing new features.</Description>
-    <PackageReleaseNotes>Overhaul change of namespaces.
-Reduce target frameworks to only netstandard2.0. 
-N.B: To update to this version, MAKE SURE to test
+    <PackageReleaseNotes>First stable 2.0 release. No code change since 2.0.0-beta.
+Coming from 1.x: namespaces changed and the only target framework is netstandard2.0, so test before upgrading.
 	</PackageReleaseNotes>
     <Copyright>© Neon Clouds, 2017</Copyright>
     <PackageLicense>https://github.com/tmacharia/shared.common/blob/master/LICENSE</PackageLicense>
@@ -44,18 +43,18 @@ N.B: To update to this version, MAKE SURE to test
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageVersion>2.0.0-beta</PackageVersion>
+    <PackageVersion>2.0.0</PackageVersion>
     <PackageLicenseFile></PackageLicenseFile>
     <Language>en-US</Language>
     <LangVersion>7.3</LangVersion>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <Product>Shared.Common</Product>
     <Title>Common Shared Library</Title>
-    <Version>2.0.0-beta</Version>
+    <Version>2.0.0</Version>
     <Win32Resource />
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <AssemblyOriginatorKeyFile>PackageSigningKeyFile.pfx</AssemblyOriginatorKeyFile>
-    <FileVersion>2.0.1</FileVersion>
+    <FileVersion>2.0.0.0</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 

@@ -5,20 +5,30 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+  packages: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - run: dotnet build --configuration Release
-      - name: Publish NuGet
-        uses: brandedoutcast/publish-nuget@v2.5.5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          PROJECT_FILE_PATH: src/Common.csproj
-          NUGET_KEY: ${{secrets.NUGET_API_KEY}}
-      - name: Add Github Nuget Source
-        run: dotnet nuget add source --username tmacharia --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/tmacharia/index.json"
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet test tests/Common.UnitTests.csproj -c Release
       - name: Pack
-        run: dotnet pack -c Release
-      - name: Publish Github Package
-        run: dotnet nuget push "src/bin/Release/Shared.Common.*.nupkg" --source "github" --skip-duplicate 
+        run: dotnet pack src/Common.csproj -c Release -o artifacts
+      - name: Publish to nuget.org
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Publish to GitHub Packages
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ secrets.GITHUB_TOKEN }}" --source https://nuget.pkg.github.com/tmacharia/index.json --skip-duplicate
+      - name: Tag the release
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Common.csproj)
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            git tag "v$version"
+            git push origin "v$version"
+          fi
